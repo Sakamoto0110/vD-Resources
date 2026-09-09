@@ -1,0 +1,638 @@
+{
+  "schema_version": 1,
+  "generated": "2026-09-09",
+  "categories": {
+    "logos": {
+      "description": "The nekolib cat mark as a transparent PNG, one file per color variant. All are 838x855 with alpha and share the same silhouette, so they are drop-in swaps for each other.",
+      "items": [
+        {
+          "path": "logos/neko-blue.png",
+          "title": "Neko mark, slate blue",
+          "description": "Painterly slate-blue mark lifted from the original artwork -- the only variant with brush texture instead of a flat fill.",
+          "tags": [
+            "logo",
+            "neko",
+            "blue",
+            "textured"
+          ],
+          "source": "raw/neko-logo/Neko_Logo_Blueish.png",
+          "derivation": "copy",
+          "bytes": 312957,
+          "sha256": "7adcfdeaee0a952f45aeecc4db42903239a919d2343d2f7bdbb1ad7fbc8c2438",
+          "format": "PNG",
+          "dimensions": [
+            838,
+            855
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#3A596B",
+              "rgb": [
+                58,
+                89,
+                107
+              ],
+              "coverage": 82.6
+            }
+          ]
+        },
+        {
+          "path": "logos/neko-gray.png",
+          "title": "Neko mark, neutral gray",
+          "description": "Flat neutral gray. The safe default when a UI has no brand color of its own.",
+          "tags": [
+            "logo",
+            "neko",
+            "gray",
+            "neutral"
+          ],
+          "source": "raw/neko-logo/Neko_Logo_Gray75_AA.png",
+          "derivation": "copy",
+          "bytes": 18012,
+          "sha256": "8bf40e5f53af1c6dcd6c7556e07d68eb676b53ea5882f7b61240c5d2419aa34b",
+          "format": "PNG",
+          "dimensions": [
+            838,
+            855
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#4B4B4B",
+              "rgb": [
+                75,
+                75,
+                75
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "logos/neko-purple-light.png",
+          "title": "Neko mark, light purple",
+          "description": "Flat muted purple, lighter than the primary. Holds up better on dark backgrounds.",
+          "tags": [
+            "logo",
+            "neko",
+            "purple",
+            "light"
+          ],
+          "source": "raw/neko-logo/Neko_Logo_PurpleLight.png",
+          "derivation": "copy",
+          "bytes": 18034,
+          "sha256": "6da93cf0b76c78e2e779955a50a493850c2de4d14d571a902b3b57704fa97864",
+          "format": "PNG",
+          "dimensions": [
+            838,
+            855
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#A4779A",
+              "rgb": [
+                164,
+                119,
+                154
+              ],
+              "coverage": 92.6
+            }
+          ]
+        },
+        {
+          "path": "logos/neko-purple.png",
+          "title": "Neko mark, deep purple",
+          "description": "Flat deep purple -- the primary brand color.",
+          "tags": [
+            "logo",
+            "neko",
+            "purple",
+            "primary"
+          ],
+          "source": "raw/neko-logo/Neko_Logo_Purple.png",
+          "derivation": "copy",
+          "bytes": 18035,
+          "sha256": "558f2978f4f0996895d1833f566b192cc2b82f78f7618723aed253c974a8c0ae",
+          "format": "PNG",
+          "dimensions": [
+            838,
+            855
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#7D3E6E",
+              "rgb": [
+                125,
+                62,
+                110
+              ],
+              "coverage": 80.1
+            }
+          ]
+        },
+        {
+          "path": "logos/neko-white.png",
+          "title": "Neko mark, white",
+          "description": "Flat white with a magenta eye accent, for dark backgrounds.",
+          "tags": [
+            "logo",
+            "neko",
+            "white",
+            "dark-bg"
+          ],
+          "source": "raw/neko-logo/Neko_Logo_White.png",
+          "derivation": "copy",
+          "notes": "The only variant that is not strictly monochrome: the closed eye is `#FF0094`. Invisible on a light background.",
+          "bytes": 18013,
+          "sha256": "74144c8bc3af8c22e061fd8df1e73065596b6bad1f699e774c5784f215d3653e",
+          "format": "PNG",
+          "dimensions": [
+            838,
+            855
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 99.0
+            },
+            {
+              "hex": "#FF0094",
+              "rgb": [
+                255,
+                0,
+                148
+              ],
+              "coverage": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    "windows_icons": {
+      "description": "Multi-resolution `.ico` files for Windows apps -- WPF/WinForms `<ApplicationIcon>`, Win32 resource scripts, shortcuts. Every icon carries 16/32/48/64/128/256 px frames at 32bpp, stored as BMP below 256 and PNG at 256 (the layout legacy Win32 icon loaders can read). Note the mark is drawn with hairline strokes: below ~32px it thins out badly, so prefer a solid glyph if you need a tray icon.",
+      "items": [
+        {
+          "path": "windows_icons/neko-blue.ico",
+          "title": "Neko icon, slate blue",
+          "description": "App icon, textured slate blue.",
+          "tags": [
+            "icon",
+            "neko",
+            "blue",
+            "windows"
+          ],
+          "source": "raw/neko-logo/Neko_Logo_Blueish.ico",
+          "derivation": "copy",
+          "bytes": 155737,
+          "sha256": "6cff0db838f7a469f3a10ed5dc4366cd710ac5a374db21fa8a295f3e6275c165",
+          "format": "ICO",
+          "icon_sizes": [
+            16,
+            32,
+            48,
+            64,
+            128,
+            256
+          ],
+          "colors": [
+            {
+              "hex": "#3A596B",
+              "rgb": [
+                58,
+                89,
+                107
+              ],
+              "coverage": 84.9
+            }
+          ]
+        },
+        {
+          "path": "windows_icons/neko-gray.ico",
+          "title": "Neko icon, neutral gray",
+          "description": "App icon, flat neutral gray.",
+          "tags": [
+            "icon",
+            "neko",
+            "gray",
+            "windows"
+          ],
+          "source": "raw/neko-logo/Neko_Logo_Gray75_AA.png",
+          "derivation": "converted",
+          "notes": "Built here with `tools/png_to_ico.py` -- the gray variant shipped without an icon of its own. Bilinear resample, which reproduces the antialiasing of the three original icons to within about a point of soft-edge coverage at every size.",
+          "bytes": 125020,
+          "sha256": "b5703cc0624bb37c18371a45a45b7274154a7c33e39c1c8febe08af3a64ff132",
+          "format": "ICO",
+          "icon_sizes": [
+            16,
+            32,
+            48,
+            64,
+            128,
+            256
+          ],
+          "colors": [
+            {
+              "hex": "#4B4B4B",
+              "rgb": [
+                75,
+                75,
+                75
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "windows_icons/neko-purple-light.ico",
+          "title": "Neko icon, light purple",
+          "description": "App icon, muted light purple.",
+          "tags": [
+            "icon",
+            "neko",
+            "purple",
+            "light",
+            "windows"
+          ],
+          "source": "raw/neko-logo/Neko_Logo_PurpleLight.ico",
+          "derivation": "copy",
+          "bytes": 118441,
+          "sha256": "375461422cf914a28ee84b9d74147e835f1b23a2fccb06c6f47b3cdf007367e5",
+          "format": "ICO",
+          "icon_sizes": [
+            16,
+            32,
+            48,
+            64,
+            128,
+            256
+          ],
+          "colors": [
+            {
+              "hex": "#A4779A",
+              "rgb": [
+                164,
+                119,
+                154
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "windows_icons/neko-purple.ico",
+          "title": "Neko icon, deep purple",
+          "description": "App icon in the primary brand purple.",
+          "tags": [
+            "icon",
+            "neko",
+            "purple",
+            "windows",
+            "primary"
+          ],
+          "source": "raw/neko-logo/Neko_Logo_Purple.ico",
+          "derivation": "copy",
+          "bytes": 118827,
+          "sha256": "a307f4347cebe1f7b4562c49c4f6415ddc0438dced033df25ff547f76bb3ee2d",
+          "format": "ICO",
+          "icon_sizes": [
+            16,
+            32,
+            48,
+            64,
+            128,
+            256
+          ],
+          "colors": [
+            {
+              "hex": "#7D3E6E",
+              "rgb": [
+                125,
+                62,
+                110
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "windows_icons/neko-white.ico",
+          "title": "Neko icon, white",
+          "description": "App icon, white with the magenta eye accent -- for dark title bars and dark taskbars.",
+          "tags": [
+            "icon",
+            "neko",
+            "white",
+            "windows",
+            "dark-bg"
+          ],
+          "source": "raw/neko-logo/Neko_Logo_White.png",
+          "derivation": "converted",
+          "notes": "Built here with `tools/png_to_ico.py` -- the white variant shipped without an icon of its own. Bilinear resample, which reproduces the antialiasing of the three original icons to within about a point of soft-edge coverage at every size.",
+          "bytes": 115690,
+          "sha256": "10b39017b8256d204ee4d4cd2d2b5e216b7c69b031f7d9b9ae450c670c211753",
+          "format": "ICO",
+          "icon_sizes": [
+            16,
+            32,
+            48,
+            64,
+            128,
+            256
+          ],
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 99.1
+            },
+            {
+              "hex": "#FF0094",
+              "rgb": [
+                255,
+                0,
+                148
+              ],
+              "coverage": 0.9
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "raw": {
+    "description": "Untouched originals, kept for provenance. Nothing here is consumed by a project directly -- the curated copies in the category folders are. Names in this folder are whatever they arrived as.",
+    "items": [
+      {
+        "path": "raw/neko-logo/NekoLib_Logo.png",
+        "title": "nekolib lockup, original artwork",
+        "description": "The source artwork everything else came from: mark plus the `nekolib` wordmark on a textured off-white field, no alpha. Not app-ready -- kept as the master.",
+        "tags": [
+          "logo",
+          "neko",
+          "lockup",
+          "wordmark",
+          "master"
+        ],
+        "bytes": 6729028,
+        "sha256": "ec1f15f5f39813fe76d1cf2e84c38e0dfe2410128a3c2c1e4c320a140148fa3c",
+        "format": "PNG",
+        "dimensions": [
+          2816,
+          1536
+        ],
+        "has_alpha": false,
+        "colors": [
+          {
+            "hex": "#FFFFFF",
+            "rgb": [
+              255,
+              255,
+              255
+            ],
+            "coverage": 93.2
+          },
+          {
+            "hex": "#325364",
+            "rgb": [
+              50,
+              83,
+              100
+            ],
+            "coverage": 1.8
+          }
+        ]
+      },
+      {
+        "path": "raw/neko-logo/Neko_Logo_Blueish.ico",
+        "title": "Neko_Logo_Blueish",
+        "description": "TODO",
+        "tags": [],
+        "bytes": 155737,
+        "sha256": "6cff0db838f7a469f3a10ed5dc4366cd710ac5a374db21fa8a295f3e6275c165",
+        "format": "ICO",
+        "icon_sizes": [
+          16,
+          32,
+          48,
+          64,
+          128,
+          256
+        ],
+        "colors": [
+          {
+            "hex": "#3A596B",
+            "rgb": [
+              58,
+              89,
+              107
+            ],
+            "coverage": 84.9
+          }
+        ]
+      },
+      {
+        "path": "raw/neko-logo/Neko_Logo_Blueish.png",
+        "title": "Neko_Logo_Blueish",
+        "description": "TODO",
+        "tags": [],
+        "bytes": 312957,
+        "sha256": "7adcfdeaee0a952f45aeecc4db42903239a919d2343d2f7bdbb1ad7fbc8c2438",
+        "format": "PNG",
+        "dimensions": [
+          838,
+          855
+        ],
+        "has_alpha": true,
+        "colors": [
+          {
+            "hex": "#3A596B",
+            "rgb": [
+              58,
+              89,
+              107
+            ],
+            "coverage": 82.6
+          }
+        ]
+      },
+      {
+        "path": "raw/neko-logo/Neko_Logo_Gray75_AA.png",
+        "title": "Neko_Logo_Gray75_AA",
+        "description": "TODO",
+        "tags": [],
+        "bytes": 18012,
+        "sha256": "8bf40e5f53af1c6dcd6c7556e07d68eb676b53ea5882f7b61240c5d2419aa34b",
+        "format": "PNG",
+        "dimensions": [
+          838,
+          855
+        ],
+        "has_alpha": true,
+        "colors": [
+          {
+            "hex": "#4B4B4B",
+            "rgb": [
+              75,
+              75,
+              75
+            ],
+            "coverage": 100.0
+          }
+        ]
+      },
+      {
+        "path": "raw/neko-logo/Neko_Logo_Purple.ico",
+        "title": "Neko_Logo_Purple",
+        "description": "TODO",
+        "tags": [],
+        "bytes": 118827,
+        "sha256": "a307f4347cebe1f7b4562c49c4f6415ddc0438dced033df25ff547f76bb3ee2d",
+        "format": "ICO",
+        "icon_sizes": [
+          16,
+          32,
+          48,
+          64,
+          128,
+          256
+        ],
+        "colors": [
+          {
+            "hex": "#7D3E6E",
+            "rgb": [
+              125,
+              62,
+              110
+            ],
+            "coverage": 100.0
+          }
+        ]
+      },
+      {
+        "path": "raw/neko-logo/Neko_Logo_Purple.png",
+        "title": "Neko_Logo_Purple",
+        "description": "TODO",
+        "tags": [],
+        "bytes": 18035,
+        "sha256": "558f2978f4f0996895d1833f566b192cc2b82f78f7618723aed253c974a8c0ae",
+        "format": "PNG",
+        "dimensions": [
+          838,
+          855
+        ],
+        "has_alpha": true,
+        "colors": [
+          {
+            "hex": "#7D3E6E",
+            "rgb": [
+              125,
+              62,
+              110
+            ],
+            "coverage": 80.1
+          }
+        ]
+      },
+      {
+        "path": "raw/neko-logo/Neko_Logo_PurpleLight.ico",
+        "title": "Neko_Logo_PurpleLight",
+        "description": "TODO",
+        "tags": [],
+        "bytes": 118441,
+        "sha256": "375461422cf914a28ee84b9d74147e835f1b23a2fccb06c6f47b3cdf007367e5",
+        "format": "ICO",
+        "icon_sizes": [
+          16,
+          32,
+          48,
+          64,
+          128,
+          256
+        ],
+        "colors": [
+          {
+            "hex": "#A4779A",
+            "rgb": [
+              164,
+              119,
+              154
+            ],
+            "coverage": 100.0
+          }
+        ]
+      },
+      {
+        "path": "raw/neko-logo/Neko_Logo_PurpleLight.png",
+        "title": "Neko_Logo_PurpleLight",
+        "description": "TODO",
+        "tags": [],
+        "bytes": 18034,
+        "sha256": "6da93cf0b76c78e2e779955a50a493850c2de4d14d571a902b3b57704fa97864",
+        "format": "PNG",
+        "dimensions": [
+          838,
+          855
+        ],
+        "has_alpha": true,
+        "colors": [
+          {
+            "hex": "#A4779A",
+            "rgb": [
+              164,
+              119,
+              154
+            ],
+            "coverage": 92.6
+          }
+        ]
+      },
+      {
+        "path": "raw/neko-logo/Neko_Logo_White.png",
+        "title": "Neko_Logo_White",
+        "description": "TODO",
+        "tags": [],
+        "bytes": 18013,
+        "sha256": "74144c8bc3af8c22e061fd8df1e73065596b6bad1f699e774c5784f215d3653e",
+        "format": "PNG",
+        "dimensions": [
+          838,
+          855
+        ],
+        "has_alpha": true,
+        "colors": [
+          {
+            "hex": "#FFFFFF",
+            "rgb": [
+              255,
+              255,
+              255
+            ],
+            "coverage": 99.0
+          },
+          {
+            "hex": "#FF0094",
+            "rgb": [
+              255,
+              0,
+              148
+            ],
+            "coverage": 1.0
+          }
+        ]
+      }
+    ]
+  }
+}
