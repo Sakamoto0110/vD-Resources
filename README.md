@@ -108,7 +108,8 @@ when asking for it — "use the neko-blue icon". Every curated file carries an
   tags select.
 - A file can have several. `windows_icons/neko-purple.ico` answers to
   `neko-purple.ico`, `neko-purple`, and plain `neko`.
-- Lowercase, kebab-case, ASCII.
+- Lowercase, kebab-case, ASCII. `vdr` folds case for you rather than refusing:
+  `--alias Dummy` registers `dummy` and says so.
 
 Uniqueness is enforced, not just documented: both `gen_manifest.py` and `vdr`
 refuse to write anything if two files claim the same alias, and name both
@@ -127,15 +128,28 @@ table.
 
 ```bash
 vdr add ./logo.png image "[brand,logo]"
+vdr add ./photo.png ico --name dummy --alias dummy    # converts on the way in
 ```
 
 That copies the file into `raw/<batch>/` untouched, writes the curated copy into
-the category its type maps to under a kebab-cased name, registers the filename
-alias, and rebuilds the manifests. Left to itself it infers the resource type
-from the extension and the tags from the file (format, family, dominant color,
+the category its type maps to under a kebab-cased name, registers the aliases,
+and rebuilds the manifests. Left to itself it infers the resource type from the
+extension and the tags from the file (format, family, dominant color,
 transparency) — `--no-autos` and `--no-auto-tags` turn each off, and `--name`,
 `--category`, `--batch` and `--alias` override the rest. Then write the
 description it leaves as `TODO`.
+
+**Asking for a type the file isn't converts it.** `vdr add photo.png ico` runs
+the PNG through `png_to_ico.py`, files the result in `windows_icons/`, and
+records it as `derivation: converted` with the raw PNG as its source — the same
+provenance a hand conversion would leave. Without a converter for that pair it
+says so instead of guessing.
+
+**Nothing is copied until the whole thing is known to work.** Aliases are
+checked for format and availability, and the destination for collisions, before
+the first byte moves — so `vdr add photo.png ico --alias neko` fails with the
+store untouched rather than leaving an orphan in `raw/`. If a later step fails
+anyway, the files it created are removed again.
 
 By hand it is the same three steps: original into `raw/<batch>/` under whatever
 name it has, curated copy into the right category named by the rule above (use a

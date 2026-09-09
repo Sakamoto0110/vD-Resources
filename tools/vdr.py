@@ -14,6 +14,7 @@ Addressing an asset:
 Changing the store:
 
     vdr add logo.png image [brand,logo]    copy in, curate, tag, register
+    vdr add photo.png ico --alias dummy    same, converting to .ico on the way
     vdr reg neko-blue.ico app-icon         attach another alias to a file
     vdr rem app-icon                       detach it again
     vdr del <alias>                        delete the curated file (asks first)
@@ -70,6 +71,20 @@ EXT_TYPE = {
     ".svg": "vector",
     ".wav": "sound", ".mp3": "sound", ".ogg": "sound", ".flac": "sound",
     ".ttf": "font", ".otf": "font", ".woff": "font", ".woff2": "font",
+}
+
+# Types whose curated file has a fixed extension regardless of what came in.
+TYPE_EXT = {"ico": ".ico"}
+
+
+def _to_ico(src, dst):
+    import png_to_ico
+    png_to_ico.build_ico(src, dst)
+
+
+# (what the file is, what you asked for) -> how to get there
+CONVERTERS = {
+    ("image", "ico"): _to_ico,
 }
 
 
@@ -289,6 +304,18 @@ def commit(mutate, quiet=False):
         print("manifest rebuilt")
 
 
+def normalize_alias(alias, suffix=""):
+    """Aliases are lowercase by rule -- fold case rather than refuse over it."""
+    folded = alias.lower()
+    if folded != alias:
+        print("vdr: aliases are lowercase, registering %r as %r" % (alias, folded),
+              file=sys.stderr)
+    if not gen.ALIAS_RE.match(folded):
+        die("%r is not a valid alias -- lowercase letters, digits, . _ -%s"
+            % (alias, suffix))
+    return folded
+
+
 def confirm(question, assume_yes):
     if assume_yes:
         return True
@@ -422,9 +449,7 @@ def cmd_tags(args):
 def cmd_reg(args):
     doc = load()
     item = require(doc, args.file)
-    alias = args.alias
-    if not gen.ALIAS_RE.match(alias):
-        die("%r is not a valid alias -- lowercase, digits, . _ -" % alias)
+    alias = normalize_alias(args.alias)
     owner = by_alias(doc, alias)
     if owner and owner["path"] != item["path"]:
         die("alias %r already points at %s" % (alias, owner["path"]))
@@ -468,7 +493,9 @@ def cmd_rem(args):
 def cmd_add(args):
     if not os.path.isfile(args.resource):
         die("no such file: " + args.resource)
+    doc = load()
 
+    # ---- work out the intent first; nothing touches disk in this half ----
     rtype = args.type
     if not rtype:
         if args.no_autos:
@@ -482,45 +509,84 @@ def cmd_add(args):
     if not category:
         die("no category known for type %r -- pass --category" % rtype)
 
-    ext = os.path.splitext(args.resource)[1].lower()
+    src_kind = infer_type(args.resource)
+    convert = None
+    if src_kind != rtype:
+        convert = CONVERTERS.get((src_kind, rtype))
+        if convert is None:
+            die("no way to turn %s into %s -- add a converter, or pass the "
+                "matching type" % (src_kind or "that file", rtype))
+
+    ext = TYPE_EXT.get(rtype) or os.path.splitext(args.resource)[1].lower()
     stem = args.name or kebab(os.path.splitext(os.path.basename(args.resource))[0])
     batch = args.batch or stem.split("-")[0] or "misc"
 
-    raw_dir = os.path.join(ROOT, gen.RAW_DIR, batch)
-    cur_dir = os.path.join(ROOT, category)
-    os.makedirs(raw_dir, exist_ok=True)
-    os.makedirs(cur_dir, exist_ok=True)
-
-    raw_dst = os.path.join(raw_dir, os.path.basename(args.resource))
-    cur_dst = os.path.join(cur_dir, stem + ext)
-    if os.path.exists(cur_dst) and not args.force:
-        die("%s/%s%s already exists -- pass --force to replace" % (category, stem, ext))
-
-    shutil.copy2(args.resource, raw_dst)
-    shutil.copy2(args.resource, cur_dst)
-
+    raw_dst = os.path.join(ROOT, gen.RAW_DIR, batch, os.path.basename(args.resource))
+    cur_dst = os.path.join(ROOT, category, stem + ext)
     raw_rel = rel(os.path.relpath(raw_dst, ROOT))
     cur_rel = rel(os.path.relpath(cur_dst, ROOT))
 
-    tags = parse_tag_list(args.tags) if args.tags else []
-    if not tags and not args.no_auto_tags:
-        tags = infer_tags(gen.measure(cur_dst, cur_rel), rtype, stem)
+    # ---- preflight: an alias that is taken must cost nothing ----
+    aliases = [os.path.basename(cur_rel)] + [
+        normalize_alias(a, " (nothing copied)") for a in (args.alias or [])]
+    seen = set()
+    for a in aliases:
+        if a in seen:
+            die("alias %r given twice (nothing copied)" % a)
+        seen.add(a)
+        owner = by_alias(doc, a)
+        if owner and owner["path"] != cur_rel:
+            die("alias %r already points at %s (nothing copied)" % (a, owner["path"]))
+    if os.path.exists(cur_dst) and not args.force:
+        die("%s already exists -- pass --force to replace (nothing copied)" % cur_rel)
 
-    aliases = [os.path.basename(cur_rel)] + (args.alias or [])
+    # ---- from here on we create files, so undo them if anything fails ----
+    created = []
+    try:
+        os.makedirs(os.path.dirname(raw_dst), exist_ok=True)
+        os.makedirs(os.path.dirname(cur_dst), exist_ok=True)
 
-    def mutate(d):
-        cat = d["categories"].setdefault(category, {"description": "", "items": []})
-        cat["items"] = [i for i in cat["items"] if i["path"] != cur_rel]
-        cat["items"].append({
-            "path": cur_rel, "aliases": aliases, "title": stem,
-            "description": "TODO", "tags": tags,
-            "source": raw_rel, "derivation": "copy",
-        })
+        if not os.path.exists(raw_dst):
+            created.append(raw_dst)
+        shutil.copy2(args.resource, raw_dst)
 
-    commit(mutate, quiet=True)
+        if not os.path.exists(cur_dst):
+            created.append(cur_dst)
+        if convert:
+            convert(raw_dst, cur_dst)
+        else:
+            shutil.copy2(args.resource, cur_dst)
+
+        tags = parse_tag_list(args.tags) if args.tags else []
+        if not tags and not args.no_auto_tags:
+            tags = infer_tags(gen.measure(cur_dst, cur_rel), rtype, stem)
+
+        def mutate(d):
+            cat = d["categories"].setdefault(category, {"description": "", "items": []})
+            cat["items"] = [i for i in cat["items"] if i["path"] != cur_rel]
+            cat["items"].append({
+                "path": cur_rel, "aliases": aliases, "title": stem,
+                "description": "TODO", "tags": tags,
+                "source": raw_rel,
+                "derivation": "converted" if convert else "copy",
+            })
+
+        commit(mutate, quiet=True)
+    except BaseException:
+        for path in reversed(created):
+            if os.path.exists(path):
+                os.remove(path)
+                prune_empty(path)
+        if created:
+            gen.regenerate()
+            print("vdr: undid %d copied file(s)" % len(created), file=sys.stderr)
+        raise
+
     print("added %s" % cur_rel)
     print("  raw     %s" % raw_rel)
     print("  type    %s%s" % (rtype, "" if args.type else " (inferred)"))
+    if convert:
+        print("  built   converted from %s by png_to_ico" % src_kind)
     print("  tags    %s%s" % (" ".join(tags) or "-",
                               "" if args.tags or not tags else " (inferred)"))
     print("  aliases %s" % " ".join(aliases))
