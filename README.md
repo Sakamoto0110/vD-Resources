@@ -49,6 +49,30 @@ neko-purple-light.ico      family=neko  variant=purple  modifier=light
   the use goes in the manifest description, where it can change without breaking
   every reference.
 
+### Aliases
+
+A filename is what a project references; an **alias** is what you *call* a file
+when asking for it — "use the neko-blue icon". Every curated file carries an
+`aliases` list in `manifest.json`, and:
+
+- **Its own filename is always an alias**, injected automatically. You never
+  write that one.
+- **An alias resolves to exactly one file, store-wide.** To reach a *group* —
+  every purple thing, every icon — use tags. That is the split: aliases address,
+  tags select.
+- A file can have several. `windows_icons/neko-purple.ico` answers to
+  `neko-purple.ico`, `neko-purple`, and plain `neko`.
+- Lowercase, kebab-case, ASCII.
+
+Uniqueness is enforced, not just documented: `gen_manifest.py` refuses to write
+anything if two files claim the same alias, and names both culprits.
+
+Because the same stem is reused across categories on purpose, the bare stem goes
+to the **icon** (`neko-blue` → `windows_icons/neko-blue.ico`) and the PNG mark
+takes a `-logo` suffix (`neko-blue-logo`). `neko` and `neko-logo` point at the
+primary purple, so the common case has a one-word name. [MANIFEST.md](MANIFEST.md)
+carries the full alias → file table.
+
 ## Adding an asset
 
 1. Drop the original into `raw/<batch>/` under whatever name it has.
@@ -61,10 +85,11 @@ python tools/gen_manifest.py
 ```
 
 It rescans the tree, recomputes every measurable field (size, sha256,
-dimensions, icon sizes, dominant colors), preserves the descriptions and tags
-already written in `manifest.json`, and rewrites both manifest files. It also
-reports anything that disappeared since the last run, so a deletion can't slip
-through silently. `--check` verifies without writing, for a hook or CI.
+dimensions, icon sizes, dominant colors), preserves the descriptions, tags and
+aliases already written in `manifest.json`, and rewrites both manifest files. It
+also validates aliases and reports anything that disappeared since the last run,
+so neither a collision nor a deletion slips through silently. `--check` verifies
+without writing, for a hook or CI.
 
 ## Tools
 

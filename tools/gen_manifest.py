@@ -18,6 +18,7 @@ import datetime as dt
 import hashlib
 import json
 import os
+import re
 import sys
 from collections import Counter
 
@@ -32,7 +33,12 @@ IMAGE_EXT = {".png", ".ico", ".jpg", ".jpeg", ".webp", ".gif", ".bmp"}
 MANIFEST_JSON = os.path.join(ROOT, "manifest.json")
 MANIFEST_MD = os.path.join(ROOT, "MANIFEST.md")
 
-HUMAN_FIELDS = ("title", "description", "tags", "source", "derivation", "notes")
+HUMAN_FIELDS = ("aliases", "title", "description", "tags", "source", "derivation", "notes")
+
+# An alias addresses exactly one file: "use neko-blue" has to be unambiguous.
+# Grouping is what tags are for. Every curated file always answers to its own
+# filename; extra aliases are optional and hand-written in manifest.json.
+ALIAS_RE = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
 
 
 # --------------------------------------------------------------------------- #
@@ -159,13 +165,23 @@ def load_previous():
     return by_path, cat_desc
 
 
-def merge(item, prev_by_path):
+def merge(item, prev_by_path, aliased=True):
     """Keep the human fields, refresh everything measurable."""
     old = prev_by_path.get(item["path"], {})
     merged = {"path": item["path"]}
     for f in HUMAN_FIELDS:
         if f in old:
             merged[f] = old[f]
+
+    if aliased:
+        # The filename is always an alias, and always the first one. Raw files
+        # get none: nothing addresses them by name, they exist for provenance.
+        filename = os.path.basename(item["path"])
+        extra = [a for a in merged.get("aliases", []) if a != filename]
+        merged["aliases"] = [filename] + extra
+    else:
+        merged.pop("aliases", None)
+
     merged.setdefault("title", os.path.splitext(os.path.basename(item["path"]))[0])
     merged.setdefault("description", "TODO")
     merged.setdefault("tags", [])
@@ -173,6 +189,30 @@ def merge(item, prev_by_path):
         if k != "path":
             merged[k] = v
     return merged
+
+
+def alias_index(doc):
+    """alias -> path, for every curated file."""
+    idx = {}
+    for cat in doc["categories"].values():
+        for item in cat["items"]:
+            for a in item.get("aliases", []):
+                idx.setdefault(a, []).append(item["path"])
+    return idx
+
+
+def validate_aliases(doc):
+    """An alias must be unique across the whole store, and well-formed."""
+    errors = []
+    for alias, paths in sorted(alias_index(doc).items()):
+        if len(paths) > 1:
+            errors.append("alias %r is claimed by %d files: %s -- an alias must "
+                          "address exactly one file, use tags to group"
+                          % (alias, len(paths), ", ".join(sorted(paths))))
+        if not ALIAS_RE.match(alias):
+            errors.append("alias %r is not lowercase kebab-case (%s)"
+                          % (alias, ", ".join(sorted(paths))))
+    return errors
 
 
 # --------------------------------------------------------------------------- #
@@ -224,6 +264,20 @@ def render_md(doc):
              % (RAW_DIR, RAW_DIR, len(raw_items)))
     L.append("")
 
+    idx = alias_index(doc)
+    L.append("## Aliases")
+    L.append("")
+    L.append("What to call a file when asking for it. Each one addresses exactly "
+             "one file — to reach a *group*, use tags instead. Every file answers "
+             "to its own filename; the short names below are the convenient ones.")
+    L.append("")
+    L.append("| Alias | File |")
+    L.append("|---|---|")
+    for alias in sorted(idx):
+        for path in idx[alias]:
+            L.append("| `%s` | [`%s`](%s) |" % (alias, path, path))
+    L.append("")
+
     for name, cat in doc["categories"].items():
         L.append("## [`%s/`](%s)" % (name, name))
         L.append("")
@@ -231,8 +285,8 @@ def render_md(doc):
             L.append(cat["description"])
             L.append("")
         previewable = any(i["path"].lower().endswith(".png") for i in cat["items"])
-        head = "| File | Description | Shape | Color | Size | Source |"
-        sep = "|---|---|---|---|---|---|"
+        head = "| File | Also known as | Description | Shape | Color | Size | Source |"
+        sep = "|---|---|---|---|---|---|---|"
         if previewable:
             head = "| |" + head[1:]
             sep = "|---" + sep
@@ -246,8 +300,10 @@ def render_md(doc):
                     src += " ⚙"
             else:
                 src = "—"
-            row = ("| [`%s`](%s) | %s | %s | %s | %s | %s |"
-                   % (fn, i["path"], i.get("description", ""), fmt_shape(i),
+            extra = [a for a in i.get("aliases", []) if a != fn]
+            row = ("| [`%s`](%s) | %s | %s | %s | %s | %s | %s |"
+                   % (fn, i["path"], " ".join("`%s`" % a for a in extra) or "—",
+                      i.get("description", ""), fmt_shape(i),
                       fmt_colors(i), fmt_bytes(i["bytes"]), src))
             if previewable:
                 thumb = ('<img src="%s" width="26">' % i["path"]
@@ -300,7 +356,7 @@ def build():
             "description": prev_cat_desc.get(name, ""),
             "items": [merge(i, prev_by_path) for i in scanned[name]],
         }
-    raw_items = [merge(i, prev_by_path) for i in scan_raw()]
+    raw_items = [merge(i, prev_by_path, aliased=False) for i in scan_raw()]
 
     doc = {
         "schema_version": 1,
@@ -329,6 +385,14 @@ def main():
     args = ap.parse_args()
 
     doc, gone = build()
+
+    errors = validate_aliases(doc)
+    if errors:
+        for e in errors:
+            print("error: " + e, file=sys.stderr)
+        print("nothing written -- fix the aliases in manifest.json first", file=sys.stderr)
+        return 1
+
     js = json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
     md = render_md(doc) + "\n"
 
@@ -351,8 +415,8 @@ def main():
         fh.write(md)
 
     curated = sum(len(c["items"]) for c in doc["categories"].values())
-    print("wrote manifest.json + MANIFEST.md (%d curated, %d raw)"
-          % (curated, len(doc["raw"]["items"])))
+    print("wrote manifest.json + MANIFEST.md (%d curated, %d raw, %d aliases)"
+          % (curated, len(doc["raw"]["items"]), len(alias_index(doc))))
     for c in doc["categories"].values():
         for i in c["items"]:
             if i.get("description") == "TODO":

@@ -7,6 +7,10 @@
       "items": [
         {
           "path": "logos/neko-blue.png",
+          "aliases": [
+            "neko-blue.png",
+            "neko-blue-logo"
+          ],
           "title": "Neko mark, slate blue",
           "description": "Painterly slate-blue mark lifted from the original artwork -- the only variant with brush texture instead of a flat fill.",
           "tags": [
@@ -39,6 +43,10 @@
         },
         {
           "path": "logos/neko-gray.png",
+          "aliases": [
+            "neko-gray.png",
+            "neko-gray-logo"
+          ],
           "title": "Neko mark, neutral gray",
           "description": "Flat neutral gray. The safe default when a UI has no brand color of its own.",
           "tags": [
@@ -71,6 +79,10 @@
         },
         {
           "path": "logos/neko-purple-light.png",
+          "aliases": [
+            "neko-purple-light.png",
+            "neko-purple-light-logo"
+          ],
           "title": "Neko mark, light purple",
           "description": "Flat muted purple, lighter than the primary. Holds up better on dark backgrounds.",
           "tags": [
@@ -103,6 +115,11 @@
         },
         {
           "path": "logos/neko-purple.png",
+          "aliases": [
+            "neko-purple.png",
+            "neko-purple-logo",
+            "neko-logo"
+          ],
           "title": "Neko mark, deep purple",
           "description": "Flat deep purple -- the primary brand color.",
           "tags": [
@@ -135,6 +152,10 @@
         },
         {
           "path": "logos/neko-white.png",
+          "aliases": [
+            "neko-white.png",
+            "neko-white-logo"
+          ],
           "title": "Neko mark, white",
           "description": "Flat white with a magenta eye accent, for dark backgrounds.",
           "tags": [
@@ -182,6 +203,10 @@
       "items": [
         {
           "path": "windows_icons/neko-blue.ico",
+          "aliases": [
+            "neko-blue.ico",
+            "neko-blue"
+          ],
           "title": "Neko icon, slate blue",
           "description": "App icon, textured slate blue.",
           "tags": [
@@ -217,6 +242,10 @@
         },
         {
           "path": "windows_icons/neko-gray.ico",
+          "aliases": [
+            "neko-gray.ico",
+            "neko-gray"
+          ],
           "title": "Neko icon, neutral gray",
           "description": "App icon, flat neutral gray.",
           "tags": [
@@ -253,6 +282,10 @@
         },
         {
           "path": "windows_icons/neko-purple-light.ico",
+          "aliases": [
+            "neko-purple-light.ico",
+            "neko-purple-light"
+          ],
           "title": "Neko icon, light purple",
           "description": "App icon, muted light purple.",
           "tags": [
@@ -289,6 +322,11 @@
         },
         {
           "path": "windows_icons/neko-purple.ico",
+          "aliases": [
+            "neko-purple.ico",
+            "neko-purple",
+            "neko"
+          ],
           "title": "Neko icon, deep purple",
           "description": "App icon in the primary brand purple.",
           "tags": [
@@ -325,6 +363,10 @@
         },
         {
           "path": "windows_icons/neko-white.ico",
+          "aliases": [
+            "neko-white.ico",
+            "neko-white"
+          ],
           "title": "Neko icon, white",
           "description": "App icon, white with the magenta eye accent -- for dark title bars and dark taskbars.",
           "tags": [
