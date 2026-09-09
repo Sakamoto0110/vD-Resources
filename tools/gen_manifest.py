@@ -379,6 +379,23 @@ def _strip_date(text):
                      if '"generated"' not in l and "Generated `" not in l)
 
 
+def regenerate():
+    """Rescan and rewrite both manifests. Returns (doc, gone, errors).
+
+    Nothing is written when there are errors, so a broken alias table can
+    never land on disk. vdr calls this after every mutation.
+    """
+    doc, gone = build()
+    errors = validate_aliases(doc)
+    if errors:
+        return doc, gone, errors
+    with open(MANIFEST_JSON, "w", encoding="utf-8") as fh:
+        fh.write(json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
+    with open(MANIFEST_MD, "w", encoding="utf-8") as fh:
+        fh.write(render_md(doc) + "\n")
+    return doc, gone, []
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--check", action="store_true", help="verify instead of rewriting")

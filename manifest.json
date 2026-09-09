@@ -8,8 +8,7 @@
         {
           "path": "logos/neko-blue.png",
           "aliases": [
-            "neko-blue.png",
-            "neko-blue-logo"
+            "neko-blue.png"
           ],
           "title": "Neko mark, slate blue",
           "description": "Painterly slate-blue mark lifted from the original artwork -- the only variant with brush texture instead of a flat fill.",
@@ -44,8 +43,7 @@
         {
           "path": "logos/neko-gray.png",
           "aliases": [
-            "neko-gray.png",
-            "neko-gray-logo"
+            "neko-gray.png"
           ],
           "title": "Neko mark, neutral gray",
           "description": "Flat neutral gray. The safe default when a UI has no brand color of its own.",
@@ -80,8 +78,7 @@
         {
           "path": "logos/neko-purple-light.png",
           "aliases": [
-            "neko-purple-light.png",
-            "neko-purple-light-logo"
+            "neko-purple-light.png"
           ],
           "title": "Neko mark, light purple",
           "description": "Flat muted purple, lighter than the primary. Holds up better on dark backgrounds.",
@@ -116,9 +113,7 @@
         {
           "path": "logos/neko-purple.png",
           "aliases": [
-            "neko-purple.png",
-            "neko-purple-logo",
-            "neko-logo"
+            "neko-purple.png"
           ],
           "title": "Neko mark, deep purple",
           "description": "Flat deep purple -- the primary brand color.",
@@ -153,8 +148,7 @@
         {
           "path": "logos/neko-white.png",
           "aliases": [
-            "neko-white.png",
-            "neko-white-logo"
+            "neko-white.png"
           ],
           "title": "Neko mark, white",
           "description": "Flat white with a magenta eye accent, for dark backgrounds.",

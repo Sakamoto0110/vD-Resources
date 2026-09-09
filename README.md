@@ -25,6 +25,52 @@ category: a flat, purpose-shaped folder (`windows_icons/` for `.ico`,
 `logos/` for the transparent PNG marks). New categories and subcategories get
 added as new kinds of asset show up; the manifest picks them up automatically.
 
+## vdr
+
+`vdr` is the command line for the store. Run it from anywhere by putting this
+folder on `PATH`; `vdr.cmd` (Windows) and `vdr` (sh) both forward to
+`tools/vdr.py`.
+
+| Command | |
+|---|---|
+| `vdr get <alias>` | path of the file an alias points at |
+| `vdr get <alias> --src` | its raw original instead |
+| `vdr get [tag1,tag2]` | every file carrying **all** those tags (`--any` for any) |
+| `vdr search <str>` | find by alias or tag; `--F` also searches paths, raw included |
+| `vdr exists <str>` | prints `true`/`false` and exits 0/1 to match; takes `--F` |
+| `vdr info <alias>` | everything known about one file |
+| `vdr list [category]` | what is in the store |
+| `vdr tags` | every tag, with counts |
+| `vdr add <file> [type] [tags]` | copy in, curate, tag, register |
+| `vdr reg <file> <alias>` | attach another alias |
+| `vdr rem <alias>` | detach one (the file stays) |
+| `vdr del <alias>` | delete the curated file, keep its raw |
+| `vdr purge <alias>` | delete the curated file **and** its raw |
+| `vdr cp <alias> <dest>` | copy an asset out into a project |
+| `vdr sync [--check]` | rebuild the manifests |
+
+Read commands take `--abs` for absolute paths and `--json` where a table would
+otherwise need parsing, so `vdr` composes into scripts and `.csproj` steps.
+
+```bash
+vdr get neko-purple --abs        # C:\...\windows_icons\neko-purple.ico
+vdr cp neko-purple ./MyApp       # drop the icon into a project
+vdr search "*.ico" --F           # globs work
+```
+
+Anything that changes the store rewrites both manifests and **rolls back** if
+the result would not validate — an alias collision leaves the store exactly as
+it was. `del` and `purge` ask before deleting (`--yes` to skip), and `purge`
+refuses to remove a raw file that other curated files still cite, rather than
+orphaning them.
+
+### Search vs. get
+
+`get` resolves: one alias, one file. `search` explores: it returns a list, and
+finding nothing is a normal result rather than an error. Since every curated
+filename is already an alias, what `--F` really adds is reaching **raw**
+originals, which carry no aliases at all.
+
 ## Naming
 
 Raw filenames don't matter. Curated ones do — they are what you type in a
@@ -64,21 +110,36 @@ when asking for it — "use the neko-blue icon". Every curated file carries an
   `neko-purple.ico`, `neko-purple`, and plain `neko`.
 - Lowercase, kebab-case, ASCII.
 
-Uniqueness is enforced, not just documented: `gen_manifest.py` refuses to write
-anything if two files claim the same alias, and names both culprits.
+Uniqueness is enforced, not just documented: both `gen_manifest.py` and `vdr`
+refuse to write anything if two files claim the same alias, and name both
+culprits. Register and unregister with `vdr reg <file> <alias>` and
+`vdr rem <alias>`; the filename alias is protected and can only change by
+renaming the file.
 
-Because the same stem is reused across categories on purpose, the bare stem goes
-to the **icon** (`neko-blue` → `windows_icons/neko-blue.ico`) and the PNG mark
-takes a `-logo` suffix (`neko-blue-logo`). `neko` and `neko-logo` point at the
-primary purple, so the common case has a one-word name. [MANIFEST.md](MANIFEST.md)
-carries the full alias → file table.
+**Right now only the `.ico` files carry short aliases** — the stem is
+deliberately reused across categories, so `neko-blue` resolves to
+`windows_icons/neko-blue.ico`, and the PNG marks answer only to their filenames
+(`neko-blue.png`). `neko` points at the primary purple icon, so the common case
+has a one-word name. [MANIFEST.md](MANIFEST.md) carries the full alias → file
+table.
 
 ## Adding an asset
 
-1. Drop the original into `raw/<batch>/` under whatever name it has.
-2. Put the curated copy in the right category, named by the rule above. If it
-   needs converting, use a script in `tools/` so the recipe is reproducible.
-3. Run the generator and fill in the `TODO` description it leaves behind:
+```bash
+vdr add ./logo.png image "[brand,logo]"
+```
+
+That copies the file into `raw/<batch>/` untouched, writes the curated copy into
+the category its type maps to under a kebab-cased name, registers the filename
+alias, and rebuilds the manifests. Left to itself it infers the resource type
+from the extension and the tags from the file (format, family, dominant color,
+transparency) — `--no-autos` and `--no-auto-tags` turn each off, and `--name`,
+`--category`, `--batch` and `--alias` override the rest. Then write the
+description it leaves as `TODO`.
+
+By hand it is the same three steps: original into `raw/<batch>/` under whatever
+name it has, curated copy into the right category named by the rule above (use a
+script in `tools/` if it needs converting, so the recipe is reproducible), then:
 
 ```bash
 python tools/gen_manifest.py
@@ -95,6 +156,7 @@ without writing, for a hook or CI.
 
 | Script | What it does |
 |---|---|
+| [`tools/vdr.py`](tools/vdr.py) | The CLI above — query, register, add, delete. |
 | [`tools/gen_manifest.py`](tools/gen_manifest.py) | Rebuilds `MANIFEST.md` + `manifest.json` from the tree. |
 | [`tools/png_to_ico.py`](tools/png_to_ico.py) | PNG → multi-resolution `.ico`, matching this set's format and antialiasing. |
 

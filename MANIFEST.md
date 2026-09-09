@@ -22,24 +22,18 @@ What to call a file when asking for it. Each one addresses exactly one file — 
 |---|---|
 | `neko` | [`windows_icons/neko-purple.ico`](windows_icons/neko-purple.ico) |
 | `neko-blue` | [`windows_icons/neko-blue.ico`](windows_icons/neko-blue.ico) |
-| `neko-blue-logo` | [`logos/neko-blue.png`](logos/neko-blue.png) |
 | `neko-blue.ico` | [`windows_icons/neko-blue.ico`](windows_icons/neko-blue.ico) |
 | `neko-blue.png` | [`logos/neko-blue.png`](logos/neko-blue.png) |
 | `neko-gray` | [`windows_icons/neko-gray.ico`](windows_icons/neko-gray.ico) |
-| `neko-gray-logo` | [`logos/neko-gray.png`](logos/neko-gray.png) |
 | `neko-gray.ico` | [`windows_icons/neko-gray.ico`](windows_icons/neko-gray.ico) |
 | `neko-gray.png` | [`logos/neko-gray.png`](logos/neko-gray.png) |
-| `neko-logo` | [`logos/neko-purple.png`](logos/neko-purple.png) |
 | `neko-purple` | [`windows_icons/neko-purple.ico`](windows_icons/neko-purple.ico) |
 | `neko-purple-light` | [`windows_icons/neko-purple-light.ico`](windows_icons/neko-purple-light.ico) |
-| `neko-purple-light-logo` | [`logos/neko-purple-light.png`](logos/neko-purple-light.png) |
 | `neko-purple-light.ico` | [`windows_icons/neko-purple-light.ico`](windows_icons/neko-purple-light.ico) |
 | `neko-purple-light.png` | [`logos/neko-purple-light.png`](logos/neko-purple-light.png) |
-| `neko-purple-logo` | [`logos/neko-purple.png`](logos/neko-purple.png) |
 | `neko-purple.ico` | [`windows_icons/neko-purple.ico`](windows_icons/neko-purple.ico) |
 | `neko-purple.png` | [`logos/neko-purple.png`](logos/neko-purple.png) |
 | `neko-white` | [`windows_icons/neko-white.ico`](windows_icons/neko-white.ico) |
-| `neko-white-logo` | [`logos/neko-white.png`](logos/neko-white.png) |
 | `neko-white.ico` | [`windows_icons/neko-white.ico`](windows_icons/neko-white.ico) |
 | `neko-white.png` | [`logos/neko-white.png`](logos/neko-white.png) |
 
@@ -49,11 +43,11 @@ The nekolib cat mark as a transparent PNG, one file per color variant. All are 8
 
 | | File | Also known as | Description | Shape | Color | Size | Source |
 |---|---|---|---|---|---|---|---|
-| <img src="logos/neko-blue.png" width="26">| [`neko-blue.png`](logos/neko-blue.png) | `neko-blue-logo` | Painterly slate-blue mark lifted from the original artwork -- the only variant with brush texture instead of a flat fill. | PNG 838×855 | `#3A596B` | 306 KB | [`Neko_Logo_Blueish.png`](raw/neko-logo/Neko_Logo_Blueish.png) |
-| <img src="logos/neko-gray.png" width="26">| [`neko-gray.png`](logos/neko-gray.png) | `neko-gray-logo` | Flat neutral gray. The safe default when a UI has no brand color of its own. | PNG 838×855 | `#4B4B4B` | 18 KB | [`Neko_Logo_Gray75_AA.png`](raw/neko-logo/Neko_Logo_Gray75_AA.png) |
-| <img src="logos/neko-purple-light.png" width="26">| [`neko-purple-light.png`](logos/neko-purple-light.png) | `neko-purple-light-logo` | Flat muted purple, lighter than the primary. Holds up better on dark backgrounds. | PNG 838×855 | `#A4779A` | 18 KB | [`Neko_Logo_PurpleLight.png`](raw/neko-logo/Neko_Logo_PurpleLight.png) |
-| <img src="logos/neko-purple.png" width="26">| [`neko-purple.png`](logos/neko-purple.png) | `neko-purple-logo` `neko-logo` | Flat deep purple -- the primary brand color. | PNG 838×855 | `#7D3E6E` | 18 KB | [`Neko_Logo_Purple.png`](raw/neko-logo/Neko_Logo_Purple.png) |
-| <img src="logos/neko-white.png" width="26">| [`neko-white.png`](logos/neko-white.png) | `neko-white-logo` | Flat white with a magenta eye accent, for dark backgrounds. | PNG 838×855 | `#FFFFFF` `#FF0094` | 18 KB | [`Neko_Logo_White.png`](raw/neko-logo/Neko_Logo_White.png) |
+| <img src="logos/neko-blue.png" width="26">| [`neko-blue.png`](logos/neko-blue.png) | — | Painterly slate-blue mark lifted from the original artwork -- the only variant with brush texture instead of a flat fill. | PNG 838×855 | `#3A596B` | 306 KB | [`Neko_Logo_Blueish.png`](raw/neko-logo/Neko_Logo_Blueish.png) |
+| <img src="logos/neko-gray.png" width="26">| [`neko-gray.png`](logos/neko-gray.png) | — | Flat neutral gray. The safe default when a UI has no brand color of its own. | PNG 838×855 | `#4B4B4B` | 18 KB | [`Neko_Logo_Gray75_AA.png`](raw/neko-logo/Neko_Logo_Gray75_AA.png) |
+| <img src="logos/neko-purple-light.png" width="26">| [`neko-purple-light.png`](logos/neko-purple-light.png) | — | Flat muted purple, lighter than the primary. Holds up better on dark backgrounds. | PNG 838×855 | `#A4779A` | 18 KB | [`Neko_Logo_PurpleLight.png`](raw/neko-logo/Neko_Logo_PurpleLight.png) |
+| <img src="logos/neko-purple.png" width="26">| [`neko-purple.png`](logos/neko-purple.png) | — | Flat deep purple -- the primary brand color. | PNG 838×855 | `#7D3E6E` | 18 KB | [`Neko_Logo_Purple.png`](raw/neko-logo/Neko_Logo_Purple.png) |
+| <img src="logos/neko-white.png" width="26">| [`neko-white.png`](logos/neko-white.png) | — | Flat white with a magenta eye accent, for dark backgrounds. | PNG 838×855 | `#FFFFFF` `#FF0094` | 18 KB | [`Neko_Logo_White.png`](raw/neko-logo/Neko_Logo_White.png) |
 
 - **neko-white.png** -- The only variant that is not strictly monochrome: the closed eye is `#FF0094`. Invisible on a light background.
 
