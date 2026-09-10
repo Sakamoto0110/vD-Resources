@@ -26,8 +26,9 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW_DIR = "raw"
-SKIP_DIRS = {".git", "tools", "__pycache__", RAW_DIR}
-SKIP_FILES = {"manifest.json", "MANIFEST.md", "README.md"}
+# Meta folders, not asset categories -- they must never reach the manifest.
+SKIP_DIRS = {".git", "tools", "templates", "__pycache__", RAW_DIR}
+SKIP_FILES = {"manifest.json", "MANIFEST.md", "README.md", "AGENTS.md", "CLAUDE.md"}
 IMAGE_EXT = {".png", ".ico", ".jpg", ".jpeg", ".webp", ".gif", ".bmp"}
 
 MANIFEST_JSON = os.path.join(ROOT, "manifest.json")

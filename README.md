@@ -8,6 +8,24 @@ under a slightly different name every time.
 Start at **[MANIFEST.md](MANIFEST.md)** — it lists every file with a preview, its
 description, dimensions, colors, and where it came from.
 
+## How agents find this
+
+[`AGENTS.md`](AGENTS.md) is the contract for coding agents — where assets live,
+how to reach them with `vdr`, how to wire an icon into a `.vcxproj` or
+`.csproj`, and what not to touch. It is the single source of truth; everything
+else just routes to it, because agents discover instruction files by walking
+**up** from the working directory and never descend into sibling folders:
+
+| File | Reached by |
+|---|---|
+| `AGENTS.md` | Codex, working anywhere in this repo |
+| `CLAUDE.md` | Claude Code, when this folder is added to a session |
+| `../CLAUDE.md`, `../AGENTS.md` | any session in any project under `dev/` |
+
+The two files in `dev/` are short pointers and live outside this repo (`dev/` is
+not a git repository). On a new machine, recreate them from the copies in
+[`templates/`](templates).
+
 ## Layout
 
 ```
