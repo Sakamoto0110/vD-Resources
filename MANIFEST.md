@@ -1,8 +1,8 @@
 # Manifest
 
-Inventory of this repository: **10 curated files** across **2 categories**, plus **9 raw originals**.
+Inventory of this repository: **11 curated files** across **2 categories**, plus **10 raw originals**.
 
-Generated `2026-09-09` by [`tools/gen_manifest.py`](tools/gen_manifest.py). Do not edit the tables by hand -- edit [`manifest.json`](manifest.json) and re-run the script.
+Generated `2026-09-13` by [`tools/gen_manifest.py`](tools/gen_manifest.py). Do not edit the tables by hand -- edit [`manifest.json`](manifest.json) and re-run the script.
 
 Curated names follow `<family>-<variant>[-<modifier>].<ext>`, lowercase kebab-case. See the [README](README.md#naming) for the rules.
 
@@ -11,8 +11,8 @@ Curated names follow `<family>-<variant>[-<modifier>].<ext>`, lowercase kebab-ca
 | Category | Count | Contents |
 |---|---|---|
 | [`logos/`](logos) | 5 files | The nekolib cat mark as a transparent PNG, one file per color variant. All are 838x855 with alpha and share the same silhouette, so they are drop-in swaps for each other. |
-| [`windows_icons/`](windows_icons) | 5 files | Multi-resolution `.ico` files for Windows apps -- WPF/WinForms `<ApplicationIcon>`, Win32 resource scripts, shortcuts. Every icon carries 16/32/48/64/128/256 px frames at 32bpp, stored as BMP below 256 and PNG at 256 (the layout legacy Win32 icon loaders can read). Note the mark is drawn with hairline strokes: below ~32px it thins out badly, so prefer a solid glyph if you need a tray icon. |
-| [`raw/`](raw) | 9 files | originals, listed at the end |
+| [`windows_icons/`](windows_icons) | 6 files | Multi-resolution `.ico` files for Windows apps -- WPF/WinForms `<ApplicationIcon>`, Win32 resource scripts, shortcuts. Every icon carries 16/32/48/64/128/256 px frames at 32bpp. The neko set stores BMP below 256 and PNG at 256 (the layout legacy Win32 icon loaders can read); `pixie.ico` is PNG-compressed at every size, which anything from Vista on reads fine. Note the neko mark is drawn with hairline strokes: below ~32px it thins out badly, so prefer a solid glyph if you need a tray icon. |
+| [`raw/`](raw) | 10 files | originals, listed at the end |
 
 ## Aliases
 
@@ -36,6 +36,8 @@ What to call a file when asking for it. Each one addresses exactly one file — 
 | `neko-white` | [`windows_icons/neko-white.ico`](windows_icons/neko-white.ico) |
 | `neko-white.ico` | [`windows_icons/neko-white.ico`](windows_icons/neko-white.ico) |
 | `neko-white.png` | [`logos/neko-white.png`](logos/neko-white.png) |
+| `pixie` | [`windows_icons/pixie.ico`](windows_icons/pixie.ico) |
+| `pixie.ico` | [`windows_icons/pixie.ico`](windows_icons/pixie.ico) |
 
 ## [`logos/`](logos)
 
@@ -53,7 +55,7 @@ The nekolib cat mark as a transparent PNG, one file per color variant. All are 8
 
 ## [`windows_icons/`](windows_icons)
 
-Multi-resolution `.ico` files for Windows apps -- WPF/WinForms `<ApplicationIcon>`, Win32 resource scripts, shortcuts. Every icon carries 16/32/48/64/128/256 px frames at 32bpp, stored as BMP below 256 and PNG at 256 (the layout legacy Win32 icon loaders can read). Note the mark is drawn with hairline strokes: below ~32px it thins out badly, so prefer a solid glyph if you need a tray icon.
+Multi-resolution `.ico` files for Windows apps -- WPF/WinForms `<ApplicationIcon>`, Win32 resource scripts, shortcuts. Every icon carries 16/32/48/64/128/256 px frames at 32bpp. The neko set stores BMP below 256 and PNG at 256 (the layout legacy Win32 icon loaders can read); `pixie.ico` is PNG-compressed at every size, which anything from Vista on reads fine. Note the neko mark is drawn with hairline strokes: below ~32px it thins out badly, so prefer a solid glyph if you need a tray icon.
 
 | File | Also known as | Description | Shape | Color | Size | Source |
 |---|---|---|---|---|---|---|
@@ -62,11 +64,13 @@ Multi-resolution `.ico` files for Windows apps -- WPF/WinForms `<ApplicationIcon
 | [`neko-purple-light.ico`](windows_icons/neko-purple-light.ico) | `neko-purple-light` | App icon, muted light purple. | ICO 16/32/48/64/128/256 | `#A4779A` | 116 KB | [`Neko_Logo_PurpleLight.ico`](raw/neko-logo/Neko_Logo_PurpleLight.ico) |
 | [`neko-purple.ico`](windows_icons/neko-purple.ico) | `neko-purple` `neko` | App icon in the primary brand purple. | ICO 16/32/48/64/128/256 | `#7D3E6E` | 116 KB | [`Neko_Logo_Purple.ico`](raw/neko-logo/Neko_Logo_Purple.ico) |
 | [`neko-white.ico`](windows_icons/neko-white.ico) | `neko-white` | App icon, white with the magenta eye accent -- for dark title bars and dark taskbars. | ICO 16/32/48/64/128/256 | `#FFFFFF` `#FF0094` | 113 KB | [`Neko_Logo_White.png`](raw/neko-logo/Neko_Logo_White.png) ⚙ |
+| [`pixie.ico`](windows_icons/pixie.ico) | `pixie` | App icon shared by the Pixie apps (PixieDownloader, PixieKeyDispatcher): chibi Lulu laughing, purple hair under the big hooded hat, staff in hand, magenta-purple outer glow on a transparent background. Detailed character art rather than a flat mark, so there is no color-variant family like the neko set. | ICO 16/32/48/64/128/256 | `#432367` `#CC04FE` | 150 KB | [`logo.ico`](raw/pixie-logo/logo.ico) |
 
 ⚙ = produced by conversion from the raw source, not an original file.
 
 - **neko-gray.ico** -- Built here with `tools/png_to_ico.py` -- the gray variant shipped without an icon of its own. Bilinear resample, which reproduces the antialiasing of the three original icons to within about a point of soft-edge coverage at every size.
 - **neko-white.ico** -- Built here with `tools/png_to_ico.py` -- the white variant shipped without an icon of its own. Bilinear resample, which reproduces the antialiasing of the three original icons to within about a point of soft-edge coverage at every size.
+- **pixie.ico** -- Shipped only as an .ico -- no PNG or vector master exists (checked PixieDownloader's full git history and dev/). Every frame is PNG-compressed inside the .ico, so the 256px frame can be extracted losslessly if a logos/ PNG is ever wanted. Reads well from 32px up; at 16px it collapses into a purple glow with a hint of the hat, so prefer a solid glyph for a tray icon. The artwork looks like Riot's Lulu emote art (League of Legends), i.e. third-party IP -- fine for personal apps, not for anything published under your own name.
 
 ---
 
@@ -85,4 +89,5 @@ Untouched originals, kept for provenance. Nothing here is consumed by a project 
 | [`Neko_Logo_PurpleLight.ico`](raw/neko-logo/Neko_Logo_PurpleLight.ico) | ICO 16/32/48/64/128/256 | 116 KB | `375461422cf9` | [`neko-purple-light.ico`](windows_icons/neko-purple-light.ico) |
 | [`Neko_Logo_PurpleLight.png`](raw/neko-logo/Neko_Logo_PurpleLight.png) | PNG 838×855 | 18 KB | `6da93cf0b76c` | [`neko-purple-light.png`](logos/neko-purple-light.png) |
 | [`Neko_Logo_White.png`](raw/neko-logo/Neko_Logo_White.png) | PNG 838×855 | 18 KB | `74144c8bc3af` | [`neko-white.png`](logos/neko-white.png), [`neko-white.ico`](windows_icons/neko-white.ico) |
+| [`logo.ico`](raw/pixie-logo/logo.ico) | ICO 16/32/48/64/128/256 | 150 KB | `bc4e7dfbc855` | [`pixie.ico`](windows_icons/pixie.ico) |
 

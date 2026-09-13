@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-09-09",
+  "generated": "2026-09-13",
   "categories": {
     "logos": {
       "description": "The nekolib cat mark as a transparent PNG, one file per color variant. All are 838x855 with alpha and share the same silhouette, so they are drop-in swaps for each other.",
@@ -193,7 +193,7 @@
       ]
     },
     "windows_icons": {
-      "description": "Multi-resolution `.ico` files for Windows apps -- WPF/WinForms `<ApplicationIcon>`, Win32 resource scripts, shortcuts. Every icon carries 16/32/48/64/128/256 px frames at 32bpp, stored as BMP below 256 and PNG at 256 (the layout legacy Win32 icon loaders can read). Note the mark is drawn with hairline strokes: below ~32px it thins out badly, so prefer a solid glyph if you need a tray icon.",
+      "description": "Multi-resolution `.ico` files for Windows apps -- WPF/WinForms `<ApplicationIcon>`, Win32 resource scripts, shortcuts. Every icon carries 16/32/48/64/128/256 px frames at 32bpp. The neko set stores BMP below 256 and PNG at 256 (the layout legacy Win32 icon loaders can read); `pixie.ico` is PNG-compressed at every size, which anything from Vista on reads fine. Note the neko mark is drawn with hairline strokes: below ~32px it thins out badly, so prefer a solid glyph if you need a tray icon.",
       "items": [
         {
           "path": "windows_icons/neko-blue.ico",
@@ -402,6 +402,56 @@
                 148
               ],
               "coverage": 0.9
+            }
+          ]
+        },
+        {
+          "path": "windows_icons/pixie.ico",
+          "aliases": [
+            "pixie.ico",
+            "pixie"
+          ],
+          "title": "Pixie icon",
+          "description": "App icon shared by the Pixie apps (PixieDownloader, PixieKeyDispatcher): chibi Lulu laughing, purple hair under the big hooded hat, staff in hand, magenta-purple outer glow on a transparent background. Detailed character art rather than a flat mark, so there is no color-variant family like the neko set.",
+          "tags": [
+            "icon",
+            "pixie",
+            "purple",
+            "windows",
+            "mascot"
+          ],
+          "source": "raw/pixie-logo/logo.ico",
+          "derivation": "copy",
+          "notes": "Shipped only as an .ico -- no PNG or vector master exists (checked PixieDownloader's full git history and dev/). Every frame is PNG-compressed inside the .ico, so the 256px frame can be extracted losslessly if a logos/ PNG is ever wanted. Reads well from 32px up; at 16px it collapses into a purple glow with a hint of the hat, so prefer a solid glyph for a tray icon. The artwork looks like Riot's Lulu emote art (League of Legends), i.e. third-party IP -- fine for personal apps, not for anything published under your own name.",
+          "bytes": 153197,
+          "sha256": "bc4e7dfbc8550a54a8f9ba4b449ed7ff6e21e39baa0d0b7743537df9bb9e3742",
+          "format": "ICO",
+          "icon_sizes": [
+            16,
+            32,
+            48,
+            64,
+            128,
+            256
+          ],
+          "colors": [
+            {
+              "hex": "#432367",
+              "rgb": [
+                67,
+                35,
+                103
+              ],
+              "coverage": 4.2
+            },
+            {
+              "hex": "#CC04FE",
+              "rgb": [
+                204,
+                4,
+                254
+              ],
+              "coverage": 2.2
             }
           ]
         }
@@ -666,6 +716,47 @@
               148
             ],
             "coverage": 1.0
+          }
+        ]
+      },
+      {
+        "path": "raw/pixie-logo/logo.ico",
+        "title": "Pixie app icon, as shipped",
+        "description": "The .ico exactly as it lives in the PixieDownloader repo (`src/PixieDownloader/Assets/logo.ico`, first committed 2026-05-23). PixieKeyDispatcher carries a byte-identical copy. No PNG or vector original was ever committed; this is the master.",
+        "tags": [
+          "icon",
+          "pixie",
+          "master"
+        ],
+        "bytes": 153197,
+        "sha256": "bc4e7dfbc8550a54a8f9ba4b449ed7ff6e21e39baa0d0b7743537df9bb9e3742",
+        "format": "ICO",
+        "icon_sizes": [
+          16,
+          32,
+          48,
+          64,
+          128,
+          256
+        ],
+        "colors": [
+          {
+            "hex": "#432367",
+            "rgb": [
+              67,
+              35,
+              103
+            ],
+            "coverage": 4.2
+          },
+          {
+            "hex": "#CC04FE",
+            "rgb": [
+              204,
+              4,
+              254
+            ],
+            "coverage": 2.2
           }
         ]
       }
