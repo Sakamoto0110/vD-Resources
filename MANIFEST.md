@@ -1,8 +1,8 @@
 # Manifest
 
-Inventory of this repository: **11 curated files** across **2 categories**, plus **10 raw originals**.
+Inventory of this repository: **13 curated files** across **3 categories**, plus **12 raw originals**.
 
-Generated `2026-09-13` by [`tools/gen_manifest.py`](tools/gen_manifest.py). Do not edit the tables by hand -- edit [`manifest.json`](manifest.json) and re-run the script.
+Generated `2026-09-16` by [`tools/gen_manifest.py`](tools/gen_manifest.py). Do not edit the tables by hand -- edit [`manifest.json`](manifest.json) and re-run the script.
 
 Curated names follow `<family>-<variant>[-<modifier>].<ext>`, lowercase kebab-case. See the [README](README.md#naming) for the rules.
 
@@ -10,9 +10,10 @@ Curated names follow `<family>-<variant>[-<modifier>].<ext>`, lowercase kebab-ca
 
 | Category | Count | Contents |
 |---|---|---|
+| [`images/`](images) | 1 files | Bitmaps that are not our own marks: third-party brand images we are allowed to show (each item says under which terms). |
 | [`logos/`](logos) | 5 files | The nekolib cat mark as a transparent PNG, one file per color variant. All are 838x855 with alpha and share the same silhouette, so they are drop-in swaps for each other. |
-| [`windows_icons/`](windows_icons) | 6 files | Multi-resolution `.ico` files for Windows apps -- WPF/WinForms `<ApplicationIcon>`, Win32 resource scripts, shortcuts. Every icon carries 16/32/48/64/128/256 px frames at 32bpp. The neko set stores BMP below 256 and PNG at 256 (the layout legacy Win32 icon loaders can read); `pixie.ico` is PNG-compressed at every size, which anything from Vista on reads fine. Note the neko mark is drawn with hairline strokes: below ~32px it thins out badly, so prefer a solid glyph if you need a tray icon. |
-| [`raw/`](raw) | 10 files | originals, listed at the end |
+| [`windows_icons/`](windows_icons) | 7 files | Multi-resolution `.ico` files for Windows apps -- WPF/WinForms `<ApplicationIcon>`, Win32 resource scripts, shortcuts. Every icon carries 16/32/48/64/128/256 px frames at 32bpp. The neko set stores BMP below 256 and PNG at 256 (the layout legacy Win32 icon loaders can read); `pixie.ico` is PNG-compressed at every size, which anything from Vista on reads fine. Note the neko mark is drawn with hairline strokes: below ~32px it thins out badly, so prefer a solid glyph if you need a tray icon. |
+| [`raw/`](raw) | 12 files | originals, listed at the end |
 
 ## Aliases
 
@@ -38,6 +39,17 @@ What to call a file when asking for it. Each one addresses exactly one file — 
 | `neko-white.png` | [`logos/neko-white.png`](logos/neko-white.png) |
 | `pixie` | [`windows_icons/pixie.ico`](windows_icons/pixie.ico) |
 | `pixie.ico` | [`windows_icons/pixie.ico`](windows_icons/pixie.ico) |
+| `vlc` | [`windows_icons/vlc.ico`](windows_icons/vlc.ico) |
+| `vlc.ico` | [`windows_icons/vlc.ico`](windows_icons/vlc.ico) |
+| `vlc.png` | [`images/vlc.png`](images/vlc.png) |
+
+## [`images/`](images)
+
+Bitmaps that are not our own marks: third-party brand images we are allowed to show (each item says under which terms).
+
+| | File | Also known as | Description | Shape | Color | Size | Source |
+|---|---|---|---|---|---|---|---|
+| <img src="images/vlc.png" width="26">| [`vlc.png`](images/vlc.png) | — | The 256x256 frame of the official vlc.ico exported to a transparent PNG (Pillow, no retouching) for UIs that want a bitmap. VideoLAN's own vlc.ico, taken unchanged from the official release archive vlc-3.0.23-win64.zip (download.videolan.org, 2026-09-16). The cone was designed by Richard Oiestad; the artwork is CC BY-SA 3.0 and VLC/the cone are trademarks of the VideoLAN non-profit -- use only to refer to VLC itself (a 'download/open with VLC' button), never as a mark of our own. | PNG 256×256 | `#FA8A00` `#A4A8AA` | 51 KB | [`vlc.png`](raw/vlc/vlc.png) |
 
 ## [`logos/`](logos)
 
@@ -65,6 +77,7 @@ Multi-resolution `.ico` files for Windows apps -- WPF/WinForms `<ApplicationIcon
 | [`neko-purple.ico`](windows_icons/neko-purple.ico) | `neko-purple` `neko` | App icon in the primary brand purple. | ICO 16/32/48/64/128/256 | `#7D3E6E` | 116 KB | [`Neko_Logo_Purple.ico`](raw/neko-logo/Neko_Logo_Purple.ico) |
 | [`neko-white.ico`](windows_icons/neko-white.ico) | `neko-white` | App icon, white with the magenta eye accent -- for dark title bars and dark taskbars. | ICO 16/32/48/64/128/256 | `#FFFFFF` `#FF0094` | 113 KB | [`Neko_Logo_White.png`](raw/neko-logo/Neko_Logo_White.png) ⚙ |
 | [`pixie.ico`](windows_icons/pixie.ico) | `pixie` | App icon shared by the Pixie apps (PixieDownloader, PixieKeyDispatcher): chibi Lulu laughing, purple hair under the big hooded hat, staff in hand, magenta-purple outer glow on a transparent background. Detailed character art rather than a flat mark, so there is no color-variant family like the neko set. | ICO 16/32/48/64/128/256 | `#432367` `#CC04FE` | 150 KB | [`logo.ico`](raw/pixie-logo/logo.ico) |
+| [`vlc.ico`](windows_icons/vlc.ico) | `vlc` | The official VLC media player cone as a multi-frame .ico (16/32/48/256). VideoLAN's own vlc.ico, taken unchanged from the official release archive vlc-3.0.23-win64.zip (download.videolan.org, 2026-09-16). The cone was designed by Richard Oiestad; the artwork is CC BY-SA 3.0 and VLC/the cone are trademarks of the VideoLAN non-profit -- use only to refer to VLC itself (a 'download/open with VLC' button), never as a mark of our own. | ICO 16/32/48/256 | `#FA8A00` `#A4A8AA` | 71 KB | [`vlc.ico`](raw/vlc/vlc.ico) |
 
 ⚙ = produced by conversion from the raw source, not an original file.
 
@@ -90,4 +103,6 @@ Untouched originals, kept for provenance. Nothing here is consumed by a project 
 | [`Neko_Logo_PurpleLight.png`](raw/neko-logo/Neko_Logo_PurpleLight.png) | PNG 838×855 | 18 KB | `6da93cf0b76c` | [`neko-purple-light.png`](logos/neko-purple-light.png) |
 | [`Neko_Logo_White.png`](raw/neko-logo/Neko_Logo_White.png) | PNG 838×855 | 18 KB | `74144c8bc3af` | [`neko-white.png`](logos/neko-white.png), [`neko-white.ico`](windows_icons/neko-white.ico) |
 | [`logo.ico`](raw/pixie-logo/logo.ico) | ICO 16/32/48/64/128/256 | 150 KB | `bc4e7dfbc855` | [`pixie.ico`](windows_icons/pixie.ico) |
+| [`vlc.ico`](raw/vlc/vlc.ico) | ICO 16/32/48/256 | 71 KB | `e65adb3cd7a0` | [`vlc.ico`](windows_icons/vlc.ico) |
+| [`vlc.png`](raw/vlc/vlc.png) | PNG 256×256 | 51 KB | `f10164568b02` | [`vlc.png`](images/vlc.png) |
 
