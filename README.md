@@ -66,6 +66,8 @@ folder on `PATH`; `vdr.cmd` (Windows) and `vdr` (sh) both forward to
 | `vdr purge <alias>` | delete the curated file **and** its raw |
 | `vdr cp <alias> <dest>` | copy an asset out into a project |
 | `vdr sync [--check]` | rebuild the manifests |
+| `vdr status [--check]` | pending changes and unpushed commits; `--check` exits 1 on either |
+| `vdr commit [-m] [--push]` | stage and commit the store, writing the message for you |
 
 Read commands take `--abs` for absolute paths and `--json` where a table would
 otherwise need parsing, so `vdr` composes into scripts and `.csproj` steps.
@@ -81,6 +83,40 @@ the result would not validate — an alias collision leaves the store exactly as
 it was. `del` and `purge` ask before deleting (`--yes` to skip), and `purge`
 refuses to remove a raw file that other curated files still cite, rather than
 orphaning them.
+
+### Versioning
+
+The store is a git repo, and an asset that reached the folder but not the
+remote is an asset the other machines do not have. `vdr` does not commit behind
+your back — `vdr commit` is the only command that writes history, and it shows
+the file list and the message before asking.
+
+```bash
+vdr status                       # branch, pending paths, unpushed commits
+vdr status --check               # exit 1 if anything is uncommitted or unpushed
+vdr commit --push                # stage, commit, push
+```
+
+After a plain `vdr add` the message is written for you, in the same shape the
+hand-written ones use — subject, then the item, file, aliases, tags and raw
+source. Any other change (edited tooling, a deletion, two assets at once) is a
+judgement call, so it asks for `-m` instead of guessing.
+
+The good path keeps the description out of history as a `TODO`:
+
+```bash
+vdr add ./logo.png image "[brand,logo]"   # lands with description: TODO
+#   ... write the real description in manifest.json ...
+vdr sync
+vdr commit --push
+```
+
+`vdr add --commit --push` does the whole loop in one go, which is the shortcut
+rather than the good path: it commits with the description still `TODO`, and
+says so. `vdr status --check` is the one to hang off a shell prompt or a
+pre-flight check — note it answers a different question from `vdr sync --check`,
+which compares the manifests against the files on disk and says nothing about
+git.
 
 ### Search vs. get
 

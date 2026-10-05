@@ -27,15 +27,25 @@ Convenience:
     vdr cp neko-purple ./MyApp        copy an asset into a project
     vdr sync [--check]                rebuild the manifests
 
+Versioning -- the store is a git repo, and an asset nobody pushed is an asset
+nobody else has:
+
+    vdr status                        branch, pending changes, unpushed commits
+    vdr status --check                exit 1 if anything is uncommitted or unpushed
+    vdr commit --push                 stage, commit, push -- message written for you
+    vdr add logo.png --commit --push  add and close the loop in one command
+
 Aliases address exactly one file; tags select groups. Every command that
 mutates the store rewrites MANIFEST.md and manifest.json, and refuses to leave
-either in a broken state.
+either in a broken state. Nothing writes git history behind your back: `vdr
+commit` is the only command that does, and only after showing what it will say.
 """
 import argparse
 import fnmatch
 import json
 import os
 import shutil
+import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -116,6 +126,14 @@ def raws(doc):
 def by_alias(doc, alias):
     for item in curated(doc):
         if alias in item.get("aliases", []):
+            return item
+    return None
+
+
+def by_path(doc, path):
+    """The curated item at a store-relative path -- git speaks in paths."""
+    for item in curated(doc):
+        if item["path"] == path:
             return item
     return None
 
@@ -284,8 +302,11 @@ def infer_tags(measured, rtype, stem):
 # --------------------------------------------------------------------------- #
 # writing
 # --------------------------------------------------------------------------- #
-def commit(mutate, quiet=False):
-    """Apply a change to manifest.json, then rebuild -- rolling back on error."""
+def write_manifest(mutate, quiet=False):
+    """Apply a change to manifest.json, then rebuild -- rolling back on error.
+
+    Nothing to do with git: this writes the index, `vdr commit` writes history.
+    """
     before = open(MANIFEST_JSON, encoding="utf-8").read()
     doc = json.loads(before)
     mutate(doc)
@@ -333,6 +354,178 @@ def prune_empty(path):
     while os.path.isdir(path) and path != ROOT and not os.listdir(path):
         os.rmdir(path)
         path = os.path.dirname(path)
+
+
+# --------------------------------------------------------------------------- #
+# git
+#
+# An asset that reached the store but not the remote is an asset the other
+# machines do not have. These wrap the three questions worth asking -- what
+# changed, is it committed, is it pushed -- and nothing more.
+# --------------------------------------------------------------------------- #
+def git(*argv):
+    """Run git in the store root. Returns (code, stdout, stderr).
+
+    stdout keeps its leading whitespace -- `status --porcelain` carries the
+    staged/unstaged distinction in column one, and stripping it loses a
+    character of the first path.
+    """
+    try:
+        p = subprocess.run(("git",) + argv, cwd=ROOT, capture_output=True,
+                           text=True, encoding="utf-8", errors="replace")
+    except FileNotFoundError:
+        die("git is not on PATH -- cannot version the store")
+    return p.returncode, (p.stdout or "").rstrip(), (p.stderr or "").strip()
+
+
+def require_repo():
+    code, out, _ = git("rev-parse", "--is-inside-work-tree")
+    if code or out != "true":
+        die("the store is not a git repository -- nothing to version")
+
+
+def git_branch():
+    _, branch, _ = git("rev-parse", "--abbrev-ref", "HEAD")
+    return branch
+
+
+def git_pending():
+    """Everything git sees as changed, as (status, path) in porcelain order."""
+    _, out, _ = git("status", "--porcelain")
+    rows = []
+    for line in out.splitlines():
+        if not line.strip():
+            continue
+        status, path = line[:2].strip(), line[3:].strip()
+        # A rename reads "old -> new"; the new name is the one worth reporting.
+        if " -> " in path:
+            path = path.split(" -> ", 1)[1]
+        rows.append((status, path.strip('"')))
+    return rows
+
+
+def git_drift():
+    """(ahead, behind, upstream) against the tracking branch, or Nones if none."""
+    code, up, _ = git("rev-parse", "--abbrev-ref",
+                      "--symbolic-full-name", "@{upstream}")
+    if code:
+        return None, None, None
+    _, counts, _ = git("rev-list", "--left-right", "--count", "%s...HEAD" % up)
+    parts = counts.split() + ["0", "0"]
+    return int(parts[1]), int(parts[0]), up      # left is upstream, right is us
+
+
+def primary_alias(item):
+    """The name a human would use: the shortest alias, bare one over dotted."""
+    aliases = item.get("aliases", [])
+    if not aliases:
+        return os.path.splitext(os.path.basename(item["path"]))[0]
+    bare = [a for a in aliases if "." not in a]
+    return sorted(bare or aliases, key=lambda a: (len(a), a))[0]
+
+
+def asset_message(pending):
+    """The commit message for an added asset, or None if that is not the change.
+
+    Only a plain `vdr add` gets written for you. Anything else -- edited code,
+    a deletion, several assets at once -- is a judgement call, so it wants -m.
+    """
+    doc = load()
+    added, other = [], []
+    for status, path in pending:
+        if path in ("manifest.json", "MANIFEST.md"):
+            continue                              # always travels with a change
+        if path.startswith(gen.RAW_DIR + "/"):
+            continue                              # the raw original follows its file
+        item = by_path(doc, path)
+        if item is not None and status in ("??", "A", "AM"):
+            added.append(item)
+        else:
+            other.append(path)
+    if len(added) != 1 or other:
+        return None
+
+    item = added[0]
+    stem = item.get("title") or os.path.splitext(os.path.basename(item["path"]))[0]
+    ext = os.path.splitext(item["path"])[1]
+    lines = [
+        "Add item: %s (%s) — alias `%s`" % (stem, ext, primary_alias(item)),
+        "",
+        "New asset in the store, registered with `vdr add`:",
+        "",
+        "- item:     %s" % stem,
+        "- file:     %s" % item["path"],
+        "- aliases:  %s" % (", ".join(item.get("aliases", [])) or "-"),
+        "- tags:     %s" % (", ".join(item.get("tags", [])) or "-"),
+    ]
+    if item.get("source"):
+        lines.append("- raw:      %s" % item["source"])
+    if item.get("derivation") == "converted":
+        lines.append("- built:    converted on the way in, not an original")
+    if item.get("description") == "TODO":
+        lines += ["", "Its description in manifest.json is still TODO."]
+    return "\n".join(lines) + "\n"
+
+
+def git_push():
+    """Push the current branch, setting an upstream the first time."""
+    ahead, _, up = git_drift()
+    if up is None:
+        branch = git_branch()
+        print("no upstream for %s -- setting origin/%s" % (branch, branch))
+        code, out, err = git("push", "--set-upstream", "origin", branch)
+    else:
+        code, out, err = git("push")
+    if code:
+        die("push failed:\n" + (err or out or "git said nothing"))
+    print("pushed %s" % (("%d commit(s)" % ahead) if ahead else "(already current)"))
+    return 0
+
+
+def do_commit(message=None, yes=False, push=False):
+    """Stage the store, commit, and optionally push. Returns an exit code."""
+    require_repo()
+    pending = git_pending()
+
+    if not pending:
+        ahead, _, _ = git_drift()
+        if push and ahead:
+            return git_push()
+        print("nothing to commit" + (", nothing to push" if push else ""))
+        return 0
+
+    message = message or asset_message(pending)
+    if message is None:
+        die("this change is not a single `vdr add` -- write the message with -m")
+
+    print("about to commit:")
+    for status, path in pending:
+        print("  %-2s %s" % (status, path))
+    print()
+    for line in message.rstrip("\n").splitlines():
+        print("  | " + line)
+    print()
+    action = "commit %d path(s) and push?" if push else "commit %d path(s)?"
+    if not confirm(action % len(pending), yes):
+        print("cancelled")
+        return 1
+
+    code, out, err = git("add", "-A", "--", ".")
+    if code:
+        die("could not stage:\n" + (err or out))
+    # -F - keeps the message off the command line, where Windows would have to
+    # guess an encoding for the em dash.
+    try:
+        p = subprocess.run(("git", "commit", "-F", "-"), cwd=ROOT, input=message,
+                           capture_output=True, text=True,
+                           encoding="utf-8", errors="replace")
+    except FileNotFoundError:
+        die("git is not on PATH -- cannot version the store")
+    if p.returncode:
+        die("commit failed:\n" + ((p.stderr or p.stdout or "").strip()))
+    _, head, _ = git("log", "--oneline", "-1")
+    print("committed %s" % head)
+    return git_push() if push else 0
 
 
 # --------------------------------------------------------------------------- #
@@ -464,7 +657,7 @@ def cmd_reg(args):
             if it["path"] == target:
                 it.setdefault("aliases", []).append(alias)
 
-    commit(mutate, quiet=True)
+    write_manifest(mutate, quiet=True)
     print("%s  ->  %s" % (alias, target))
     return 0
 
@@ -485,7 +678,7 @@ def cmd_rem(args):
             if it["path"] == target:
                 it["aliases"] = [a for a in it.get("aliases", []) if a != args.alias]
 
-    commit(mutate, quiet=True)
+    write_manifest(mutate, quiet=True)
     print("removed %r from %s" % (args.alias, target))
     return 0
 
@@ -571,7 +764,7 @@ def cmd_add(args):
                 "derivation": "converted" if convert else "copy",
             })
 
-        commit(mutate, quiet=True)
+        write_manifest(mutate, quiet=True)
     except BaseException:
         for path in reversed(created):
             if os.path.exists(path):
@@ -591,6 +784,13 @@ def cmd_add(args):
                               "" if args.tags or not tags else " (inferred)"))
     print("  aliases %s" % " ".join(aliases))
     print("\nnow write its description in manifest.json (currently TODO)")
+
+    if args.commit or args.push:
+        # Committing here bakes the TODO into history. It is the shortcut, not
+        # the good path: describe the asset first, then `vdr commit --push`.
+        print("committing with the description still TODO")
+        return do_commit(None, args.yes, args.push)
+    print("then `vdr commit --push`")
     return 0
 
 
@@ -681,6 +881,56 @@ def _sync_check():
     return gen.main()
 
 
+def cmd_status(args):
+    require_repo()
+    pending = git_pending()
+    ahead, behind, up = git_drift()
+    todo = [i["path"] for i in curated(load()) if i.get("description") == "TODO"]
+
+    if args.check:
+        # For a hook or a pre-flight check: the lines that are wrong, and an
+        # exit code. A TODO description is a manifest matter, not a git one, so
+        # it is reported but does not fail the check.
+        for _, path in pending:
+            print("uncommitted  " + path)
+        if ahead:
+            print("unpushed     %d commit(s) on %s" % (ahead, git_branch()))
+        for path in todo:
+            print("note         %s still has a TODO description" % path)
+        return 1 if (pending or ahead) else 0
+
+    print("branch    %s" % git_branch())
+    if up is None:
+        print("upstream  none -- `vdr commit --push` will set one")
+    else:
+        drift = []
+        if ahead:
+            drift.append("%d ahead" % ahead)
+        if behind:
+            drift.append("%d behind" % behind)
+        print("upstream  %s%s" % (up, " (%s)" % ", ".join(drift) if drift else " (in sync)"))
+
+    if pending:
+        print("\n%d uncommitted path(s):" % len(pending))
+        for status, path in pending:
+            print("  %-2s %s" % (status, path))
+    else:
+        print("\nworking tree clean")
+
+    if todo:
+        print("\n%d item(s) still described as TODO:" % len(todo))
+        for path in todo:
+            print("  " + path)
+
+    if pending or ahead:
+        print("\nrun `vdr commit --push` to close the loop")
+    return 0
+
+
+def cmd_commit(args):
+    return do_commit(args.message, args.yes, args.push)
+
+
 # --------------------------------------------------------------------------- #
 def build_parser():
     ap = argparse.ArgumentParser(
@@ -738,6 +988,9 @@ def build_parser():
     p.add_argument("--no-autos", action="store_true", help="do not infer the type")
     p.add_argument("--no-auto-tags", action="store_true", help="do not infer tags")
     p.add_argument("--force", action="store_true", help="replace an existing curated file")
+    p.add_argument("--commit", action="store_true", help="commit the add when it succeeds")
+    p.add_argument("--push", action="store_true", help="and push it (implies --commit)")
+    p.add_argument("--yes", action="store_true", help="do not ask before committing")
     p.set_defaults(fn=cmd_add)
 
     p = sub.add_parser("del", help="delete the curated file, keep its raw original")
@@ -759,6 +1012,18 @@ def build_parser():
     p = sub.add_parser("sync", help="rebuild the manifests")
     p.add_argument("--check", action="store_true", help="verify without writing")
     p.set_defaults(fn=cmd_sync)
+
+    p = sub.add_parser("status", help="pending changes and unpushed commits")
+    p.add_argument("--check", action="store_true",
+                   help="exit 1 if anything is uncommitted or unpushed")
+    p.set_defaults(fn=cmd_status)
+
+    p = sub.add_parser("commit", help="stage and commit the store, optionally pushing")
+    p.add_argument("-m", "--message",
+                   help="the message (written for you after a plain `vdr add`)")
+    p.add_argument("--push", action="store_true", help="push once committed")
+    p.add_argument("--yes", action="store_true", help="do not ask first")
+    p.set_defaults(fn=cmd_commit)
 
     return ap
 

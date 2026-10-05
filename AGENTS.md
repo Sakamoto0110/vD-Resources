@@ -115,6 +115,23 @@ replace the `TODO` description it leaves in `manifest.json` and re-run
 Never write into a category folder by hand without running `vdr sync` after —
 the manifest is the index everything else relies on.
 
+**An add is not finished until it is committed and pushed.** The store is a git
+repo, and an asset that only exists in this folder is an asset the other
+machines do not have. So the full sequence is:
+
+```bash
+vdr add ./thing.png image "[brand,ui]"   # lands with description: TODO
+#   ... write the real description in manifest.json ...
+vdr sync
+vdr commit --push                        # message written for you
+```
+
+`vdr commit` shows the paths and the message and asks before writing anything;
+`--yes` skips the question. After a plain `vdr add` it composes the message
+itself; for any other change it asks for `-m` rather than guessing. Check where
+things stand at any time with `vdr status`, or `vdr status --check`, which exits
+1 if anything is uncommitted or unpushed.
+
 ## What not to do
 
 - Do not generate a replacement icon or logo. If the store has no fitting
