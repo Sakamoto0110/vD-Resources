@@ -390,8 +390,13 @@ def git_branch():
 
 
 def git_pending():
-    """Everything git sees as changed, as (status, path) in porcelain order."""
-    _, out, _ = git("status", "--porcelain")
+    """Everything git sees as changed, as (status, path) in porcelain order.
+
+    -uall spells out untracked files instead of collapsing a wholly new folder
+    into `images/`, which is what the first asset of a fresh category looks
+    like -- and a folder is not a path the manifest can be matched against.
+    """
+    _, out, _ = git("status", "--porcelain", "-uall")
     rows = []
     for line in out.splitlines():
         if not line.strip():
@@ -416,10 +421,19 @@ def git_drift():
 
 
 def primary_alias(item):
-    """The name a human would use: the shortest alias, bare one over dotted."""
+    """The name a human would use for this one file.
+
+    The alias matching the curated stem, when there is one: a file can also
+    carry a family shortcut -- `neko` lives on neko-purple.ico -- and picking
+    the shortest would name the family instead of the item. Failing that, the
+    shortest bare alias, then the shortest of any.
+    """
+    stem = os.path.splitext(os.path.basename(item["path"]))[0]
     aliases = item.get("aliases", [])
     if not aliases:
-        return os.path.splitext(os.path.basename(item["path"]))[0]
+        return stem
+    if stem in aliases:
+        return stem
     bare = [a for a in aliases if "." not in a]
     return sorted(bare or aliases, key=lambda a: (len(a), a))[0]
 
