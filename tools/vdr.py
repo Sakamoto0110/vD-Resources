@@ -80,6 +80,8 @@ TYPE_CATEGORY = {
     "spritesheet": "spritesheets",
     "sound": "sounds",
     "font": "fonts",
+    "script": "scripts",
+    "data": "data",
 }
 
 EXT_TYPE = {
@@ -89,6 +91,9 @@ EXT_TYPE = {
     ".svg": "vector",
     ".wav": "sound", ".mp3": "sound", ".ogg": "sound", ".flac": "sound",
     ".ttf": "font", ".otf": "font", ".woff": "font", ".woff2": "font",
+    ".py": "script", ".ps1": "script", ".sh": "script",
+    ".cmd": "script", ".bat": "script",
+    ".json": "data", ".csv": "data", ".tsv": "data",
 }
 
 # Types whose curated file has a fixed extension regardless of what came in.
@@ -147,7 +152,14 @@ def by_path(doc, path):
 
 
 def resolve(doc, ref):
-    """An alias, a filename, or a path -- all reach the same item."""
+    """An alias, a filename, a path, or a filename without its extension.
+
+    Aliases win outright, so an explicit short name still beats any filename
+    that happens to share its stem. The extension-less form exists so a set of
+    sixty generated sprites does not need sixty hand-written aliases to be
+    reachable as `gate-and-64`; it refuses when two files share a stem, since
+    an address that means two things is worse than one that fails.
+    """
     item = by_alias(doc, ref)
     if item:
         return item
@@ -155,7 +167,13 @@ def resolve(doc, ref):
     for item in curated(doc):
         if item["path"] == norm or os.path.basename(item["path"]) == norm:
             return item
-    return None
+    stem_hits = [i for i in curated(doc)
+                 if os.path.splitext(os.path.basename(i["path"]))[0] == norm]
+    if len(stem_hits) > 1:
+        die("%r names %d files -- say which: %s"
+            % (ref, len(stem_hits),
+               ", ".join(os.path.basename(i["path"]) for i in stem_hits)))
+    return stem_hits[0] if stem_hits else None
 
 
 def require(doc, ref):
@@ -1122,6 +1140,120 @@ def cmd_add(args):
     return 0
 
 
+def cmd_addset(args):
+    """Register a whole generated set in one go.
+
+    A script that draws sixty sprites produces one asset conceptually and sixty
+    files practically. Adding them one at a time would mean sixty preflights,
+    sixty raw/ duplicates and sixty descriptions for twelve drawings at five
+    sizes -- so this takes the set's description once, and lets each row's own
+    filename and shape carry the specifics.
+    """
+    if not os.path.isdir(args.folder):
+        die("not a folder: " + args.folder)
+    doc = load()
+
+    category = args.category or TYPE_CATEGORY.get(args.type)
+    if not category:
+        die("no category known for type %r -- pass --category" % args.type)
+
+    globs = args.glob or ["*"]
+    names = sorted(f for f in os.listdir(args.folder)
+                   if os.path.isfile(os.path.join(args.folder, f))
+                   and any(fnmatch.fnmatch(f.lower(), g.lower()) for g in globs))
+    if not names:
+        die("nothing in %s matches %s" % (args.folder, " or ".join(globs)))
+
+    if args.generated_by and not os.path.exists(
+            os.path.join(ROOT, args.generated_by.replace("/", os.sep))):
+        die("--generated-by %r is not in the store -- add the script first, so "
+            "the provenance points at something that exists" % args.generated_by)
+
+    tags = parse_tag_list(args.tags) if args.tags else []
+
+    # ---- preflight every alias before a single file is copied ----
+    plan, claimed = [], {}
+    for name in names:
+        cur_rel = rel("%s/%s" % (category, name))
+        alias = name
+        owner = by_alias(doc, alias)
+        if owner and owner["path"] != cur_rel:
+            die("alias %r already points at %s (nothing copied)"
+                % (alias, owner["path"]))
+        if source_by_alias(doc, alias):
+            die("alias %r is already a source (nothing copied)" % alias)
+        if alias in claimed:
+            die("alias %r would be claimed twice (nothing copied)" % alias)
+        claimed[alias] = cur_rel
+        dst = os.path.join(ROOT, category, name)
+        if os.path.exists(dst) and not args.force:
+            die("%s already exists -- pass --force to replace (nothing copied)"
+                % cur_rel)
+        plan.append((os.path.join(args.folder, name), dst, cur_rel, alias))
+
+    print("about to add %s to %s/" % (gen.plural(len(plan), "file"), category))
+    for _, _, cur_rel, _ in plan[:4]:
+        print("  " + cur_rel)
+    if len(plan) > 4:
+        print("  ... and %d more" % (len(plan) - 4))
+    if not confirm("add %s?" % gen.plural(len(plan), "file"), args.yes):
+        print("cancelled")
+        return 1
+
+    created = []
+    try:
+        os.makedirs(os.path.join(ROOT, category), exist_ok=True)
+        for src, dst, _, _ in plan:
+            if not os.path.exists(dst):
+                created.append(dst)
+            shutil.copy2(src, dst)
+
+        def mutate(d):
+            cat = d["categories"].setdefault(category, {"description": "", "items": []})
+            keep = {cur_rel for _, _, cur_rel, _ in plan}
+            cat["items"] = [i for i in cat["items"] if i["path"] not in keep]
+            for _, dst, cur_rel, alias in plan:
+                stem = os.path.splitext(os.path.basename(cur_rel))[0]
+                own = set()
+                if args.name_tags:
+                    # `gate-xor-64` is a xor; the 64 is a size, not a kind.
+                    own = {s for s in stem.split("-") if s and not s.isdigit()}
+                item = {
+                    "path": cur_rel, "aliases": [alias], "title": stem,
+                    "description": args.description,
+                    "tags": sorted(set(tags) | own | set(
+                        [] if args.no_auto_tags
+                        else infer_tags(gen.measure(dst, cur_rel), args.type, stem))),
+                }
+                if args.generated_by:
+                    # Generated output has no raw original worth keeping: the
+                    # script and the command are the provenance, and sixty byte
+                    # copies in raw/ would prove nothing git does not.
+                    item["source"] = args.generated_by
+                    item["derivation"] = "generated"
+                cat["items"].append(item)
+            cat["items"].sort(key=lambda i: i["path"])
+
+        write_manifest(mutate, quiet=True)
+    except BaseException:
+        for path in reversed(created):
+            if os.path.exists(path):
+                os.remove(path)
+                prune_empty(path)
+        if created:
+            gen.regenerate()
+            print("vdr: undid %d copied file(s)" % len(created), file=sys.stderr)
+        raise
+
+    print("added %s to %s/" % (gen.plural(len(plan), "file"), category))
+    print("  tags        %s%s" % (" ".join(tags) or "-",
+                                  "" if args.no_auto_tags else " + inferred"))
+    if args.generated_by:
+        print("  generated   from %s" % args.generated_by)
+    print("  description shared across the set")
+    return 0
+
+
 def _delete(args, also_source):
     doc = load()
     item = require(doc, args.alias)
@@ -1452,6 +1584,26 @@ def build_parser():
     p.add_argument("--push", action="store_true", help="and push it (implies --commit)")
     p.add_argument("--yes", action="store_true", help="do not ask before committing")
     p.set_defaults(fn=cmd_add)
+
+    p = sub.add_parser("addset", help="register a folder of generated files as one set")
+    p.add_argument("folder")
+    p.add_argument("type", choices=sorted(TYPE_CATEGORY))
+    p.add_argument("tags", nargs="?", help="[tag1,tag2] shared by the whole set")
+    p.add_argument("--description", required=True,
+                   help="one description for the set; each row carries its own "
+                        "filename and shape")
+    p.add_argument("--glob", action="append",
+                   help="which files to take, repeatable (default: all)")
+    p.add_argument("--name-tags", action="store_true",
+                   help="also tag each file by its name segments, numbers aside")
+    p.add_argument("--generated-by",
+                   help="store path of the script that produced these; records "
+                        "derivation=generated and skips the raw/ copies")
+    p.add_argument("--category", help="override the folder the type maps to")
+    p.add_argument("--no-auto-tags", action="store_true")
+    p.add_argument("--force", action="store_true", help="replace existing files")
+    p.add_argument("--yes", action="store_true")
+    p.set_defaults(fn=cmd_addset)
 
     p = sub.add_parser("del", help="delete the curated file, keep its raw original")
     p.add_argument("alias")

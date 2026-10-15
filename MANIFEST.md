@@ -1,6 +1,6 @@
 # Manifest
 
-Inventory of this repository: **13 curated files** across **3 categories**, plus **12 raw originals**.
+Inventory of this repository: **87 curated files** across **7 categories**, plus **13 raw originals**.
 
 Generated `2026-10-15` by [`tools/gen_manifest.py`](tools/gen_manifest.py). Do not edit the tables by hand -- edit [`manifest.json`](manifest.json) and re-run the script.
 
@@ -10,10 +10,14 @@ Curated names follow `<family>-<variant>[-<modifier>].<ext>`, lowercase kebab-ca
 
 | Category | Count | Contents |
 |---|---|---|
+| [`data/`](data) | 1 file | Data files that describe other assets -- coordinates, anchors, generation options. Not art and not images: a sprite's pin anchors and hit box live here while the sprite itself lives in `sprites/`. |
 | [`images/`](images) | 1 file | Bitmaps that are not our own marks: third-party brand images we are allowed to show (each item says under which terms). |
 | [`logos/`](logos) | 5 files | The nekolib cat mark as a transparent PNG, one file per color variant. All are 838x855 with alpha and share the same silhouette, so they are drop-in swaps for each other. |
+| [`scripts/`](scripts) | 1 file | Generators, kept because the assets they produce are only reproducible with them. One subfolder per script, holding the script and a `README.md` documenting every option -- the README is deliberately not a manifest item, since it is prose for a human and the manifest indexes assets. Any item elsewhere whose derivation reads `generated` names its script here as its source. |
+| [`sprites/`](sprites) | 60 files | Game sprites: square, transparent PNGs meant to be drawn by an engine rather than looked at. The logic set is white-stroked on purpose so a runtime sprite tint can color it. Each size is a separate file because each is drawn and supersampled at its own resolution -- reducing the largest is not equivalent (about 10/255 mean channel difference against the native 32 px), so regenerate with the script's `--sizes` rather than scaling these. |
+| [`vectors/`](vectors) | 12 files | Resolution-independent masters. Where a raster set was generated from geometry, the SVG is the shape with no size chosen yet; to get a raster at a new size, re-run the generator rather than scaling a PNG. |
 | [`windows_icons/`](windows_icons) | 7 files | Multi-resolution `.ico` files for Windows apps -- WPF/WinForms `<ApplicationIcon>`, Win32 resource scripts, shortcuts. Every icon carries 16/32/48/64/128/256 px frames at 32bpp. The neko set stores BMP below 256 and PNG at 256 (the layout legacy Win32 icon loaders can read); `pixie.ico` is PNG-compressed at every size, which anything from Vista on reads fine. Note the neko mark is drawn with hairline strokes: below ~32px it thins out badly, so prefer a solid glyph if you need a tray icon. |
-| [`raw/`](raw) | 12 files | originals, listed at the end |
+| [`raw/`](raw) | 13 files | originals, listed at the end |
 
 ## Aliases
 
@@ -21,6 +25,69 @@ What to call a file when asking for it. Each one addresses exactly one file — 
 
 | Alias | File |
 |---|---|
+| `gate-and-128.png` | [`sprites/gate-and-128.png`](sprites/gate-and-128.png) |
+| `gate-and-256.png` | [`sprites/gate-and-256.png`](sprites/gate-and-256.png) |
+| `gate-and-32.png` | [`sprites/gate-and-32.png`](sprites/gate-and-32.png) |
+| `gate-and-512.png` | [`sprites/gate-and-512.png`](sprites/gate-and-512.png) |
+| `gate-and-64.png` | [`sprites/gate-and-64.png`](sprites/gate-and-64.png) |
+| `gate-and.svg` | [`vectors/gate-and.svg`](vectors/gate-and.svg) |
+| `gate-buf-128.png` | [`sprites/gate-buf-128.png`](sprites/gate-buf-128.png) |
+| `gate-buf-256.png` | [`sprites/gate-buf-256.png`](sprites/gate-buf-256.png) |
+| `gate-buf-32.png` | [`sprites/gate-buf-32.png`](sprites/gate-buf-32.png) |
+| `gate-buf-512.png` | [`sprites/gate-buf-512.png`](sprites/gate-buf-512.png) |
+| `gate-buf-64.png` | [`sprites/gate-buf-64.png`](sprites/gate-buf-64.png) |
+| `gate-buf.svg` | [`vectors/gate-buf.svg`](vectors/gate-buf.svg) |
+| `gate-nand-128.png` | [`sprites/gate-nand-128.png`](sprites/gate-nand-128.png) |
+| `gate-nand-256.png` | [`sprites/gate-nand-256.png`](sprites/gate-nand-256.png) |
+| `gate-nand-32.png` | [`sprites/gate-nand-32.png`](sprites/gate-nand-32.png) |
+| `gate-nand-512.png` | [`sprites/gate-nand-512.png`](sprites/gate-nand-512.png) |
+| `gate-nand-64.png` | [`sprites/gate-nand-64.png`](sprites/gate-nand-64.png) |
+| `gate-nand.svg` | [`vectors/gate-nand.svg`](vectors/gate-nand.svg) |
+| `gate-nor-128.png` | [`sprites/gate-nor-128.png`](sprites/gate-nor-128.png) |
+| `gate-nor-256.png` | [`sprites/gate-nor-256.png`](sprites/gate-nor-256.png) |
+| `gate-nor-32.png` | [`sprites/gate-nor-32.png`](sprites/gate-nor-32.png) |
+| `gate-nor-512.png` | [`sprites/gate-nor-512.png`](sprites/gate-nor-512.png) |
+| `gate-nor-64.png` | [`sprites/gate-nor-64.png`](sprites/gate-nor-64.png) |
+| `gate-nor.svg` | [`vectors/gate-nor.svg`](vectors/gate-nor.svg) |
+| `gate-not-128.png` | [`sprites/gate-not-128.png`](sprites/gate-not-128.png) |
+| `gate-not-256.png` | [`sprites/gate-not-256.png`](sprites/gate-not-256.png) |
+| `gate-not-32.png` | [`sprites/gate-not-32.png`](sprites/gate-not-32.png) |
+| `gate-not-512.png` | [`sprites/gate-not-512.png`](sprites/gate-not-512.png) |
+| `gate-not-64.png` | [`sprites/gate-not-64.png`](sprites/gate-not-64.png) |
+| `gate-not.svg` | [`vectors/gate-not.svg`](vectors/gate-not.svg) |
+| `gate-or-128.png` | [`sprites/gate-or-128.png`](sprites/gate-or-128.png) |
+| `gate-or-256.png` | [`sprites/gate-or-256.png`](sprites/gate-or-256.png) |
+| `gate-or-32.png` | [`sprites/gate-or-32.png`](sprites/gate-or-32.png) |
+| `gate-or-512.png` | [`sprites/gate-or-512.png`](sprites/gate-or-512.png) |
+| `gate-or-64.png` | [`sprites/gate-or-64.png`](sprites/gate-or-64.png) |
+| `gate-or.svg` | [`vectors/gate-or.svg`](vectors/gate-or.svg) |
+| `gate-xnor-128.png` | [`sprites/gate-xnor-128.png`](sprites/gate-xnor-128.png) |
+| `gate-xnor-256.png` | [`sprites/gate-xnor-256.png`](sprites/gate-xnor-256.png) |
+| `gate-xnor-32.png` | [`sprites/gate-xnor-32.png`](sprites/gate-xnor-32.png) |
+| `gate-xnor-512.png` | [`sprites/gate-xnor-512.png`](sprites/gate-xnor-512.png) |
+| `gate-xnor-64.png` | [`sprites/gate-xnor-64.png`](sprites/gate-xnor-64.png) |
+| `gate-xnor.svg` | [`vectors/gate-xnor.svg`](vectors/gate-xnor.svg) |
+| `gate-xor-128.png` | [`sprites/gate-xor-128.png`](sprites/gate-xor-128.png) |
+| `gate-xor-256.png` | [`sprites/gate-xor-256.png`](sprites/gate-xor-256.png) |
+| `gate-xor-32.png` | [`sprites/gate-xor-32.png`](sprites/gate-xor-32.png) |
+| `gate-xor-512.png` | [`sprites/gate-xor-512.png`](sprites/gate-xor-512.png) |
+| `gate-xor-64.png` | [`sprites/gate-xor-64.png`](sprites/gate-xor-64.png) |
+| `gate-xor.svg` | [`vectors/gate-xor.svg`](vectors/gate-xor.svg) |
+| `gates.json` | [`data/gates.json`](data/gates.json) |
+| `lamp-off-128.png` | [`sprites/lamp-off-128.png`](sprites/lamp-off-128.png) |
+| `lamp-off-256.png` | [`sprites/lamp-off-256.png`](sprites/lamp-off-256.png) |
+| `lamp-off-32.png` | [`sprites/lamp-off-32.png`](sprites/lamp-off-32.png) |
+| `lamp-off-512.png` | [`sprites/lamp-off-512.png`](sprites/lamp-off-512.png) |
+| `lamp-off-64.png` | [`sprites/lamp-off-64.png`](sprites/lamp-off-64.png) |
+| `lamp-off.svg` | [`vectors/lamp-off.svg`](vectors/lamp-off.svg) |
+| `lamp-on-128.png` | [`sprites/lamp-on-128.png`](sprites/lamp-on-128.png) |
+| `lamp-on-256.png` | [`sprites/lamp-on-256.png`](sprites/lamp-on-256.png) |
+| `lamp-on-32.png` | [`sprites/lamp-on-32.png`](sprites/lamp-on-32.png) |
+| `lamp-on-512.png` | [`sprites/lamp-on-512.png`](sprites/lamp-on-512.png) |
+| `lamp-on-64.png` | [`sprites/lamp-on-64.png`](sprites/lamp-on-64.png) |
+| `lamp-on.svg` | [`vectors/lamp-on.svg`](vectors/lamp-on.svg) |
+| `logic-gates` | [`scripts/logic-gates/logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| `logic_gates.py` | [`scripts/logic-gates/logic_gates.py`](scripts/logic-gates/logic_gates.py) |
 | `neko` | [`windows_icons/neko-purple.ico`](windows_icons/neko-purple.ico) |
 | `neko-blue` | [`windows_icons/neko-blue.ico`](windows_icons/neko-blue.ico) |
 | `neko-blue.ico` | [`windows_icons/neko-blue.ico`](windows_icons/neko-blue.ico) |
@@ -39,9 +106,29 @@ What to call a file when asking for it. Each one addresses exactly one file — 
 | `neko-white.png` | [`logos/neko-white.png`](logos/neko-white.png) |
 | `pixie` | [`windows_icons/pixie.ico`](windows_icons/pixie.ico) |
 | `pixie.ico` | [`windows_icons/pixie.ico`](windows_icons/pixie.ico) |
+| `power-off-128.png` | [`sprites/power-off-128.png`](sprites/power-off-128.png) |
+| `power-off-256.png` | [`sprites/power-off-256.png`](sprites/power-off-256.png) |
+| `power-off-32.png` | [`sprites/power-off-32.png`](sprites/power-off-32.png) |
+| `power-off-512.png` | [`sprites/power-off-512.png`](sprites/power-off-512.png) |
+| `power-off-64.png` | [`sprites/power-off-64.png`](sprites/power-off-64.png) |
+| `power-off.svg` | [`vectors/power-off.svg`](vectors/power-off.svg) |
+| `power-on-128.png` | [`sprites/power-on-128.png`](sprites/power-on-128.png) |
+| `power-on-256.png` | [`sprites/power-on-256.png`](sprites/power-on-256.png) |
+| `power-on-32.png` | [`sprites/power-on-32.png`](sprites/power-on-32.png) |
+| `power-on-512.png` | [`sprites/power-on-512.png`](sprites/power-on-512.png) |
+| `power-on-64.png` | [`sprites/power-on-64.png`](sprites/power-on-64.png) |
+| `power-on.svg` | [`vectors/power-on.svg`](vectors/power-on.svg) |
 | `vlc` | [`windows_icons/vlc.ico`](windows_icons/vlc.ico) |
 | `vlc.ico` | [`windows_icons/vlc.ico`](windows_icons/vlc.ico) |
 | `vlc.png` | [`images/vlc.png`](images/vlc.png) |
+
+## [`data/`](data)
+
+Data files that describe other assets -- coordinates, anchors, generation options. Not art and not images: a sprite's pin anchors and hit box live here while the sprite itself lives in `sprites/`.
+
+| File | Also known as | Description | Shape | Color | Size | Source |
+|---|---|---|---|---|---|---|
+| [`gates.json`](data/gates.json) | — | Pin anchors and body boxes for the logic sprite set, in sprite units (0 to 1, Y down), identical at every size so one file serves all five. Also records the options the set was drawn with. Format is documented in `scripts/logic-gates/README.md`. | — | — | 23 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
 
 ## [`images/`](images)
 
@@ -64,6 +151,102 @@ The nekolib cat mark as a transparent PNG, one file per color variant. All are 8
 | <img src="logos/neko-white.png" width="26">| [`neko-white.png`](logos/neko-white.png) | — | Flat white with a magenta eye accent, for dark backgrounds. | PNG 838×855 | `#FFFFFF` `#FF0094` | 18 KB | [`Neko_Logo_White.png`](raw/neko-logo/Neko_Logo_White.png) |
 
 - **neko-white.png** -- The only variant that is not strictly monochrome: the closed eye is `#FF0094`. Invisible on a light background.
+
+## [`scripts/`](scripts)
+
+Generators, kept because the assets they produce are only reproducible with them. One subfolder per script, holding the script and a `README.md` documenting every option -- the README is deliberately not a manifest item, since it is prose for a human and the manifest indexes assets. Any item elsewhere whose derivation reads `generated` names its script here as its source.
+
+| File | Also known as | Description | Shape | Color | Size | Source |
+|---|---|---|---|---|---|---|
+| [`logic_gates.py`](scripts/logic-gates/logic_gates.py) | `logic-gates` | Draws the whole logic sandbox sprite set from geometry: the eight gates (AND, OR, NOT, XOR, NAND, NOR, XNOR, BUF), the power source and the lamp, at any size, plus the SVG masters and `gates.json`. Nothing is hand-painted, so one stroke width and one alignment hold across the set and any sprite can be redrawn at another size or style. | — | — | 14 KB | [`logic_gates.py`](raw/logic-gates/logic_gates.py) |
+
+- **logic_gates.py** -- Arrived from the PixieEngine session that wrote it, whose scratch folder was temporary, so this store holds the only copy -- `raw/logic-gates/logic_gates.py` is the byte-identical original. Needs Python 3 and Pillow. Everything currently in `sprites/`, `vectors/` and `data/` came from one run of `python logic_gates.py --sizes 32,64,128,256,512 --svg --sheet` on Python 3.14.7 / Pillow 12.3.0; those three outputs are one versioned set and are regenerated together. Every option, the regeneration recipe and the `gates.json` format are documented in `scripts/logic-gates/README.md`. Keep the underscore in the filename -- the README's own commands name it. That run also wrote `sheet.png`, a contact sheet of every sprite at every size for eyeballing; it is deliberately not stored, being 475 KB of preview, more than all 72 assets together, for something MANIFEST.md already does per file.
+
+## [`sprites/`](sprites)
+
+Game sprites: square, transparent PNGs meant to be drawn by an engine rather than looked at. The logic set is white-stroked on purpose so a runtime sprite tint can color it. Each size is a separate file because each is drawn and supersampled at its own resolution -- reducing the largest is not equivalent (about 10/255 mean channel difference against the native 32 px), so regenerate with the script's `--sizes` rather than scaling these.
+
+| | File | Also known as | Description | Shape | Color | Size | Source |
+|---|---|---|---|---|---|---|---|
+| <img src="sprites/gate-and-128.png" width="26">| [`gate-and-128.png`](sprites/gate-and-128.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 128×128 | `#FFFFFF` | 2 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-and-256.png" width="26">| [`gate-and-256.png`](sprites/gate-and-256.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 256×256 | `#FFFFFF` | 5 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-and-32.png" width="26">| [`gate-and-32.png`](sprites/gate-and-32.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 32×32 | `#FFFFFF` | 0 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-and-512.png" width="26">| [`gate-and-512.png`](sprites/gate-and-512.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 512×512 | `#FFFFFF` | 10 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-and-64.png" width="26">| [`gate-and-64.png`](sprites/gate-and-64.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 64×64 | `#FFFFFF` | 1 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-buf-128.png" width="26">| [`gate-buf-128.png`](sprites/gate-buf-128.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 128×128 | `#FFFFFF` | 2 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-buf-256.png" width="26">| [`gate-buf-256.png`](sprites/gate-buf-256.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 256×256 | `#FFFFFF` | 5 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-buf-32.png" width="26">| [`gate-buf-32.png`](sprites/gate-buf-32.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 32×32 | `#FFFFFF` | 1 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-buf-512.png" width="26">| [`gate-buf-512.png`](sprites/gate-buf-512.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 512×512 | `#FFFFFF` | 9 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-buf-64.png" width="26">| [`gate-buf-64.png`](sprites/gate-buf-64.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 64×64 | `#FFFFFF` | 1 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-nand-128.png" width="26">| [`gate-nand-128.png`](sprites/gate-nand-128.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 128×128 | `#FFFFFF` | 3 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-nand-256.png" width="26">| [`gate-nand-256.png`](sprites/gate-nand-256.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 256×256 | `#FFFFFF` | 6 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-nand-32.png" width="26">| [`gate-nand-32.png`](sprites/gate-nand-32.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 32×32 | `#FFFFFF` | 1 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-nand-512.png" width="26">| [`gate-nand-512.png`](sprites/gate-nand-512.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 512×512 | `#FFFFFF` | 12 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-nand-64.png" width="26">| [`gate-nand-64.png`](sprites/gate-nand-64.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 64×64 | `#FFFFFF` | 1 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-nor-128.png" width="26">| [`gate-nor-128.png`](sprites/gate-nor-128.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 128×128 | `#FFFFFF` | 3 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-nor-256.png" width="26">| [`gate-nor-256.png`](sprites/gate-nor-256.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 256×256 | `#FFFFFF` | 8 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-nor-32.png" width="26">| [`gate-nor-32.png`](sprites/gate-nor-32.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 32×32 | `#FFFFFF` | 1 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-nor-512.png" width="26">| [`gate-nor-512.png`](sprites/gate-nor-512.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 512×512 | `#FFFFFF` | 20 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-nor-64.png" width="26">| [`gate-nor-64.png`](sprites/gate-nor-64.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 64×64 | `#FFFFFF` | 1 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-not-128.png" width="26">| [`gate-not-128.png`](sprites/gate-not-128.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 128×128 | `#FFFFFF` | 3 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-not-256.png" width="26">| [`gate-not-256.png`](sprites/gate-not-256.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 256×256 | `#FFFFFF` | 6 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-not-32.png" width="26">| [`gate-not-32.png`](sprites/gate-not-32.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 32×32 | `#FFFFFF` | 1 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-not-512.png" width="26">| [`gate-not-512.png`](sprites/gate-not-512.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 512×512 | `#FFFFFF` | 12 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-not-64.png" width="26">| [`gate-not-64.png`](sprites/gate-not-64.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 64×64 | `#FFFFFF` | 1 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-or-128.png" width="26">| [`gate-or-128.png`](sprites/gate-or-128.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 128×128 | `#FFFFFF` | 3 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-or-256.png" width="26">| [`gate-or-256.png`](sprites/gate-or-256.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 256×256 | `#FFFFFF` | 8 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-or-32.png" width="26">| [`gate-or-32.png`](sprites/gate-or-32.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 32×32 | `#FFFFFF` | 1 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-or-512.png" width="26">| [`gate-or-512.png`](sprites/gate-or-512.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 512×512 | `#FFFFFF` | 18 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-or-64.png" width="26">| [`gate-or-64.png`](sprites/gate-or-64.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 64×64 | `#FFFFFF` | 1 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-xnor-128.png" width="26">| [`gate-xnor-128.png`](sprites/gate-xnor-128.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 128×128 | `#FFFFFF` | 4 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-xnor-256.png" width="26">| [`gate-xnor-256.png`](sprites/gate-xnor-256.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 256×256 | `#FFFFFF` | 10 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-xnor-32.png" width="26">| [`gate-xnor-32.png`](sprites/gate-xnor-32.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 32×32 | `#FFFFFF` | 1 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-xnor-512.png" width="26">| [`gate-xnor-512.png`](sprites/gate-xnor-512.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 512×512 | `#FFFFFF` | 23 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-xnor-64.png" width="26">| [`gate-xnor-64.png`](sprites/gate-xnor-64.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 64×64 | `#FFFFFF` | 1 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-xor-128.png" width="26">| [`gate-xor-128.png`](sprites/gate-xor-128.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 128×128 | `#FFFFFF` | 3 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-xor-256.png" width="26">| [`gate-xor-256.png`](sprites/gate-xor-256.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 256×256 | `#FFFFFF` | 10 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-xor-32.png" width="26">| [`gate-xor-32.png`](sprites/gate-xor-32.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 32×32 | `#FFFFFF` | 1 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-xor-512.png" width="26">| [`gate-xor-512.png`](sprites/gate-xor-512.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 512×512 | `#FFFFFF` | 21 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/gate-xor-64.png" width="26">| [`gate-xor-64.png`](sprites/gate-xor-64.png) | — | Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors. | PNG 64×64 | `#FFFFFF` | 1 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/lamp-off-128.png" width="26">| [`lamp-off-128.png`](sprites/lamp-off-128.png) | — | Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right. | PNG 128×128 | `#FFFFFF` | 3 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/lamp-off-256.png" width="26">| [`lamp-off-256.png`](sprites/lamp-off-256.png) | — | Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right. | PNG 256×256 | `#FFFFFF` | 7 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/lamp-off-32.png" width="26">| [`lamp-off-32.png`](sprites/lamp-off-32.png) | — | Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right. | PNG 32×32 | `#FFFFFF` | 1 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/lamp-off-512.png" width="26">| [`lamp-off-512.png`](sprites/lamp-off-512.png) | — | Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right. | PNG 512×512 | `#FFFFFF` | 15 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/lamp-off-64.png" width="26">| [`lamp-off-64.png`](sprites/lamp-off-64.png) | — | Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right. | PNG 64×64 | `#FFFFFF` | 1 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/lamp-on-128.png" width="26">| [`lamp-on-128.png`](sprites/lamp-on-128.png) | — | Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right. | PNG 128×128 | `#FFD24A` | 6 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/lamp-on-256.png" width="26">| [`lamp-on-256.png`](sprites/lamp-on-256.png) | — | Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right. | PNG 256×256 | `#FFD24A` | 12 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/lamp-on-32.png" width="26">| [`lamp-on-32.png`](sprites/lamp-on-32.png) | — | Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right. | PNG 32×32 | `#FFD24A` | 1 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/lamp-on-512.png" width="26">| [`lamp-on-512.png`](sprites/lamp-on-512.png) | — | Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right. | PNG 512×512 | `#FFD24A` | 25 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/lamp-on-64.png" width="26">| [`lamp-on-64.png`](sprites/lamp-on-64.png) | — | Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right. | PNG 64×64 | `#FFD24A` | 3 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/power-off-128.png" width="26">| [`power-off-128.png`](sprites/power-off-128.png) | — | Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right. | PNG 128×128 | `#FFFFFF` | 4 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/power-off-256.png" width="26">| [`power-off-256.png`](sprites/power-off-256.png) | — | Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right. | PNG 256×256 | `#FFFFFF` | 7 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/power-off-32.png" width="26">| [`power-off-32.png`](sprites/power-off-32.png) | — | Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right. | PNG 32×32 | `#FFFFFF` | 1 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/power-off-512.png" width="26">| [`power-off-512.png`](sprites/power-off-512.png) | — | Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right. | PNG 512×512 | `#FFFFFF` | 15 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/power-off-64.png" width="26">| [`power-off-64.png`](sprites/power-off-64.png) | — | Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right. | PNG 64×64 | `#FFFFFF` | 2 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/power-on-128.png" width="26">| [`power-on-128.png`](sprites/power-on-128.png) | — | Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right. | PNG 128×128 | `#FFD24A` | 5 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/power-on-256.png" width="26">| [`power-on-256.png`](sprites/power-on-256.png) | — | Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right. | PNG 256×256 | `#FFD24A` | 9 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/power-on-32.png" width="26">| [`power-on-32.png`](sprites/power-on-32.png) | — | Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right. | PNG 32×32 | `#FFD14A` | 1 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/power-on-512.png" width="26">| [`power-on-512.png`](sprites/power-on-512.png) | — | Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right. | PNG 512×512 | `#FFD24A` | 18 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| <img src="sprites/power-on-64.png" width="26">| [`power-on-64.png`](sprites/power-on-64.png) | — | Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right. | PNG 64×64 | `#FFD24A` | 2 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+
+## [`vectors/`](vectors)
+
+Resolution-independent masters. Where a raster set was generated from geometry, the SVG is the shape with no size chosen yet; to get a raster at a new size, re-run the generator rather than scaling a PNG.
+
+| File | Also known as | Description | Shape | Color | Size | Source |
+|---|---|---|---|---|---|---|
+| [`gate-and.svg`](vectors/gate-and.svg) | — | Resolution-independent master of the logic gate body, standard ANSI symbol, white stroke. Same geometry pass as the PNG sizes. | SVG 100×100 | — | 1 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| [`gate-buf.svg`](vectors/gate-buf.svg) | — | Resolution-independent master of the logic gate body, standard ANSI symbol, white stroke. Same geometry pass as the PNG sizes. | SVG 100×100 | — | 0 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| [`gate-nand.svg`](vectors/gate-nand.svg) | — | Resolution-independent master of the logic gate body, standard ANSI symbol, white stroke. Same geometry pass as the PNG sizes. | SVG 100×100 | — | 2 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| [`gate-nor.svg`](vectors/gate-nor.svg) | — | Resolution-independent master of the logic gate body, standard ANSI symbol, white stroke. Same geometry pass as the PNG sizes. | SVG 100×100 | — | 4 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| [`gate-not.svg`](vectors/gate-not.svg) | — | Resolution-independent master of the logic gate body, standard ANSI symbol, white stroke. Same geometry pass as the PNG sizes. | SVG 100×100 | — | 1 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| [`gate-or.svg`](vectors/gate-or.svg) | — | Resolution-independent master of the logic gate body, standard ANSI symbol, white stroke. Same geometry pass as the PNG sizes. | SVG 100×100 | — | 3 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| [`gate-xnor.svg`](vectors/gate-xnor.svg) | — | Resolution-independent master of the logic gate body, standard ANSI symbol, white stroke. Same geometry pass as the PNG sizes. | SVG 100×100 | — | 4 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| [`gate-xor.svg`](vectors/gate-xor.svg) | — | Resolution-independent master of the logic gate body, standard ANSI symbol, white stroke. Same geometry pass as the PNG sizes. | SVG 100×100 | — | 3 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| [`lamp-off.svg`](vectors/lamp-off.svg) | — | Resolution-independent master of the power source / lamp sprite. Same geometry pass as the PNG sizes. | SVG 100×100 | — | 1 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| [`lamp-on.svg`](vectors/lamp-on.svg) | — | Resolution-independent master of the power source / lamp sprite. Same geometry pass as the PNG sizes. | SVG 100×100 | — | 2 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| [`power-off.svg`](vectors/power-off.svg) | — | Resolution-independent master of the power source / lamp sprite. Same geometry pass as the PNG sizes. | SVG 100×100 | — | 1 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| [`power-on.svg`](vectors/power-on.svg) | — | Resolution-independent master of the power source / lamp sprite. Same geometry pass as the PNG sizes. | SVG 100×100 | — | 1 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
 
 ## [`windows_icons/`](windows_icons)
 
@@ -93,6 +276,7 @@ Untouched originals, kept for provenance. Nothing here is consumed by a project 
 
 | File | Shape | Size | sha256 | Feeds |
 |---|---|---|---|---|
+| [`logic_gates.py`](raw/logic-gates/logic_gates.py) | — | 14 KB | `d48a08e638a6` | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
 | [`NekoLib_Logo.png`](raw/neko-logo/NekoLib_Logo.png) | PNG 2816×1536 | 6.4 MB | `ec1f15f5f398` | _unused_ |
 | [`Neko_Logo_Blueish.ico`](raw/neko-logo/Neko_Logo_Blueish.ico) | ICO 16/32/48/64/128/256 | 152 KB | `6cff0db838f7` | [`neko-blue.ico`](windows_icons/neko-blue.ico) |
 | [`Neko_Logo_Blueish.png`](raw/neko-logo/Neko_Logo_Blueish.png) | PNG 838×855 | 306 KB | `7adcfdeaee0a` | [`neko-blue.png`](logos/neko-blue.png) |

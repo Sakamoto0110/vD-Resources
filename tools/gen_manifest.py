@@ -101,6 +101,24 @@ def measure(abspath, relpath):
         "sha256": sha256_file(abspath),
     }
     ext = os.path.splitext(relpath)[1].lower()
+    if ext == ".svg":
+        # No raster to open, but the viewBox is the one thing worth reporting:
+        # a vectors/ table whose Shape column is all em-dashes says nothing.
+        info["format"] = "SVG"
+        try:
+            head = open(abspath, encoding="utf-8", errors="replace").read(2048)
+            box = re.search(r'viewBox\s*=\s*"([^"]+)"', head)
+            if box:
+                nums = box.group(1).replace(",", " ").split()
+                if len(nums) == 4:
+                    info["dimensions"] = [float(nums[2]), float(nums[3])]
+            elif re.search(r'\bwidth\s*=\s*"(\d+(?:\.\d+)?)', head):
+                w = re.search(r'\bwidth\s*=\s*"(\d+(?:\.\d+)?)', head).group(1)
+                h = re.search(r'\bheight\s*=\s*"(\d+(?:\.\d+)?)', head)
+                if h:
+                    info["dimensions"] = [float(w), float(h.group(1))]
+        except OSError as exc:
+            info["error"] = "%s: %s" % (type(exc).__name__, exc)
     if ext in IMAGE_EXT:
         try:
             with Image.open(abspath) as im:
@@ -124,7 +142,15 @@ def rel(path):
 
 
 def scan_categories():
-    """Every top-level dir that is not raw/, tools/ or dotted is a category."""
+    """Every top-level dir that is not raw/, tools/ or dotted is a category.
+
+    A category is the top-level folder, and a subfolder inside it is grouping
+    rather than a category of its own: `scripts/logic-gates/` holds a script and
+    the README that explains it, and both belong to `scripts`. Items keep their
+    full relative path, so only the grouping is flattened, never the address.
+    Two files sharing a basename in different subfolders would both claim that
+    filename as an alias, and validate_aliases refuses that loudly.
+    """
     cats = {}
     for entry in sorted(os.listdir(ROOT)):
         full = os.path.join(ROOT, entry)
@@ -136,8 +162,7 @@ def scan_categories():
             files = [f for f in sorted(filenames)
                      if f not in SKIP_FILES and not f.startswith(".")]
             if files:
-                key = rel(dirpath)
-                cats.setdefault(key, []).extend(
+                cats.setdefault(entry, []).extend(
                     measure(os.path.join(dirpath, f), rel(os.path.join(dirpath, f)))
                     for f in files
                 )

@@ -2,6 +2,29 @@
   "schema_version": 1,
   "generated": "2026-10-15",
   "categories": {
+    "data": {
+      "description": "Data files that describe other assets -- coordinates, anchors, generation options. Not art and not images: a sprite's pin anchors and hit box live here while the sprite itself lives in `sprites/`.",
+      "items": [
+        {
+          "path": "data/gates.json",
+          "aliases": [
+            "gates.json"
+          ],
+          "title": "gates",
+          "description": "Pin anchors and body boxes for the logic sprite set, in sprite units (0 to 1, Y down), identical at every size so one file serves all five. Also records the options the set was drawn with. Format is documented in `scripts/logic-gates/README.md`.",
+          "tags": [
+            "data",
+            "logic",
+            "logic-gates",
+            "metadata"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 23186,
+          "sha256": "d9ab64779706b138f8a011958a75103830458bf2bfdb41a117449c2989043740"
+        }
+      ]
+    },
     "images": {
       "description": "Bitmaps that are not our own marks: third-party brand images we are allowed to show (each item says under which terms).",
       "items": [
@@ -236,6 +259,2630 @@
               ],
               "coverage": 1.0
             }
+          ]
+        }
+      ]
+    },
+    "scripts": {
+      "description": "Generators, kept because the assets they produce are only reproducible with them. One subfolder per script, holding the script and a `README.md` documenting every option -- the README is deliberately not a manifest item, since it is prose for a human and the manifest indexes assets. Any item elsewhere whose derivation reads `generated` names its script here as its source.",
+      "items": [
+        {
+          "path": "scripts/logic-gates/logic_gates.py",
+          "aliases": [
+            "logic_gates.py",
+            "logic-gates"
+          ],
+          "title": "logic_gates",
+          "description": "Draws the whole logic sandbox sprite set from geometry: the eight gates (AND, OR, NOT, XOR, NAND, NOR, XNOR, BUF), the power source and the lamp, at any size, plus the SVG masters and `gates.json`. Nothing is hand-painted, so one stroke width and one alignment hold across the set and any sprite can be redrawn at another size or style.",
+          "tags": [
+            "script"
+          ],
+          "source": "raw/logic-gates/logic_gates.py",
+          "derivation": "copy",
+          "notes": "Arrived from the PixieEngine session that wrote it, whose scratch folder was temporary, so this store holds the only copy -- `raw/logic-gates/logic_gates.py` is the byte-identical original. Needs Python 3 and Pillow. Everything currently in `sprites/`, `vectors/` and `data/` came from one run of `python logic_gates.py --sizes 32,64,128,256,512 --svg --sheet` on Python 3.14.7 / Pillow 12.3.0; those three outputs are one versioned set and are regenerated together. Every option, the regeneration recipe and the `gates.json` format are documented in `scripts/logic-gates/README.md`. Keep the underscore in the filename -- the README's own commands name it. That run also wrote `sheet.png`, a contact sheet of every sprite at every size for eyeballing; it is deliberately not stored, being 475 KB of preview, more than all 72 assets together, for something MANIFEST.md already does per file.",
+          "bytes": 14064,
+          "sha256": "d48a08e638a6be9619c5bc921db102fea201fdad9c45c0f6b320f7ec540d7ce4"
+        }
+      ]
+    },
+    "sprites": {
+      "description": "Game sprites: square, transparent PNGs meant to be drawn by an engine rather than looked at. The logic set is white-stroked on purpose so a runtime sprite tint can color it. Each size is a separate file because each is drawn and supersampled at its own resolution -- reducing the largest is not equivalent (about 10/255 mean channel difference against the native 32 px), so regenerate with the script's `--sizes` rather than scaling these.",
+      "items": [
+        {
+          "path": "sprites/gate-and-128.png",
+          "aliases": [
+            "gate-and-128.png"
+          ],
+          "title": "gate-and-128",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "and",
+            "gate",
+            "logic",
+            "logic-gates",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 2456,
+          "sha256": "b2b5275632d805bb5d5059e598472df4ac347c13f68c3f3af727ea379c825ca2",
+          "format": "PNG",
+          "dimensions": [
+            128,
+            128
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-and-256.png",
+          "aliases": [
+            "gate-and-256.png"
+          ],
+          "title": "gate-and-256",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "and",
+            "gate",
+            "logic",
+            "logic-gates",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 5033,
+          "sha256": "ee95a95d401c6e992837ba28c91f2b04a8eebc3a94e987978577f05169c69bd2",
+          "format": "PNG",
+          "dimensions": [
+            256,
+            256
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-and-32.png",
+          "aliases": [
+            "gate-and-32.png"
+          ],
+          "title": "gate-and-32",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "and",
+            "gate",
+            "logic",
+            "logic-gates",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 509,
+          "sha256": "811e8a457cc2631a73c032ca6006dba2209f184b471e8b265cef0f6dc6494ac7",
+          "format": "PNG",
+          "dimensions": [
+            32,
+            32
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-and-512.png",
+          "aliases": [
+            "gate-and-512.png"
+          ],
+          "title": "gate-and-512",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "and",
+            "gate",
+            "logic",
+            "logic-gates",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 10429,
+          "sha256": "8ad246942f012da04491c39682f217472e4f93647fe19d283c29875467deeeab",
+          "format": "PNG",
+          "dimensions": [
+            512,
+            512
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-and-64.png",
+          "aliases": [
+            "gate-and-64.png"
+          ],
+          "title": "gate-and-64",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "and",
+            "gate",
+            "logic",
+            "logic-gates",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 1117,
+          "sha256": "7a9a1232dd0588c08cdffc121ce986f6434800e34e384264d3d6b5e9ce58b115",
+          "format": "PNG",
+          "dimensions": [
+            64,
+            64
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-buf-128.png",
+          "aliases": [
+            "gate-buf-128.png"
+          ],
+          "title": "gate-buf-128",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "buf",
+            "gate",
+            "logic",
+            "logic-gates",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 2199,
+          "sha256": "f1f6fbeb8b50592951a9d48bd439ff29fbde6d1be899378ef027ee946ce413a7",
+          "format": "PNG",
+          "dimensions": [
+            128,
+            128
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-buf-256.png",
+          "aliases": [
+            "gate-buf-256.png"
+          ],
+          "title": "gate-buf-256",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "buf",
+            "gate",
+            "logic",
+            "logic-gates",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 5082,
+          "sha256": "7dfb4d20919e3c7e4d1eb32916f4ccdac6bca1e419fa3b1a8bee1e3a230f6540",
+          "format": "PNG",
+          "dimensions": [
+            256,
+            256
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-buf-32.png",
+          "aliases": [
+            "gate-buf-32.png"
+          ],
+          "title": "gate-buf-32",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "buf",
+            "gate",
+            "logic",
+            "logic-gates",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 623,
+          "sha256": "244232482e1baa1a1489918a783534de3fa15a8e111372f110a7e7acddb0c728",
+          "format": "PNG",
+          "dimensions": [
+            32,
+            32
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-buf-512.png",
+          "aliases": [
+            "gate-buf-512.png"
+          ],
+          "title": "gate-buf-512",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "buf",
+            "gate",
+            "logic",
+            "logic-gates",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 9436,
+          "sha256": "f913885d3527cca7f431a1e6d15f66b42843f3b08c2445642919958d316c3194",
+          "format": "PNG",
+          "dimensions": [
+            512,
+            512
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-buf-64.png",
+          "aliases": [
+            "gate-buf-64.png"
+          ],
+          "title": "gate-buf-64",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "buf",
+            "gate",
+            "logic",
+            "logic-gates",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 1303,
+          "sha256": "b16f5b28a58f1de1031ab174b0ad38ebd5d1d2d33a4282d74ce759607993cf48",
+          "format": "PNG",
+          "dimensions": [
+            64,
+            64
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-nand-128.png",
+          "aliases": [
+            "gate-nand-128.png"
+          ],
+          "title": "gate-nand-128",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "gate",
+            "logic",
+            "logic-gates",
+            "nand",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 2861,
+          "sha256": "6d533a6f565daa1cc654a8ccdb54e3a338d3be417799f1a57e4f7c29f2287954",
+          "format": "PNG",
+          "dimensions": [
+            128,
+            128
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-nand-256.png",
+          "aliases": [
+            "gate-nand-256.png"
+          ],
+          "title": "gate-nand-256",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "gate",
+            "logic",
+            "logic-gates",
+            "nand",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 5935,
+          "sha256": "a9fc46f12454528e00c731eeed7e463ec7d5c904047ba3712b487ae7dd47c675",
+          "format": "PNG",
+          "dimensions": [
+            256,
+            256
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-nand-32.png",
+          "aliases": [
+            "gate-nand-32.png"
+          ],
+          "title": "gate-nand-32",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "gate",
+            "logic",
+            "logic-gates",
+            "nand",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 540,
+          "sha256": "6bf5ba80cb7c5932b8692b6763d70b963d40e4041faa2a537cc725711b022d63",
+          "format": "PNG",
+          "dimensions": [
+            32,
+            32
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-nand-512.png",
+          "aliases": [
+            "gate-nand-512.png"
+          ],
+          "title": "gate-nand-512",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "gate",
+            "logic",
+            "logic-gates",
+            "nand",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 12558,
+          "sha256": "d274adc42b82af46ccb2e408b0c5d2b5178f971b0717c590e9da53019a0a5644",
+          "format": "PNG",
+          "dimensions": [
+            512,
+            512
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-nand-64.png",
+          "aliases": [
+            "gate-nand-64.png"
+          ],
+          "title": "gate-nand-64",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "gate",
+            "logic",
+            "logic-gates",
+            "nand",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 1255,
+          "sha256": "c59afbc3aef9a919319153aad253e8b9d33c91c1cf65f4c7c4c64e1ebcf365fe",
+          "format": "PNG",
+          "dimensions": [
+            64,
+            64
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-nor-128.png",
+          "aliases": [
+            "gate-nor-128.png"
+          ],
+          "title": "gate-nor-128",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "gate",
+            "logic",
+            "logic-gates",
+            "nor",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 3047,
+          "sha256": "e7a671882e318c0ae4971af482a128f4ef996da9eed0527168704a550e4cdb26",
+          "format": "PNG",
+          "dimensions": [
+            128,
+            128
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-nor-256.png",
+          "aliases": [
+            "gate-nor-256.png"
+          ],
+          "title": "gate-nor-256",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "gate",
+            "logic",
+            "logic-gates",
+            "nor",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 8565,
+          "sha256": "cb94952d2b7f8686d7dca92ab9d29623f6e6fa0f25f96c101676f8630497c7fb",
+          "format": "PNG",
+          "dimensions": [
+            256,
+            256
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-nor-32.png",
+          "aliases": [
+            "gate-nor-32.png"
+          ],
+          "title": "gate-nor-32",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "gate",
+            "logic",
+            "logic-gates",
+            "nor",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 548,
+          "sha256": "af612e79a80414ee294fccf55fb0f28bf598564d6939f129728b33fb35ed829e",
+          "format": "PNG",
+          "dimensions": [
+            32,
+            32
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-nor-512.png",
+          "aliases": [
+            "gate-nor-512.png"
+          ],
+          "title": "gate-nor-512",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "gate",
+            "logic",
+            "logic-gates",
+            "nor",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 20124,
+          "sha256": "73174eec95dc1e48f2df5cea8c2085602b49b10f4ce83d38ee0860641edb43dd",
+          "format": "PNG",
+          "dimensions": [
+            512,
+            512
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-nor-64.png",
+          "aliases": [
+            "gate-nor-64.png"
+          ],
+          "title": "gate-nor-64",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "gate",
+            "logic",
+            "logic-gates",
+            "nor",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 1086,
+          "sha256": "67f82f33e37b399df1b9d65dc11ad65ff0af212db941418059b66b3216d5178e",
+          "format": "PNG",
+          "dimensions": [
+            64,
+            64
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-not-128.png",
+          "aliases": [
+            "gate-not-128.png"
+          ],
+          "title": "gate-not-128",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "gate",
+            "logic",
+            "logic-gates",
+            "not",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 2578,
+          "sha256": "472bff4d3e00b472fd76072f6ee3f7015bf63ffc39225bbe0572a49ecdc50a1e",
+          "format": "PNG",
+          "dimensions": [
+            128,
+            128
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-not-256.png",
+          "aliases": [
+            "gate-not-256.png"
+          ],
+          "title": "gate-not-256",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "gate",
+            "logic",
+            "logic-gates",
+            "not",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 6056,
+          "sha256": "bbc0159021e24ef2796bf78b1e3739516bc426c542c7532c5e9d475e62a554da",
+          "format": "PNG",
+          "dimensions": [
+            256,
+            256
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-not-32.png",
+          "aliases": [
+            "gate-not-32.png"
+          ],
+          "title": "gate-not-32",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "gate",
+            "logic",
+            "logic-gates",
+            "not",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 552,
+          "sha256": "c6260006c65193c185062b9cefbf86c84e39646e8a23546ffd04820acd38ba77",
+          "format": "PNG",
+          "dimensions": [
+            32,
+            32
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-not-512.png",
+          "aliases": [
+            "gate-not-512.png"
+          ],
+          "title": "gate-not-512",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "gate",
+            "logic",
+            "logic-gates",
+            "not",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 12287,
+          "sha256": "8d5b45f87e8a3f10e4699b79e84f7719978c47a6d08a0616822884397732aa94",
+          "format": "PNG",
+          "dimensions": [
+            512,
+            512
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-not-64.png",
+          "aliases": [
+            "gate-not-64.png"
+          ],
+          "title": "gate-not-64",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "gate",
+            "logic",
+            "logic-gates",
+            "not",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 1348,
+          "sha256": "0eb1db415aada4ef8f1e9182f91573d20bc904cfcdf6290c049805554eeb27d2",
+          "format": "PNG",
+          "dimensions": [
+            64,
+            64
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-or-128.png",
+          "aliases": [
+            "gate-or-128.png"
+          ],
+          "title": "gate-or-128",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "gate",
+            "logic",
+            "logic-gates",
+            "or",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 2842,
+          "sha256": "4acdee272ed4e34dd58cf0c0413fce310d760845a14ddbe4db4280b146981d70",
+          "format": "PNG",
+          "dimensions": [
+            128,
+            128
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-or-256.png",
+          "aliases": [
+            "gate-or-256.png"
+          ],
+          "title": "gate-or-256",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "gate",
+            "logic",
+            "logic-gates",
+            "or",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 8182,
+          "sha256": "7a5ddbe692cc3f75e9898f2765d8692cfe65f310034aac0358e262d55cd93b8a",
+          "format": "PNG",
+          "dimensions": [
+            256,
+            256
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-or-32.png",
+          "aliases": [
+            "gate-or-32.png"
+          ],
+          "title": "gate-or-32",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "gate",
+            "logic",
+            "logic-gates",
+            "or",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 566,
+          "sha256": "baf8aaff4763b38c16a315ca4afd606532703ed4237b725ec05dc30e8f7faf36",
+          "format": "PNG",
+          "dimensions": [
+            32,
+            32
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-or-512.png",
+          "aliases": [
+            "gate-or-512.png"
+          ],
+          "title": "gate-or-512",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "gate",
+            "logic",
+            "logic-gates",
+            "or",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 18706,
+          "sha256": "28a8b65555757c5a7954aaaa84807ba190d87688342fa9138583d3a7902cf328",
+          "format": "PNG",
+          "dimensions": [
+            512,
+            512
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-or-64.png",
+          "aliases": [
+            "gate-or-64.png"
+          ],
+          "title": "gate-or-64",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "gate",
+            "logic",
+            "logic-gates",
+            "or",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 1115,
+          "sha256": "5330a4dedda6a1e0c4ccf1cca81e45f898d9b44823065f473868c59312ba5a72",
+          "format": "PNG",
+          "dimensions": [
+            64,
+            64
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-xnor-128.png",
+          "aliases": [
+            "gate-xnor-128.png"
+          ],
+          "title": "gate-xnor-128",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "gate",
+            "logic",
+            "logic-gates",
+            "sprite",
+            "transparent",
+            "white",
+            "xnor"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 3604,
+          "sha256": "b0d69045e0e88c865ba4136844af8ec7a74356ee97ee5a8964d882499617ec8a",
+          "format": "PNG",
+          "dimensions": [
+            128,
+            128
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-xnor-256.png",
+          "aliases": [
+            "gate-xnor-256.png"
+          ],
+          "title": "gate-xnor-256",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "gate",
+            "logic",
+            "logic-gates",
+            "sprite",
+            "transparent",
+            "white",
+            "xnor"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 10248,
+          "sha256": "00a8e9729275781505930e1da06805017a14e646e4ab77e3da32c4b722417e3e",
+          "format": "PNG",
+          "dimensions": [
+            256,
+            256
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-xnor-32.png",
+          "aliases": [
+            "gate-xnor-32.png"
+          ],
+          "title": "gate-xnor-32",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "gate",
+            "logic",
+            "logic-gates",
+            "sprite",
+            "transparent",
+            "white",
+            "xnor"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 612,
+          "sha256": "2036362fe28557c4849249e506acf3fddab77369f1cc17ffcac073669f3dcc42",
+          "format": "PNG",
+          "dimensions": [
+            32,
+            32
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-xnor-512.png",
+          "aliases": [
+            "gate-xnor-512.png"
+          ],
+          "title": "gate-xnor-512",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "gate",
+            "logic",
+            "logic-gates",
+            "sprite",
+            "transparent",
+            "white",
+            "xnor"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 23057,
+          "sha256": "ee6d5c2e309778cfb16d7eab6d4cc9829d1a8ea58e215e63d5fea26562d0fb01",
+          "format": "PNG",
+          "dimensions": [
+            512,
+            512
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-xnor-64.png",
+          "aliases": [
+            "gate-xnor-64.png"
+          ],
+          "title": "gate-xnor-64",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "gate",
+            "logic",
+            "logic-gates",
+            "sprite",
+            "transparent",
+            "white",
+            "xnor"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 1293,
+          "sha256": "724aac64c74044e60b91f9d803dd698cbc42400c0fb14e4862ac2a022ac9234c",
+          "format": "PNG",
+          "dimensions": [
+            64,
+            64
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-xor-128.png",
+          "aliases": [
+            "gate-xor-128.png"
+          ],
+          "title": "gate-xor-128",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "gate",
+            "logic",
+            "logic-gates",
+            "sprite",
+            "transparent",
+            "white",
+            "xor"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 3530,
+          "sha256": "99bdb188a27b6b4751b346b94baa76a07b637ab521c82a49082d2327a0fc2465",
+          "format": "PNG",
+          "dimensions": [
+            128,
+            128
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-xor-256.png",
+          "aliases": [
+            "gate-xor-256.png"
+          ],
+          "title": "gate-xor-256",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "gate",
+            "logic",
+            "logic-gates",
+            "sprite",
+            "transparent",
+            "white",
+            "xor"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 9938,
+          "sha256": "eacfa5b5dd1123f0a37bb3cae784b593a14c0e1ea6654b5b3a6074d262d885a8",
+          "format": "PNG",
+          "dimensions": [
+            256,
+            256
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-xor-32.png",
+          "aliases": [
+            "gate-xor-32.png"
+          ],
+          "title": "gate-xor-32",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "gate",
+            "logic",
+            "logic-gates",
+            "sprite",
+            "transparent",
+            "white",
+            "xor"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 605,
+          "sha256": "900e30561e637f821a2d46633542260b2d36c8b36824b27cd20c09b78cf22142",
+          "format": "PNG",
+          "dimensions": [
+            32,
+            32
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-xor-512.png",
+          "aliases": [
+            "gate-xor-512.png"
+          ],
+          "title": "gate-xor-512",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "gate",
+            "logic",
+            "logic-gates",
+            "sprite",
+            "transparent",
+            "white",
+            "xor"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 21863,
+          "sha256": "23ebf8449ffdf62c64352026f751270f1235efeaeaeec8bd712f86324c5c307e",
+          "format": "PNG",
+          "dimensions": [
+            512,
+            512
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/gate-xor-64.png",
+          "aliases": [
+            "gate-xor-64.png"
+          ],
+          "title": "gate-xor-64",
+          "description": "Logic gate body, standard ANSI symbol, white stroke on transparent. Body only — no pin stubs — so one sprite serves any number of inputs; the engine tints it and draws the pins at the `gates.json` anchors.",
+          "tags": [
+            "gate",
+            "logic",
+            "logic-gates",
+            "sprite",
+            "transparent",
+            "white",
+            "xor"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 1282,
+          "sha256": "6c67abd58e70cff3542b929dca3b0ec5f2403ebdeb4a9facee3e765964733e2f",
+          "format": "PNG",
+          "dimensions": [
+            64,
+            64
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/lamp-off-128.png",
+          "aliases": [
+            "lamp-off-128.png"
+          ],
+          "title": "lamp-off-128",
+          "description": "Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right.",
+          "tags": [
+            "device",
+            "lamp",
+            "logic",
+            "logic-gates",
+            "off",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 3204,
+          "sha256": "b39c7dce8cbac0806b4649f4b98dfdf47c32a6b5d5464237bae2cd81359bca69",
+          "format": "PNG",
+          "dimensions": [
+            128,
+            128
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/lamp-off-256.png",
+          "aliases": [
+            "lamp-off-256.png"
+          ],
+          "title": "lamp-off-256",
+          "description": "Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right.",
+          "tags": [
+            "device",
+            "lamp",
+            "logic",
+            "logic-gates",
+            "off",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 6680,
+          "sha256": "583ca7de9300b792855430046854679c34227e9d32112f7a217e73111c51046e",
+          "format": "PNG",
+          "dimensions": [
+            256,
+            256
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/lamp-off-32.png",
+          "aliases": [
+            "lamp-off-32.png"
+          ],
+          "title": "lamp-off-32",
+          "description": "Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right.",
+          "tags": [
+            "device",
+            "lamp",
+            "logic",
+            "logic-gates",
+            "off",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 690,
+          "sha256": "d7c4d6fde4c00fae06ef72b250d37b211b60cc598ca12f840fb2dd7ddfdcdeb0",
+          "format": "PNG",
+          "dimensions": [
+            32,
+            32
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/lamp-off-512.png",
+          "aliases": [
+            "lamp-off-512.png"
+          ],
+          "title": "lamp-off-512",
+          "description": "Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right.",
+          "tags": [
+            "device",
+            "lamp",
+            "logic",
+            "logic-gates",
+            "off",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 15415,
+          "sha256": "d1fd4e4b0e61f3b042428918bb12a6cb452a7968d827c10066f2aeed046fbc12",
+          "format": "PNG",
+          "dimensions": [
+            512,
+            512
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/lamp-off-64.png",
+          "aliases": [
+            "lamp-off-64.png"
+          ],
+          "title": "lamp-off-64",
+          "description": "Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right.",
+          "tags": [
+            "device",
+            "lamp",
+            "logic",
+            "logic-gates",
+            "off",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 1472,
+          "sha256": "7b05d061d00d05b53062514280ba892abb3eebe9d77807ae708a7deed1a2792f",
+          "format": "PNG",
+          "dimensions": [
+            64,
+            64
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/lamp-on-128.png",
+          "aliases": [
+            "lamp-on-128.png"
+          ],
+          "title": "lamp-on-128",
+          "description": "Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right.",
+          "tags": [
+            "device",
+            "lamp",
+            "logic",
+            "logic-gates",
+            "on",
+            "sprite",
+            "transparent",
+            "yellow"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 6066,
+          "sha256": "631b3c2cf5596ebc76bcd934adab0ec76814845cb480c0ab44d6fc1d6cd66dd5",
+          "format": "PNG",
+          "dimensions": [
+            128,
+            128
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFD24A",
+              "rgb": [
+                255,
+                210,
+                74
+              ],
+              "coverage": 97.3
+            }
+          ]
+        },
+        {
+          "path": "sprites/lamp-on-256.png",
+          "aliases": [
+            "lamp-on-256.png"
+          ],
+          "title": "lamp-on-256",
+          "description": "Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right.",
+          "tags": [
+            "device",
+            "lamp",
+            "logic",
+            "logic-gates",
+            "on",
+            "sprite",
+            "transparent",
+            "yellow"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 12000,
+          "sha256": "c48409bfde4df0a793234b0d2ff1792507d7f039022bf10e4072368451d95756",
+          "format": "PNG",
+          "dimensions": [
+            256,
+            256
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFD24A",
+              "rgb": [
+                255,
+                210,
+                74
+              ],
+              "coverage": 98.5
+            }
+          ]
+        },
+        {
+          "path": "sprites/lamp-on-32.png",
+          "aliases": [
+            "lamp-on-32.png"
+          ],
+          "title": "lamp-on-32",
+          "description": "Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right.",
+          "tags": [
+            "device",
+            "lamp",
+            "logic",
+            "logic-gates",
+            "on",
+            "sprite",
+            "transparent",
+            "yellow"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 1360,
+          "sha256": "d4ec8d92e5b002017e155ee79fb3160ee99c53207702d0cc07a9ad70d13ea67d",
+          "format": "PNG",
+          "dimensions": [
+            32,
+            32
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFD24A",
+              "rgb": [
+                255,
+                210,
+                74
+              ],
+              "coverage": 91.1
+            }
+          ]
+        },
+        {
+          "path": "sprites/lamp-on-512.png",
+          "aliases": [
+            "lamp-on-512.png"
+          ],
+          "title": "lamp-on-512",
+          "description": "Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right.",
+          "tags": [
+            "device",
+            "lamp",
+            "logic",
+            "logic-gates",
+            "on",
+            "sprite",
+            "transparent",
+            "yellow"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 25350,
+          "sha256": "fbdf71df61d5adad1161836f83bdcc55616a783583efec3466d7ac6ccac7bec9",
+          "format": "PNG",
+          "dimensions": [
+            512,
+            512
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFD24A",
+              "rgb": [
+                255,
+                210,
+                74
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/lamp-on-64.png",
+          "aliases": [
+            "lamp-on-64.png"
+          ],
+          "title": "lamp-on-64",
+          "description": "Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right.",
+          "tags": [
+            "device",
+            "lamp",
+            "logic",
+            "logic-gates",
+            "on",
+            "sprite",
+            "transparent",
+            "yellow"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 2829,
+          "sha256": "cfc7e492229661271d34ef616337f24c675837358ec1b70d9cb834437baf09d7",
+          "format": "PNG",
+          "dimensions": [
+            64,
+            64
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFD24A",
+              "rgb": [
+                255,
+                210,
+                74
+              ],
+              "coverage": 94.9
+            }
+          ]
+        },
+        {
+          "path": "sprites/power-off-128.png",
+          "aliases": [
+            "power-off-128.png"
+          ],
+          "title": "power-off-128",
+          "description": "Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right.",
+          "tags": [
+            "device",
+            "logic",
+            "logic-gates",
+            "off",
+            "power",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 3903,
+          "sha256": "d934f83b8ca8b6ead665befb860e3f569cadbef072076e6c15decd226482a941",
+          "format": "PNG",
+          "dimensions": [
+            128,
+            128
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/power-off-256.png",
+          "aliases": [
+            "power-off-256.png"
+          ],
+          "title": "power-off-256",
+          "description": "Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right.",
+          "tags": [
+            "device",
+            "logic",
+            "logic-gates",
+            "off",
+            "power",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 7502,
+          "sha256": "082f496502f118427c84203c8ee7c6c680bcf5d14b2506f6c845ad655432e78c",
+          "format": "PNG",
+          "dimensions": [
+            256,
+            256
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/power-off-32.png",
+          "aliases": [
+            "power-off-32.png"
+          ],
+          "title": "power-off-32",
+          "description": "Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right.",
+          "tags": [
+            "device",
+            "logic",
+            "logic-gates",
+            "off",
+            "power",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 821,
+          "sha256": "03f00e6448653d02f15f3589aeb61796097172bb61c1597b61f643c1c2073e7a",
+          "format": "PNG",
+          "dimensions": [
+            32,
+            32
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/power-off-512.png",
+          "aliases": [
+            "power-off-512.png"
+          ],
+          "title": "power-off-512",
+          "description": "Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right.",
+          "tags": [
+            "device",
+            "logic",
+            "logic-gates",
+            "off",
+            "power",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 15700,
+          "sha256": "dfd3b5612eb11d495eeb74eb89277a897f6e8ceaa7d802daf851ef21585315cf",
+          "format": "PNG",
+          "dimensions": [
+            512,
+            512
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/power-off-64.png",
+          "aliases": [
+            "power-off-64.png"
+          ],
+          "title": "power-off-64",
+          "description": "Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right.",
+          "tags": [
+            "device",
+            "logic",
+            "logic-gates",
+            "off",
+            "power",
+            "sprite",
+            "transparent",
+            "white"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 1697,
+          "sha256": "f13fe815e24fc28d8d5a2e9af4a119195b74378b1c65cac42baf10ab0abd53c5",
+          "format": "PNG",
+          "dimensions": [
+            64,
+            64
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFFFFF",
+              "rgb": [
+                255,
+                255,
+                255
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/power-on-128.png",
+          "aliases": [
+            "power-on-128.png"
+          ],
+          "title": "power-on-128",
+          "description": "Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right.",
+          "tags": [
+            "device",
+            "logic",
+            "logic-gates",
+            "on",
+            "power",
+            "sprite",
+            "transparent",
+            "yellow"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 5023,
+          "sha256": "f14365cb5aadf7939aac39eb970450d548637912609d8eb1acfa0263bc862282",
+          "format": "PNG",
+          "dimensions": [
+            128,
+            128
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFD24A",
+              "rgb": [
+                255,
+                210,
+                74
+              ],
+              "coverage": 88.4
+            }
+          ]
+        },
+        {
+          "path": "sprites/power-on-256.png",
+          "aliases": [
+            "power-on-256.png"
+          ],
+          "title": "power-on-256",
+          "description": "Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right.",
+          "tags": [
+            "device",
+            "logic",
+            "logic-gates",
+            "on",
+            "power",
+            "sprite",
+            "transparent",
+            "yellow"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 9278,
+          "sha256": "a7f0d2b2a06ad91321b91c67519305c83d6445bb5b15c38f7789f9ea1c2ee1b2",
+          "format": "PNG",
+          "dimensions": [
+            256,
+            256
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFD24A",
+              "rgb": [
+                255,
+                210,
+                74
+              ],
+              "coverage": 94.5
+            }
+          ]
+        },
+        {
+          "path": "sprites/power-on-32.png",
+          "aliases": [
+            "power-on-32.png"
+          ],
+          "title": "power-on-32",
+          "description": "Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right.",
+          "tags": [
+            "device",
+            "logic",
+            "logic-gates",
+            "on",
+            "orange",
+            "power",
+            "sprite",
+            "transparent"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 1062,
+          "sha256": "47f620b81afaab0a2bf5db04f1eb5d9d8e9461ca2c6c38773d42dedcf0a26aea",
+          "format": "PNG",
+          "dimensions": [
+            32,
+            32
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFD14A",
+              "rgb": [
+                255,
+                209,
+                74
+              ],
+              "coverage": 92.9
+            }
+          ]
+        },
+        {
+          "path": "sprites/power-on-512.png",
+          "aliases": [
+            "power-on-512.png"
+          ],
+          "title": "power-on-512",
+          "description": "Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right.",
+          "tags": [
+            "device",
+            "logic",
+            "logic-gates",
+            "on",
+            "power",
+            "sprite",
+            "transparent",
+            "yellow"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 18728,
+          "sha256": "00f8e8cb0210704705a0843a96ba73276fd88a0e5d1d51992a8f4c58e00fd09a",
+          "format": "PNG",
+          "dimensions": [
+            512,
+            512
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFD24A",
+              "rgb": [
+                255,
+                210,
+                74
+              ],
+              "coverage": 100.0
+            }
+          ]
+        },
+        {
+          "path": "sprites/power-on-64.png",
+          "aliases": [
+            "power-on-64.png"
+          ],
+          "title": "power-on-64",
+          "description": "Power source / lamp sprite, off and on. White stroke on transparent, the lit state in `#ffd24a`. Same geometry pass as the gates: the lamp takes one input at the bottom, the power source has only its output on the right.",
+          "tags": [
+            "device",
+            "logic",
+            "logic-gates",
+            "on",
+            "power",
+            "sprite",
+            "transparent",
+            "yellow"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 2193,
+          "sha256": "fd959597d8ad6c8f4b49443f8ab53e4388757b48269333226885f3ff12fdfda5",
+          "format": "PNG",
+          "dimensions": [
+            64,
+            64
+          ],
+          "has_alpha": true,
+          "colors": [
+            {
+              "hex": "#FFD24A",
+              "rgb": [
+                255,
+                210,
+                74
+              ],
+              "coverage": 93.8
+            }
+          ]
+        }
+      ]
+    },
+    "vectors": {
+      "description": "Resolution-independent masters. Where a raster set was generated from geometry, the SVG is the shape with no size chosen yet; to get a raster at a new size, re-run the generator rather than scaling a PNG.",
+      "items": [
+        {
+          "path": "vectors/gate-and.svg",
+          "aliases": [
+            "gate-and.svg"
+          ],
+          "title": "gate-and",
+          "description": "Resolution-independent master of the logic gate body, standard ANSI symbol, white stroke. Same geometry pass as the PNG sizes.",
+          "tags": [
+            "and",
+            "gate",
+            "logic",
+            "logic-gates",
+            "vector"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 1152,
+          "sha256": "3c34c12a9648855a1c37fc330afb3630f97f8e1f27d96053b5e3cc76342c59a2",
+          "format": "SVG",
+          "dimensions": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "path": "vectors/gate-buf.svg",
+          "aliases": [
+            "gate-buf.svg"
+          ],
+          "title": "gate-buf",
+          "description": "Resolution-independent master of the logic gate body, standard ANSI symbol, white stroke. Same geometry pass as the PNG sizes.",
+          "tags": [
+            "buf",
+            "gate",
+            "logic",
+            "logic-gates",
+            "vector"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 228,
+          "sha256": "67e22ba04b704cbc0e76a91283987f3555d3f265bf55d00f4a9662b4a5ff5865",
+          "format": "SVG",
+          "dimensions": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "path": "vectors/gate-nand.svg",
+          "aliases": [
+            "gate-nand.svg"
+          ],
+          "title": "gate-nand",
+          "description": "Resolution-independent master of the logic gate body, standard ANSI symbol, white stroke. Same geometry pass as the PNG sizes.",
+          "tags": [
+            "gate",
+            "logic",
+            "logic-gates",
+            "nand",
+            "vector"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 2087,
+          "sha256": "6caa4db4fa97523a445628b41219cdc60ec3cce4aa0666dcd8937bcead50b309",
+          "format": "SVG",
+          "dimensions": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "path": "vectors/gate-nor.svg",
+          "aliases": [
+            "gate-nor.svg"
+          ],
+          "title": "gate-nor",
+          "description": "Resolution-independent master of the logic gate body, standard ANSI symbol, white stroke. Same geometry pass as the PNG sizes.",
+          "tags": [
+            "gate",
+            "logic",
+            "logic-gates",
+            "nor",
+            "vector"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 3585,
+          "sha256": "d7183b12be3e9ce27d9cb6e0639f26c7fd77a7b55c147e586dd60a85669f9752",
+          "format": "SVG",
+          "dimensions": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "path": "vectors/gate-not.svg",
+          "aliases": [
+            "gate-not.svg"
+          ],
+          "title": "gate-not",
+          "description": "Resolution-independent master of the logic gate body, standard ANSI symbol, white stroke. Same geometry pass as the PNG sizes.",
+          "tags": [
+            "gate",
+            "logic",
+            "logic-gates",
+            "not",
+            "vector"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 1163,
+          "sha256": "c62d911f3be6dac3333e380421ec4b71102d599f4e253fa8825fffbe6ba299fc",
+          "format": "SVG",
+          "dimensions": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "path": "vectors/gate-or.svg",
+          "aliases": [
+            "gate-or.svg"
+          ],
+          "title": "gate-or",
+          "description": "Resolution-independent master of the logic gate body, standard ANSI symbol, white stroke. Same geometry pass as the PNG sizes.",
+          "tags": [
+            "gate",
+            "logic",
+            "logic-gates",
+            "or",
+            "vector"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 2650,
+          "sha256": "9dccf618c37f223ae008d554252c15a80a380b4f14326998b85169867c18db8b",
+          "format": "SVG",
+          "dimensions": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "path": "vectors/gate-xnor.svg",
+          "aliases": [
+            "gate-xnor.svg"
+          ],
+          "title": "gate-xnor",
+          "description": "Resolution-independent master of the logic gate body, standard ANSI symbol, white stroke. Same geometry pass as the PNG sizes.",
+          "tags": [
+            "gate",
+            "logic",
+            "logic-gates",
+            "vector",
+            "xnor"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 4294,
+          "sha256": "298b614d5104f4716ae00a6030c51e91e98dddb98e150138187f97543e15cfac",
+          "format": "SVG",
+          "dimensions": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "path": "vectors/gate-xor.svg",
+          "aliases": [
+            "gate-xor.svg"
+          ],
+          "title": "gate-xor",
+          "description": "Resolution-independent master of the logic gate body, standard ANSI symbol, white stroke. Same geometry pass as the PNG sizes.",
+          "tags": [
+            "gate",
+            "logic",
+            "logic-gates",
+            "vector",
+            "xor"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 3359,
+          "sha256": "ba623e1a65df09f3df9107851c90fafaecdeff36c7222d59fda0bb3a7da5840e",
+          "format": "SVG",
+          "dimensions": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "path": "vectors/lamp-off.svg",
+          "aliases": [
+            "lamp-off.svg"
+          ],
+          "title": "lamp-off",
+          "description": "Resolution-independent master of the power source / lamp sprite. Same geometry pass as the PNG sizes.",
+          "tags": [
+            "device",
+            "lamp",
+            "logic",
+            "logic-gates",
+            "off",
+            "vector"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 1226,
+          "sha256": "39c067c7ee0d16fad247bbb848b71d44b1c7c7a5550c43631cd95bec2eacf9da",
+          "format": "SVG",
+          "dimensions": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "path": "vectors/lamp-on.svg",
+          "aliases": [
+            "lamp-on.svg"
+          ],
+          "title": "lamp-on",
+          "description": "Resolution-independent master of the power source / lamp sprite. Same geometry pass as the PNG sizes.",
+          "tags": [
+            "device",
+            "lamp",
+            "logic",
+            "logic-gates",
+            "on",
+            "vector"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 2460,
+          "sha256": "220d73c28ea61afcccba5a568d382a68b7de8f355b8ee8528cdaa519038855fa",
+          "format": "SVG",
+          "dimensions": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "path": "vectors/power-off.svg",
+          "aliases": [
+            "power-off.svg"
+          ],
+          "title": "power-off",
+          "description": "Resolution-independent master of the power source / lamp sprite. Same geometry pass as the PNG sizes.",
+          "tags": [
+            "device",
+            "logic",
+            "logic-gates",
+            "off",
+            "power",
+            "vector"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 1247,
+          "sha256": "fa0a2ae986831369783276989f7e14db906aa6836f5caa01f4034431ddccd567",
+          "format": "SVG",
+          "dimensions": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "path": "vectors/power-on.svg",
+          "aliases": [
+            "power-on.svg"
+          ],
+          "title": "power-on",
+          "description": "Resolution-independent master of the power source / lamp sprite. Same geometry pass as the PNG sizes.",
+          "tags": [
+            "device",
+            "logic",
+            "logic-gates",
+            "on",
+            "power",
+            "vector"
+          ],
+          "source": "scripts/logic-gates/logic_gates.py",
+          "derivation": "generated",
+          "bytes": 1264,
+          "sha256": "f6036ad16f81881875be4e9d529d19bccbf833c047c035382a1b12c6934f956f",
+          "format": "SVG",
+          "dimensions": [
+            100.0,
+            100.0
           ]
         }
       ]
@@ -555,6 +3202,14 @@
   "raw": {
     "description": "Untouched originals, kept for provenance. Nothing here is consumed by a project directly -- the curated copies in the category folders are. Names in this folder are whatever they arrived as.",
     "items": [
+      {
+        "path": "raw/logic-gates/logic_gates.py",
+        "title": "logic_gates",
+        "description": "TODO",
+        "tags": [],
+        "bytes": 14064,
+        "sha256": "d48a08e638a6be9619c5bc921db102fea201fdad9c45c0f6b320f7ec540d7ce4"
+      },
       {
         "path": "raw/neko-logo/NekoLib_Logo.png",
         "title": "nekolib lockup, original artwork",
