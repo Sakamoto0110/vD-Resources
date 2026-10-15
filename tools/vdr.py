@@ -1102,13 +1102,26 @@ def cmd_add(args):
 
         def mutate(d):
             cat = d["categories"].setdefault(category, {"description": "", "items": []})
+            # Replacing a file in place must not throw away what a human wrote
+            # about it. "Keep the human fields, refresh everything measurable"
+            # is merge()'s contract on every other path through this store, and
+            # a --force that silently resets a description to TODO is the one
+            # place it did not hold.
+            prev = next((i for i in cat["items"] if i["path"] == cur_rel), {})
             cat["items"] = [i for i in cat["items"] if i["path"] != cur_rel]
-            cat["items"].append({
-                "path": cur_rel, "aliases": aliases, "title": stem,
-                "description": "TODO", "tags": tags,
+            kept = [a for a in prev.get("aliases", [])
+                    if a not in aliases and a != os.path.basename(cur_rel)]
+            item = {
+                "path": cur_rel, "aliases": aliases + kept,
+                "title": prev.get("title") or stem,
+                "description": prev.get("description", "TODO"),
+                "tags": sorted(set(tags) | set(prev.get("tags", []))),
                 "source": raw_rel,
                 "derivation": "converted" if convert else "copy",
-            })
+            }
+            if prev.get("notes"):
+                item["notes"] = prev["notes"]
+            cat["items"].append(item)
 
         write_manifest(mutate, quiet=True)
     except BaseException:
@@ -1211,6 +1224,9 @@ def cmd_addset(args):
         def mutate(d):
             cat = d["categories"].setdefault(category, {"description": "", "items": []})
             keep = {cur_rel for _, _, cur_rel, _ in plan}
+            # Snapshot before dropping them: a re-run over the same paths still
+            # has to carry forward the aliases and notes a human added.
+            before = {i["path"]: i for i in cat["items"] if i["path"] in keep}
             cat["items"] = [i for i in cat["items"] if i["path"] not in keep]
             for _, dst, cur_rel, alias in plan:
                 stem = os.path.splitext(os.path.basename(cur_rel))[0]
@@ -1218,13 +1234,21 @@ def cmd_addset(args):
                 if args.name_tags:
                     # `gate-xor-64` is a xor; the 64 is a size, not a kind.
                     own = {s for s in stem.split("-") if s and not s.isdigit()}
+                prev = before.get(cur_rel, {})
                 item = {
-                    "path": cur_rel, "aliases": [alias], "title": stem,
+                    "path": cur_rel,
+                    # The description is given per run and meant to replace;
+                    # extra aliases and notes a human added are not.
+                    "aliases": [alias] + [a for a in prev.get("aliases", [])
+                                          if a != alias],
+                    "title": stem,
                     "description": args.description,
                     "tags": sorted(set(tags) | own | set(
                         [] if args.no_auto_tags
                         else infer_tags(gen.measure(dst, cur_rel), args.type, stem))),
                 }
+                if prev.get("notes"):
+                    item["notes"] = prev["notes"]
                 if args.generated_by:
                     # Generated output has no raw original worth keeping: the
                     # script and the command are the provenance, and sixty byte
