@@ -11,7 +11,7 @@
             "gates.json"
           ],
           "title": "gates",
-          "description": "Pin anchors and body boxes for the logic sprite set, in sprite units (0 to 1, Y down), identical at every size so one file serves all five. Also records the options the set was drawn with. Format is documented in `scripts/logic-gates/README.md`.",
+          "description": "Pin anchors, body boxes and filenames for the logic sprite set. Anchors are in sprite units (0 to 1, Y down), identical at every size, so one file serves all five. Each sprite also declares its `png` as a `{size}` template and its `svg`, so the `gate-` prefix the gates carry and the devices do not is declared rather than inferred. Also records the options the set was drawn with. Format is documented in `scripts/logic-gates/README.md`.",
           "tags": [
             "data",
             "logic",
@@ -20,8 +20,8 @@
           ],
           "source": "scripts/logic-gates/logic_gates.py",
           "derivation": "generated",
-          "bytes": 23186,
-          "sha256": "d9ab64779706b138f8a011958a75103830458bf2bfdb41a117449c2989043740"
+          "bytes": 24068,
+          "sha256": "43d4a0ceb43830ad8ca643f61ba181f51709676f9b48a494700ed2959890c86a"
         }
       ]
     },
@@ -279,9 +279,9 @@
           ],
           "source": "raw/logic-gates/logic_gates.py",
           "derivation": "copy",
-          "notes": "Arrived from the PixieEngine session that wrote it, whose scratch folder was temporary, so this store holds the only copy -- `raw/logic-gates/logic_gates.py` is the byte-identical original. Needs Python 3 and Pillow. Everything currently in `sprites/`, `vectors/` and `data/` came from one run of `python logic_gates.py --sizes 32,64,128,256,512 --svg --sheet` on Python 3.14.7 / Pillow 12.3.0; those three outputs are one versioned set and are regenerated together. Every option, the regeneration recipe and the `gates.json` format are documented in `scripts/logic-gates/README.md`. Keep the underscore in the filename -- the README's own commands name it. That run also wrote `sheet.png`, a contact sheet of every sprite at every size for eyeballing; it is deliberately not stored, being 475 KB of preview, more than all 72 assets together, for something MANIFEST.md already does per file.",
-          "bytes": 14064,
-          "sha256": "d48a08e638a6be9619c5bc921db102fea201fdad9c45c0f6b320f7ec540d7ce4"
+          "notes": "Arrived from the PixieEngine session that wrote it, whose scratch folder was temporary, so this store holds the only copy -- `raw/logic-gates/logic_gates.py` is the byte-identical original. Needs Python 3 and Pillow. Everything in `sprites/`, `vectors/` and `data/` came from one run of `python logic_gates.py --sizes 32,64,128,256,512 --svg` on Python 3.14.7 / Pillow 12.3.0; those three outputs are one versioned set and are regenerated together. Every option, the regeneration recipe and the `gates.json` format are documented in `scripts/logic-gates/README.md`. Keep the underscore in the filename -- the README's own commands name it. Revised once since first registered, to make `gates.json` declare each sprite's filenames; the sprites that run draws are byte-identical to the first, so only the metadata moved. `--sheet` also writes a contact sheet of every sprite at every size for eyeballing; it is deliberately not stored, being more bytes than all 72 assets together for something MANIFEST.md already does per row.",
+          "bytes": 14292,
+          "sha256": "7f0c326d20f1853a8bd93b67fe8854f8656ecfe10bd9a75b238f2ea962e65f91"
         }
       ]
     },
@@ -3207,8 +3207,8 @@
         "title": "logic_gates",
         "description": "TODO",
         "tags": [],
-        "bytes": 14064,
-        "sha256": "d48a08e638a6be9619c5bc921db102fea201fdad9c45c0f6b320f7ec540d7ce4"
+        "bytes": 14292,
+        "sha256": "7f0c326d20f1853a8bd93b67fe8854f8656ecfe10bd9a75b238f2ea962e65f91"
       },
       {
         "path": "raw/neko-logo/NekoLib_Logo.png",

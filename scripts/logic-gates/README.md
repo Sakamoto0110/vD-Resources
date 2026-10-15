@@ -73,6 +73,9 @@ Coordinates are in units of the sprite, 0 to 1, Y down, the same at every size.
   pins: the lamp takes one input at the bottom, the power source has only its output on the right.
 - `output`: where the output pin starts, after the bubble when there is one.
 - `body`: the body's box, `[x, y, width, height]`, for hit tests.
+- `png` and `svg`: the sprite's files. `png` holds `{size}`, which stands for each of
+  `options.sizes` (`gate-and-{size}.png` is `gate-and-32.png`, `gate-and-64.png`, ...); gates are
+  prefixed `gate-`, devices are not.
 
 Rotating or mirroring a sprite in the game moves its anchors with it: transform them as the sprite
 is transformed, and the sides follow (a gate mirrored horizontally has its output on the left).

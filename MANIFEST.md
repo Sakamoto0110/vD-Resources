@@ -128,7 +128,7 @@ Data files that describe other assets -- coordinates, anchors, generation option
 
 | File | Also known as | Description | Shape | Color | Size | Source |
 |---|---|---|---|---|---|---|
-| [`gates.json`](data/gates.json) | — | Pin anchors and body boxes for the logic sprite set, in sprite units (0 to 1, Y down), identical at every size so one file serves all five. Also records the options the set was drawn with. Format is documented in `scripts/logic-gates/README.md`. | — | — | 23 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| [`gates.json`](data/gates.json) | — | Pin anchors, body boxes and filenames for the logic sprite set. Anchors are in sprite units (0 to 1, Y down), identical at every size, so one file serves all five. Each sprite also declares its `png` as a `{size}` template and its `svg`, so the `gate-` prefix the gates carry and the devices do not is declared rather than inferred. Also records the options the set was drawn with. Format is documented in `scripts/logic-gates/README.md`. | — | — | 24 KB | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
 
 ## [`images/`](images)
 
@@ -160,7 +160,7 @@ Generators, kept because the assets they produce are only reproducible with them
 |---|---|---|---|---|---|---|
 | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) | `logic-gates` | Draws the whole logic sandbox sprite set from geometry: the eight gates (AND, OR, NOT, XOR, NAND, NOR, XNOR, BUF), the power source and the lamp, at any size, plus the SVG masters and `gates.json`. Nothing is hand-painted, so one stroke width and one alignment hold across the set and any sprite can be redrawn at another size or style. | — | — | 14 KB | [`logic_gates.py`](raw/logic-gates/logic_gates.py) |
 
-- **logic_gates.py** -- Arrived from the PixieEngine session that wrote it, whose scratch folder was temporary, so this store holds the only copy -- `raw/logic-gates/logic_gates.py` is the byte-identical original. Needs Python 3 and Pillow. Everything currently in `sprites/`, `vectors/` and `data/` came from one run of `python logic_gates.py --sizes 32,64,128,256,512 --svg --sheet` on Python 3.14.7 / Pillow 12.3.0; those three outputs are one versioned set and are regenerated together. Every option, the regeneration recipe and the `gates.json` format are documented in `scripts/logic-gates/README.md`. Keep the underscore in the filename -- the README's own commands name it. That run also wrote `sheet.png`, a contact sheet of every sprite at every size for eyeballing; it is deliberately not stored, being 475 KB of preview, more than all 72 assets together, for something MANIFEST.md already does per file.
+- **logic_gates.py** -- Arrived from the PixieEngine session that wrote it, whose scratch folder was temporary, so this store holds the only copy -- `raw/logic-gates/logic_gates.py` is the byte-identical original. Needs Python 3 and Pillow. Everything in `sprites/`, `vectors/` and `data/` came from one run of `python logic_gates.py --sizes 32,64,128,256,512 --svg` on Python 3.14.7 / Pillow 12.3.0; those three outputs are one versioned set and are regenerated together. Every option, the regeneration recipe and the `gates.json` format are documented in `scripts/logic-gates/README.md`. Keep the underscore in the filename -- the README's own commands name it. Revised once since first registered, to make `gates.json` declare each sprite's filenames; the sprites that run draws are byte-identical to the first, so only the metadata moved. `--sheet` also writes a contact sheet of every sprite at every size for eyeballing; it is deliberately not stored, being more bytes than all 72 assets together for something MANIFEST.md already does per row.
 
 ## [`sprites/`](sprites)
 
@@ -276,7 +276,7 @@ Untouched originals, kept for provenance. Nothing here is consumed by a project 
 
 | File | Shape | Size | sha256 | Feeds |
 |---|---|---|---|---|
-| [`logic_gates.py`](raw/logic-gates/logic_gates.py) | — | 14 KB | `d48a08e638a6` | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| [`logic_gates.py`](raw/logic-gates/logic_gates.py) | — | 14 KB | `7f0c326d20f1` | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) |
 | [`NekoLib_Logo.png`](raw/neko-logo/NekoLib_Logo.png) | PNG 2816×1536 | 6.4 MB | `ec1f15f5f398` | _unused_ |
 | [`Neko_Logo_Blueish.ico`](raw/neko-logo/Neko_Logo_Blueish.ico) | ICO 16/32/48/64/128/256 | 152 KB | `6cff0db838f7` | [`neko-blue.ico`](windows_icons/neko-blue.ico) |
 | [`Neko_Logo_Blueish.png`](raw/neko-logo/Neko_Logo_Blueish.png) | PNG 838×855 | 306 KB | `7adcfdeaee0a` | [`neko-blue.png`](logos/neko-blue.png) |

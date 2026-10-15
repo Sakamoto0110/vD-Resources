@@ -259,22 +259,26 @@ def main():
     rendered = []
     for name in names:
         shape, anchors[name] = (gate if name in GATES else device)(name, o)
+        stem = f"gate-{name}" if name in GATES else name
+        # The files of this sprite: {size} stands for each of options.sizes.
+        anchors[name] = {"png": f"{stem}-{{size}}.png", "svg": f"{stem}.svg", **anchors[name]}
         on = name.endswith("-on")
         row = []
         for size in sizes:
             image = render(shape, size, o, on)
-            image.save(out / f"gate-{name}-{size}.png" if name in GATES else out / f"{name}-{size}.png")
+            image.save(out / f"{stem}-{size}.png")
             row.append(image)
         rendered.append(row)
         if o.svg:
-            (out / (f"gate-{name}.svg" if name in GATES else f"{name}.svg")).write_text(svg(shape, o, on), encoding="utf-8")
+            (out / f"{stem}.svg").write_text(svg(shape, o, on), encoding="utf-8")
 
     (out / "gates.json").write_text(json.dumps({
         "about": "Anchors in unit coordinates of the sprite (0 to 1, y down), the same at every size. "
                  "sides: [side, sets] with side 0 top, 1 left, 2 bottom, 3 right; for a side that takes inputs, "
                  "sets[n - 1] holds the n points where n input pins meet the body; [side, []] is the side of the "
                  "one output. A side that is not listed has no pins. output: where the output pin starts. "
-                 "body: the body's box [x, y, width, height]. Rotating or mirroring a sprite moves its anchors "
+                 "body: the body's box [x, y, width, height]. png and svg: the sprite's files, {size} standing "
+                 "for each of options.sizes. Rotating or mirroring a sprite moves its anchors "
                  "with it: transform them as the sprite is transformed.",
         "options": {k: v for k, v in vars(o).items() if k not in ("out", "sheet", "svg")},
         "sprites": anchors}, indent=2) + "\n", encoding="utf-8")

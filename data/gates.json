@@ -1,5 +1,5 @@
 {
-  "about": "Anchors in unit coordinates of the sprite (0 to 1, y down), the same at every size. sides: [side, sets] with side 0 top, 1 left, 2 bottom, 3 right; for a side that takes inputs, sets[n - 1] holds the n points where n input pins meet the body; [side, []] is the side of the one output. A side that is not listed has no pins. output: where the output pin starts. body: the body's box [x, y, width, height]. Rotating or mirroring a sprite moves its anchors with it: transform them as the sprite is transformed.",
+  "about": "Anchors in unit coordinates of the sprite (0 to 1, y down), the same at every size. sides: [side, sets] with side 0 top, 1 left, 2 bottom, 3 right; for a side that takes inputs, sets[n - 1] holds the n points where n input pins meet the body; [side, []] is the side of the one output. A side that is not listed has no pins. output: where the output pin starts. body: the body's box [x, y, width, height]. png and svg: the sprite's files, {size} standing for each of options.sizes. Rotating or mirroring a sprite moves its anchors with it: transform them as the sprite is transformed.",
   "options": {
     "sizes": "32,64,128,256,512",
     "gates": "all",
@@ -16,6 +16,8 @@
   },
   "sprites": {
     "and": {
+      "png": "gate-and-{size}.png",
+      "svg": "gate-and.svg",
       "sides": [
         [
           0,
@@ -193,6 +195,8 @@
       ]
     },
     "or": {
+      "png": "gate-or-{size}.png",
+      "svg": "gate-or.svg",
       "sides": [
         [
           0,
@@ -370,6 +374,8 @@
       ]
     },
     "not": {
+      "png": "gate-not-{size}.png",
+      "svg": "gate-not.svg",
       "sides": [
         [
           0,
@@ -421,6 +427,8 @@
       ]
     },
     "xor": {
+      "png": "gate-xor-{size}.png",
+      "svg": "gate-xor.svg",
       "sides": [
         [
           0,
@@ -598,6 +606,8 @@
       ]
     },
     "nand": {
+      "png": "gate-nand-{size}.png",
+      "svg": "gate-nand.svg",
       "sides": [
         [
           0,
@@ -775,6 +785,8 @@
       ]
     },
     "nor": {
+      "png": "gate-nor-{size}.png",
+      "svg": "gate-nor.svg",
       "sides": [
         [
           0,
@@ -952,6 +964,8 @@
       ]
     },
     "xnor": {
+      "png": "gate-xnor-{size}.png",
+      "svg": "gate-xnor.svg",
       "sides": [
         [
           0,
@@ -1129,6 +1143,8 @@
       ]
     },
     "buf": {
+      "png": "gate-buf-{size}.png",
+      "svg": "gate-buf.svg",
       "sides": [
         [
           0,
@@ -1180,6 +1196,8 @@
       ]
     },
     "power-off": {
+      "png": "power-off-{size}.png",
+      "svg": "power-off.svg",
       "sides": [
         [
           3,
@@ -1198,6 +1216,8 @@
       ]
     },
     "power-on": {
+      "png": "power-on-{size}.png",
+      "svg": "power-on.svg",
       "sides": [
         [
           3,
@@ -1216,6 +1236,8 @@
       ]
     },
     "lamp-off": {
+      "png": "lamp-off-{size}.png",
+      "svg": "lamp-off.svg",
       "sides": [
         [
           2,
@@ -1238,6 +1260,8 @@
       ]
     },
     "lamp-on": {
+      "png": "lamp-on-{size}.png",
+      "svg": "lamp-on.svg",
       "sides": [
         [
           2,
