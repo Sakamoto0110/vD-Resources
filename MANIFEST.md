@@ -10,7 +10,7 @@ Curated names follow `<family>-<variant>[-<modifier>].<ext>`, lowercase kebab-ca
 
 | Category | Count | Contents |
 |---|---|---|
-| [`images/`](images) | 1 files | Bitmaps that are not our own marks: third-party brand images we are allowed to show (each item says under which terms). |
+| [`images/`](images) | 1 file | Bitmaps that are not our own marks: third-party brand images we are allowed to show (each item says under which terms). |
 | [`logos/`](logos) | 5 files | The nekolib cat mark as a transparent PNG, one file per color variant. All are 838x855 with alpha and share the same silhouette, so they are drop-in swaps for each other. |
 | [`windows_icons/`](windows_icons) | 7 files | Multi-resolution `.ico` files for Windows apps -- WPF/WinForms `<ApplicationIcon>`, Win32 resource scripts, shortcuts. Every icon carries 16/32/48/64/128/256 px frames at 32bpp. The neko set stores BMP below 256 and PNG at 256 (the layout legacy Win32 icon loaders can read); `pixie.ico` is PNG-compressed at every size, which anything from Vista on reads fine. Note the neko mark is drawn with hairline strokes: below ~32px it thins out badly, so prefer a solid glyph if you need a tray icon. |
 | [`raw/`](raw) | 12 files | originals, listed at the end |

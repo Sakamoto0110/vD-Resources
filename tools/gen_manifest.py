@@ -278,6 +278,11 @@ def fmt_bytes(n):
     return "%.0f KB" % (n / 1024) if n < 1024 * 1024 else "%.1f MB" % (n / 1048576)
 
 
+def plural(n, word, many=None):
+    """A store with one icon in it should not read "1 curated files"."""
+    return "%d %s" % (n, word if n == 1 else (many or word + "s"))
+
+
 def fmt_shape(item):
     if "icon_sizes" in item:
         return "ICO " + "/".join(str(s) for s in item["icon_sizes"])
@@ -298,10 +303,11 @@ def render_md(doc):
     L = []
     L.append("# Manifest")
     L.append("")
-    L.append("Inventory of this repository: **%d curated files** across **%d categories**, "
-             "plus **%d raw originals**%s."
-             % (total, len(doc["categories"]), len(raw_items),
-                " and **%d declared sources**" % len(source_items(doc))
+    L.append("Inventory of this repository: **%s** across **%s**, plus **%s**%s."
+             % (plural(total, "curated file"),
+                plural(len(doc["categories"]), "category", "categories"),
+                plural(len(raw_items), "raw original"),
+                " and **%s**" % plural(len(source_items(doc)), "declared source")
                 if source_items(doc) else ""))
     L.append("")
     L.append("Generated `%s` by [`tools/gen_manifest.py`](tools/gen_manifest.py). "
@@ -317,16 +323,17 @@ def render_md(doc):
     L.append("| Category | Count | Contents |")
     L.append("|---|---|---|")
     for name, cat in doc["categories"].items():
-        L.append("| [`%s/`](%s) | %d files | %s |"
-                 % (name, name, len(cat["items"]), cat.get("description", "")))
-    L.append("| [`%s/`](%s) | %d files | originals, listed at the end |"
-             % (RAW_DIR, RAW_DIR, len(raw_items)))
+        L.append("| [`%s/`](%s) | %s | %s |"
+                 % (name, name, plural(len(cat["items"]), "file"),
+                    cat.get("description", "")))
+    L.append("| [`%s/`](%s) | %s | originals, listed at the end |"
+             % (RAW_DIR, RAW_DIR, plural(len(raw_items), "file")))
     L.append("")
     if source_items(doc):
-        L.append("Plus **%d sources** — large artifacts that are declared rather "
-                 "than stored, listed at the end. They are not in this repo: "
+        L.append("Plus **%s** — large artifacts that are declared rather than "
+                 "stored, listed at the end. They are not in this repo: "
                  "`vdr fetch <alias>` downloads one into a local cache git never "
-                 "sees." % len(source_items(doc)))
+                 "sees." % plural(len(source_items(doc)), "source"))
         L.append("")
 
     idx = alias_index(doc)
