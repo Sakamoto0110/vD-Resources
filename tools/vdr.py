@@ -11,6 +11,14 @@ Addressing an asset:
     vdr exists neko-blue              true/false, and an exit code to match
     vdr info neko-blue                everything known about one file
 
+Large files -- declared by URL and hash, never committed:
+
+    vdr source <url> vlc-portable [portable]   track it without storing it
+    vdr fetch vlc-portable                     download it into the cache
+    vdr fetch --all --verify                   provision a machine, check hashes
+    vdr get vlc-portable --abs                 where the fetched copy is
+    vdr untrack vlc-portable                   stop declaring it
+
 Changing the store:
 
     vdr add logo.png image [brand,logo]    copy in, curate, tag, register
@@ -151,16 +159,37 @@ def resolve(doc, ref):
 
 
 def require(doc, ref):
+    """A curated file, for the commands that can only act on one."""
     item = resolve(doc, ref)
     if not item:
         hint = ""
-        near = [a for a in gen.alias_index(doc) if ref.lower() in a.lower()]
-        if near:
-            hint = " -- did you mean: " + ", ".join(sorted(near)[:5])
-        tagged = [t for t in all_tags(doc) if t == ref]
-        if tagged:
-            hint = " -- %r is a tag, not an alias: try `vdr get [%s]`" % (ref, ref)
+        if resolve_source(doc, ref) is not None:
+            hint = " -- %r is a source, which has no file in the store" % ref
+        else:
+            near = [a for a in gen.alias_index(doc) if ref.lower() in a.lower()]
+            if near:
+                hint = " -- did you mean: " + ", ".join(sorted(near)[:5])
+            tagged = [t for t in all_tags(doc) if t == ref]
+            if tagged:
+                hint = " -- %r is a tag, not an alias: try `vdr get [%s]`" % (ref, ref)
         die("no alias or file %r%s" % (ref, hint))
+    return item
+
+
+def require_any(doc, ref):
+    """A curated file or a source -- for the commands that serve both."""
+    item = resolve(doc, ref)
+    if item is None:
+        item = resolve_source(doc, ref)
+    if item is None:
+        hint = ""
+        known = set(gen.alias_index(doc)) | set(gen.source_index(doc))
+        near = sorted(a for a in known if ref.lower() in a.lower())
+        if near:
+            hint = " -- did you mean: " + ", ".join(near[:5])
+        elif ref in all_tags(doc):
+            hint = " -- %r is a tag, not an alias: try `vdr get [%s]`" % (ref, ref)
+        die("no alias, file or source %r%s" % (ref, hint))
     return item
 
 
@@ -216,6 +245,19 @@ def search(doc, needle, filenames=False):
             why.append("path:" + item["path"])
         if why:
             hits.append((item, why))
+    # Sources answer to aliases and tags like anything else; --F reaches the
+    # filename they land under and the URL they come from.
+    for item in sources(doc):
+        why = []
+        why += ["alias:" + a for a in item.get("aliases", []) if matches(needle, a)]
+        why += ["tag:" + t for t in item.get("tags", []) if matches(needle, t)]
+        if filenames:
+            if matches(needle, source_filename(item)):
+                why.append("file:" + source_filename(item))
+            if matches(needle, item["fetch"].get("url", "")):
+                why.append("url:" + item["fetch"]["url"])
+        if why:
+            hits.append((item, why))
     if filenames:
         for item in raws(doc):
             if matches(needle, item["path"]):
@@ -226,7 +268,7 @@ def search(doc, needle, filenames=False):
 def by_tags(doc, tags, any_of=False):
     want = {t.lower() for t in tags}
     out = []
-    for item in curated(doc):
+    for item in list(curated(doc)) + sources(doc):
         have = {t.lower() for t in item.get("tags", [])}
         if (want & have) if any_of else want.issubset(have):
             out.append(item)
@@ -357,6 +399,167 @@ def prune_empty(path):
 
 
 # --------------------------------------------------------------------------- #
+# sources -- the files this repo refuses to carry
+#
+# A source is a manifest row with a URL and a hash and no file in the store.
+# Git is append-only: a 200 MB binary committed once is 200 MB in every clone
+# forever, even after a later delete, and the raw/ provenance rule would make
+# it 400. A recipe is a few hundred bytes. `vdr fetch` materialises one into a
+# cache git ignores, which is also where the sha256 stops being a decorative
+# field and starts being a check.
+# --------------------------------------------------------------------------- #
+CACHE_DIR = os.environ.get("VDR_CACHE") or os.path.join(ROOT, ".cache")
+
+
+def is_source(item):
+    """Sources are the rows with no file behind them."""
+    return "fetch" in item
+
+
+def sources(doc):
+    return gen.source_items(doc)
+
+
+def source_by_alias(doc, alias):
+    hits = gen.source_index(doc).get(alias)
+    return hits[0] if hits else None
+
+
+def url_filename(url):
+    name = url.split("?")[0].split("#")[0].rstrip("/").split("/")[-1]
+    return name or "download"
+
+
+def source_filename(item):
+    return item.get("fetch", {}).get("filename") or url_filename(
+        item.get("fetch", {}).get("url", ""))
+
+
+def cache_path(item):
+    """One folder per source, so two versions of the same filename cannot
+    overwrite each other in the cache."""
+    return os.path.join(CACHE_DIR, gen.source_name(item), source_filename(item))
+
+
+def resolve_source(doc, ref):
+    item = source_by_alias(doc, ref)
+    if item is not None:
+        return item
+    for item in sources(doc):
+        if source_filename(item) == ref:
+            return item
+    return None
+
+
+def item_label(item):
+    """What to print for an item that may have no path."""
+    return item.get("path") or "(source) " + gen.source_name(item)
+
+
+def _drop(path):
+    if os.path.exists(path):
+        try:
+            os.remove(path)
+        except OSError:
+            pass
+
+
+def _progress(done, total):
+    if total:
+        sys.stderr.write("\r  %s / %s  %d%%    "
+                         % (gen.fmt_bytes(done), gen.fmt_bytes(total),
+                            done * 100 // total))
+    else:
+        sys.stderr.write("\r  %s    " % gen.fmt_bytes(done))
+
+
+def download(url, dst, expect_sha=None):
+    """Stream a URL to dst, hashing as it goes. Returns (sha256, bytes).
+
+    Writes to <dst>.part and renames on success, so an interrupted fetch can
+    never be mistaken for a complete one, and keeps nothing at all when the
+    hash does not match what the manifest promised.
+    """
+    import hashlib
+    import urllib.error
+    import urllib.request
+
+    # Progress goes to stderr and the caller's header to stdout; without this
+    # the two interleave backwards as soon as stdout is a pipe.
+    sys.stdout.flush()
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    part = dst + ".part"
+    # urllib's default agent is refused outright by some hosts.
+    req = urllib.request.Request(url, headers={"User-Agent": "vdr (resource store)"})
+    h = hashlib.sha256()
+    total = 0
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            declared = int(resp.headers.get("Content-Length") or 0)
+            with open(part, "wb") as fh:
+                for block in iter(lambda: resp.read(1 << 20), b""):
+                    fh.write(block)
+                    h.update(block)
+                    total += len(block)
+                    _progress(total, declared)
+        sys.stderr.write("\n")
+    except urllib.error.HTTPError as exc:
+        _drop(part)
+        die("%s returned HTTP %s %s" % (url, exc.code, exc.reason))
+    except urllib.error.URLError as exc:
+        _drop(part)
+        die("could not reach %s: %s" % (url, exc.reason))
+    except BaseException:
+        _drop(part)
+        raise
+
+    got = h.hexdigest()
+    if expect_sha and got != expect_sha:
+        _drop(part)
+        die("sha256 mismatch for %s\n  manifest says %s\n  download is   %s\n"
+            "the remote file changed under its URL, or the transfer was "
+            "tampered with -- nothing kept" % (url, expect_sha, got))
+    os.replace(part, dst)
+    return got, total
+
+
+def fetch_one(item, force=False, verify=False):
+    """Make one source present in the cache. Returns an exit code."""
+    name = gen.source_name(item)
+    f = item.get("fetch", {})
+    dst = cache_path(item)
+
+    if os.path.exists(dst) and not force:
+        if not verify:
+            print("%-18s cached   %s" % (name, dst))
+            return 0
+        got = gen.sha256_file(dst)
+        if f.get("sha256") and got != f["sha256"]:
+            print("%-18s BAD      %s\n  manifest says %s, cache has %s -- "
+                  "`vdr fetch %s --force` to replace it"
+                  % (name, dst, f["sha256"][:12], got[:12], name), file=sys.stderr)
+            return 1
+        print("%-18s verified %s" % (name, dst))
+        return 0
+
+    print("%s  <-  %s" % (name, f.get("url", "?")))
+    got, total = download(f["url"], dst, f.get("sha256"))
+    if not f.get("sha256"):
+        # Registered with --no-fetch: this download defines the hash rather
+        # than being checked by it, and the output should not pretend otherwise.
+        def mutate(d):
+            for row in d[gen.SOURCES_KEY]["items"]:
+                if gen.source_name(row) == name:
+                    row.setdefault("fetch", {})["sha256"] = got
+                    row["fetch"]["bytes"] = total
+        write_manifest(mutate, quiet=True)
+        print("  recorded sha256 %s -- first download, so nothing verified it"
+              % got[:12])
+    print("  %s  %s" % (gen.fmt_bytes(total), dst))
+    return 0
+
+
+# --------------------------------------------------------------------------- #
 # git
 #
 # An asset that reached the store but not the remote is an asset the other
@@ -428,6 +631,8 @@ def primary_alias(item):
     the shortest would name the family instead of the item. Failing that, the
     shortest bare alias, then the shortest of any.
     """
+    if not item.get("path"):
+        return gen.source_name(item)          # a source has no file to be named after
     stem = os.path.splitext(os.path.basename(item["path"]))[0]
     aliases = item.get("aliases", [])
     if not aliases:
@@ -456,7 +661,12 @@ def asset_message(pending):
             added.append(item)
         else:
             other.append(path)
-    if len(added) != 1 or other:
+    if other:
+        return None
+    if not added:
+        # Nothing was copied in. A declared source looks exactly like this.
+        return source_message(doc)
+    if len(added) != 1:
         return None
 
     item = added[0]
@@ -476,6 +686,52 @@ def asset_message(pending):
         lines.append("- raw:      %s" % item["source"])
     if item.get("derivation") == "converted":
         lines.append("- built:    converted on the way in, not an original")
+    if item.get("description") == "TODO":
+        lines += ["", "Its description in manifest.json is still TODO."]
+    return "\n".join(lines) + "\n"
+
+
+def source_message(doc):
+    """The commit message for a newly declared source, or None.
+
+    A source add moves no files -- only the manifest grows a row -- so the only
+    way to see what is new is against the sources HEAD already declared.
+    """
+    code, out, _ = git("show", "HEAD:manifest.json")
+    if code:
+        return None
+    try:
+        prev = json.loads(out)
+    except ValueError:
+        return None
+    was = {a for i in prev.get(gen.SOURCES_KEY, {}).get("items", [])
+           for a in i.get("aliases", [])}
+    new = [i for i in sources(doc) if not (set(i.get("aliases", [])) & was)]
+    if len(new) != 1:
+        return None
+
+    item = new[0]
+    f = item.get("fetch", {})
+    lines = [
+        "Track source: %s — declared, not stored" % gen.source_name(item),
+        "",
+        "A large artifact the repo deliberately does not carry. `vdr fetch %s`"
+        % gen.source_name(item),
+        "downloads it into the local cache and checks it against the hash below.",
+        "",
+        "- source:   %s" % gen.source_name(item),
+        "- aliases:  %s" % (", ".join(item.get("aliases", [])) or "-"),
+        "- url:      %s" % f.get("url", "-"),
+        "- filename: %s" % source_filename(item),
+        "- tags:     %s" % (", ".join(item.get("tags", [])) or "-"),
+    ]
+    for label, key in (("version", "version"), ("license", "license"),
+                       ("extract", "extract")):
+        if f.get(key):
+            lines.append("- %-9s %s" % (label + ":", f[key]))
+    if f.get("bytes"):
+        lines.append("- size:     %s" % gen.fmt_bytes(f["bytes"]))
+    lines.append("- sha256:   %s" % (f.get("sha256") or "not recorded yet"))
     if item.get("description") == "TODO":
         lines += ["", "Its description in manifest.json is still TODO."]
     return "\n".join(lines) + "\n"
@@ -553,10 +809,22 @@ def cmd_get(args):
             die("no file carries %s %s"
                 % ("any of" if args.any else "all of", parse_tag_list(args.query)))
     else:
-        items = [require(doc, args.query)]
+        items = [require_any(doc, args.query)]
 
+    rc = 0
     for item in items:
-        if args.src:
+        if is_source(item):
+            # A read command must not reach for the network: say where it would
+            # be and what to run, rather than quietly downloading 200 MB.
+            dst = cache_path(item)
+            if not os.path.exists(dst):
+                print("%s: not fetched -- run `vdr fetch %s`"
+                      % (gen.source_name(item), gen.source_name(item)),
+                      file=sys.stderr)
+                rc = 1
+                continue
+            print(dst if args.abs else rel(os.path.relpath(dst, ROOT)))
+        elif args.src:
             src = item.get("source")
             if not src:
                 print("%s: no raw source recorded" % item["path"], file=sys.stderr)
@@ -564,23 +832,24 @@ def cmd_get(args):
             print(out_path(src, args.abs))
         else:
             print(out_path(item["path"], args.abs))
-    return 0
+    return rc
 
 
 def cmd_search(args):
     doc = load()
     hits = search(doc, args.query, args.F)
     if args.json:
-        print(json.dumps([{"path": i["path"], "aliases": i.get("aliases", []),
+        print(json.dumps([{"path": i.get("path"), "source": is_source(i),
+                           "aliases": i.get("aliases", []),
                            "tags": i.get("tags", []), "matched": w}
                           for i, w in hits], indent=2))
         return 0 if hits else 1
     if not hits:
         print("no match for %r%s" % (args.query, "" if args.F else " (try --F for paths)"))
         return 1
-    width = max(len(i["path"]) for i, _ in hits)
+    width = max(len(item_label(i)) for i, _ in hits)
     for item, why in hits:
-        print("%-*s  %s" % (width, item["path"], " ".join(why)))
+        print("%-*s  %s" % (width, item_label(item), " ".join(why)))
     return 0
 
 
@@ -593,10 +862,12 @@ def cmd_exists(args):
 
 def cmd_info(args):
     doc = load()
-    item = require(doc, args.alias)
+    item = require_any(doc, args.alias)
     if args.json:
         print(json.dumps(item, indent=2, ensure_ascii=False))
         return 0
+    if is_source(item):
+        return _info_source(item)
 
     fn = os.path.basename(item["path"])
     extra = [a for a in item.get("aliases", []) if a != fn]
@@ -626,6 +897,40 @@ def cmd_info(args):
     return 0
 
 
+def _info_source(item):
+    f = item.get("fetch", {})
+    dst = cache_path(item)
+    cached = os.path.exists(dst)
+    state = "cached at %s" % dst if cached else "not fetched"
+    rows = [
+        ("kind", "source -- declared, no file in the store"),
+        ("name", gen.source_name(item)),
+        ("aliases", "  ".join(item.get("aliases", []))),
+        ("tags", "  ".join(item.get("tags", [])) or "-"),
+        ("url", f.get("url", "-")),
+        ("filename", source_filename(item)),
+        ("version", f.get("version") or "-"),
+        ("license", f.get("license") or "-"),
+        ("size", gen.fmt_bytes(f["bytes"]) if f.get("bytes") else "-"),
+        ("sha256", f.get("sha256") or "- (not recorded yet)"),
+        ("extract", f.get("extract") or "-"),
+        ("cache", state),
+    ]
+    width = max(len(k) for k, _ in rows)
+    for k, v in rows:
+        print("%-*s  %s" % (width, k, v))
+    print()
+    print(item.get("description", ""))
+    if item.get("notes"):
+        print()
+        print("note: " + item["notes"])
+    if not cached:
+        print()
+        print("`vdr fetch %s` downloads it; `vdr cp %s <dir>` needs it fetched "
+              "first" % (gen.source_name(item), gen.source_name(item)))
+    return 0
+
+
 def cmd_list(args):
     doc = load()
     for name, cat in doc["categories"].items():
@@ -636,6 +941,15 @@ def cmd_list(args):
             fn = os.path.basename(item["path"])
             extra = [a for a in item.get("aliases", []) if a != fn]
             print("  %-28s %-22s %s" % (fn, " ".join(extra) or "-",
+                                        " ".join(item.get("tags", []))))
+        print()
+    srcs = sources(doc)
+    if srcs and args.category in (None, gen.SOURCES_KEY):
+        print("sources  (%d, not in the repo)" % len(srcs))
+        for item in srcs:
+            name = gen.source_name(item)
+            mark = "cached" if os.path.exists(cache_path(item)) else "-"
+            print("  %-28s %-22s %s" % (name, mark,
                                         " ".join(item.get("tags", []))))
         print()
     return 0
@@ -857,16 +1171,24 @@ def cmd_purge(args):
 
 def cmd_cp(args):
     doc = load()
-    item = require(doc, args.alias)
-    path = item.get("source") if args.src else item["path"]
-    if not path:
-        die("no raw source recorded for " + item["path"])
-    src = os.path.join(ROOT, path.replace("/", os.sep))
+    item = require_any(doc, args.alias)
+    if is_source(item):
+        src = cache_path(item)
+        if not os.path.exists(src):
+            die("%s is not fetched -- run `vdr fetch %s` first"
+                % (gen.source_name(item), gen.source_name(item)))
+        label = source_filename(item)
+    else:
+        path = item.get("source") if args.src else item["path"]
+        if not path:
+            die("no raw source recorded for " + item["path"])
+        src = os.path.join(ROOT, path.replace("/", os.sep))
+        label = path
     dst = args.dest
     if os.path.isdir(dst):
-        dst = os.path.join(dst, os.path.basename(path))
+        dst = os.path.join(dst, os.path.basename(src))
     shutil.copy2(src, dst)
-    print("%s  ->  %s" % (path, dst))
+    print("%s  ->  %s" % (label, dst))
     return 0
 
 
@@ -879,8 +1201,9 @@ def cmd_sync(args):
     if errors:
         return 1
     curated_n = sum(len(c["items"]) for c in doc["categories"].values())
-    print("%d curated, %d raw, %d aliases"
-          % (curated_n, len(doc["raw"]["items"]), len(gen.alias_index(doc))))
+    print("%d curated, %d raw, %d aliases%s"
+          % (curated_n, len(doc["raw"]["items"]), len(gen.alias_index(doc)),
+             ", %d sources" % len(sources(doc)) if sources(doc) else ""))
     for c in doc["categories"].values():
         for i in c["items"]:
             if i.get("description") == "TODO":
@@ -943,6 +1266,129 @@ def cmd_status(args):
 
 def cmd_commit(args):
     return do_commit(args.message, args.yes, args.push)
+
+
+def cmd_untrack(args):
+    doc = load()
+    item = require_any(doc, args.alias)
+    if not is_source(item):
+        die("%s is a file in the store -- `vdr del` is the one for those"
+            % args.alias)
+    name = gen.source_name(item)
+    cached = cache_path(item)
+    have = os.path.exists(cached)
+
+    print("about to stop tracking %s (%s)" % (name, item["fetch"].get("url", "?")))
+    if have:
+        print("  cached copy: %s%s"
+              % (cached, "" if args.purge_cache else "  (kept)"))
+    if not confirm("drop the declaration%s?"
+                   % (" and the cached file" if args.purge_cache else ""),
+                   args.yes):
+        print("cancelled")
+        return 1
+
+    def mutate(d):
+        block = d.setdefault(gen.SOURCES_KEY, {"description": "", "items": []})
+        block["items"] = [i for i in block["items"]
+                          if gen.source_name(i) != name]
+
+    write_manifest(mutate, quiet=True)
+    if have and args.purge_cache:
+        os.remove(cached)
+        prune_empty(cached)
+        print("removed " + cached)
+    print("untracked " + name)
+    if have and not args.purge_cache:
+        print("the downloaded file is still at %s -- delete it yourself, or "
+              "use --purge-cache next time" % cached)
+    return 0
+
+
+def cmd_fetch(args):
+    doc = load()
+    if args.all:
+        targets = sources(doc)
+        if not targets:
+            print("no sources declared")
+            return 0
+    elif not args.alias:
+        die("which source? pass an alias, or --all")
+    else:
+        item = require_any(doc, args.alias)
+        if not is_source(item):
+            die("%s is a file in the store, not a source -- `vdr get %s` has it "
+                "already" % (args.alias, args.alias))
+        targets = [item]
+
+    worst = 0
+    for item in targets:
+        worst = max(worst, fetch_one(item, args.force, args.verify))
+    return worst
+
+
+def cmd_source(args):
+    if "://" not in args.url:
+        die("that is not a URL -- `vdr add` is the one for local files")
+    doc = load()
+
+    filename = url_filename(args.url)
+    name = args.name or kebab(os.path.splitext(filename)[0])
+    if not args.name:
+        print("vdr: no name given, taking %r from the URL -- pass one if it "
+              "should not carry a version" % name, file=sys.stderr)
+
+    aliases, seen = [], set()
+    for a in [name] + (args.alias or []):
+        a = normalize_alias(a, " (nothing downloaded)")
+        if a in seen:
+            die("alias %r given twice (nothing downloaded)" % a)
+        seen.add(a)
+        owner = by_alias(doc, a)
+        if owner:
+            die("alias %r already points at %s (nothing downloaded)"
+                % (a, owner["path"]))
+        other = source_by_alias(doc, a)
+        if other is not None and not args.force:
+            die("alias %r is already the source %s -- pass --force to replace "
+                "it (nothing downloaded)" % (a, gen.source_name(other)))
+        aliases.append(a)
+
+    fetch = {"url": args.url, "filename": filename, "sha256": None, "bytes": None}
+    for key in ("version", "license", "extract"):
+        if getattr(args, key):
+            fetch[key] = getattr(args, key)
+    row = {"aliases": aliases, "title": name, "description": "TODO",
+           "tags": parse_tag_list(args.tags) if args.tags else [], "fetch": fetch}
+
+    if args.no_fetch:
+        print("registering without downloading -- `vdr fetch %s` will record "
+              "the hash on its first run" % gen.source_name(row))
+    else:
+        print("%s  <-  %s" % (gen.source_name(row), args.url))
+        sha, size = download(args.url, cache_path(row))
+        fetch["sha256"], fetch["bytes"] = sha, size
+        print("  %s  sha256 %s" % (gen.fmt_bytes(size), sha[:12]))
+
+    def mutate(d):
+        block = d.setdefault(gen.SOURCES_KEY, {"description": "", "items": []})
+        block["items"] = [i for i in block["items"]
+                          if not (set(i.get("aliases", [])) & seen)]
+        block["items"].append(row)
+        block["items"].sort(key=gen.source_name)
+
+    write_manifest(mutate, quiet=True)
+
+    print("tracked source %s" % gen.source_name(row))
+    print("  aliases %s" % " ".join(aliases))
+    print("  tags    %s" % (" ".join(row["tags"]) or "-"))
+    print("  cache   %s" % cache_path(row))
+    print("\nnow write its description in manifest.json (currently TODO)")
+    if args.commit or args.push:
+        print("committing with the description still TODO")
+        return do_commit(None, args.yes, args.push)
+    print("then `vdr commit --push`")
+    return 0
 
 
 # --------------------------------------------------------------------------- #
@@ -1038,6 +1484,37 @@ def build_parser():
     p.add_argument("--push", action="store_true", help="push once committed")
     p.add_argument("--yes", action="store_true", help="do not ask first")
     p.set_defaults(fn=cmd_commit)
+
+    p = sub.add_parser("source", help="track a large file by URL instead of storing it")
+    p.add_argument("url")
+    p.add_argument("name", nargs="?", help="the alias (default: the URL's filename)")
+    p.add_argument("tags", nargs="?", help="[tag1,tag2]")
+    p.add_argument("--alias", action="append", help="extra alias, repeatable")
+    p.add_argument("--version", help="what release this is")
+    p.add_argument("--license", help="the terms it comes under")
+    p.add_argument("--extract", help="note on the archive's internal layout")
+    p.add_argument("--no-fetch", action="store_true",
+                   help="register without downloading (no hash until first fetch)")
+    p.add_argument("--force", action="store_true", help="replace an existing source")
+    p.add_argument("--commit", action="store_true", help="commit when it succeeds")
+    p.add_argument("--push", action="store_true", help="and push it (implies --commit)")
+    p.add_argument("--yes", action="store_true", help="do not ask before committing")
+    p.set_defaults(fn=cmd_source)
+
+    p = sub.add_parser("untrack", help="drop a source declaration (the file was never here)")
+    p.add_argument("alias")
+    p.add_argument("--purge-cache", action="store_true",
+                   help="also delete the downloaded copy")
+    p.add_argument("--yes", action="store_true")
+    p.set_defaults(fn=cmd_untrack)
+
+    p = sub.add_parser("fetch", help="download a source into the local cache")
+    p.add_argument("alias", nargs="?")
+    p.add_argument("--all", action="store_true", help="every declared source")
+    p.add_argument("--force", action="store_true", help="re-download what is cached")
+    p.add_argument("--verify", action="store_true",
+                   help="re-hash what is cached instead of trusting it")
+    p.set_defaults(fn=cmd_fetch)
 
     return ap
 

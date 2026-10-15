@@ -68,6 +68,9 @@ folder on `PATH`; `vdr.cmd` (Windows) and `vdr` (sh) both forward to
 | `vdr sync [--check]` | rebuild the manifests |
 | `vdr status [--check]` | pending changes and unpushed commits; `--check` exits 1 on either |
 | `vdr commit [-m] [--push]` | stage and commit the store, writing the message for you |
+| `vdr source <url> [name] [tags]` | track a large file by URL instead of storing it |
+| `vdr fetch <alias>` | download a source into the local cache (`--all`, `--verify`) |
+| `vdr untrack <alias>` | drop a source declaration |
 
 Read commands take `--abs` for absolute paths and `--json` where a table would
 otherwise need parsing, so `vdr` composes into scripts and `.csproj` steps.
@@ -117,6 +120,52 @@ says so. `vdr status --check` is the one to hang off a shell prompt or a
 pre-flight check — note it answers a different question from `vdr sync --check`,
 which compares the manifests against the files on disk and says nothing about
 git.
+
+### Sources — large files, declared instead of stored
+
+Some things do not belong in a git repo at all: a portable binary, an installer,
+a multi-hundred-megabyte archive. Git is append-only, so a 200 MB file committed
+once is 200 MB in every clone forever — even after a later delete — and the
+`raw/` provenance rule would make it 400. GitHub refuses a single file over
+100 MiB outright.
+
+So the store carries the **recipe**, not the bytes:
+
+```bash
+vdr source https://get.videolan.org/vlc/3.0.21/win64/vlc-3.0.21-win64.zip \
+    vlc-portable "[portable,player,windows]" --version 3.0.21 --license GPL-2.0-or-later
+```
+
+That downloads it once to compute the sha256 and size, then writes a row under
+`sources` in `manifest.json` — url, filename, version, license, size, hash — and
+**no file enters the repo**. The download lands in `.cache/<alias>/`, which
+`.gitignore` covers; point `VDR_CACHE` elsewhere if you want it on another drive.
+
+```bash
+vdr fetch vlc-portable        # download it here
+vdr fetch --all               # provision a fresh machine
+vdr fetch --all --verify      # re-hash what is cached, trust nothing
+vdr get vlc-portable --abs    # where the fetched copy is
+vdr cp vlc-portable ./tools   # copy it out, once fetched
+vdr untrack vlc-portable      # stop declaring it (--purge-cache drops the bytes)
+```
+
+A source is addressed exactly like a file — by alias, by tag, through `search`,
+`info`, `get` and `cp` — and an alias still names exactly one thing, so a source
+cannot take a name a file already has. The difference is that **read commands
+never touch the network**: `vdr get` on a source that is not fetched tells you to
+fetch it rather than quietly pulling 200 MB.
+
+The hash stops being decoration. `fetch` streams the download a megabyte at a
+time into `<file>.part`, hashes as it goes, and renames only on success — so an
+interrupted fetch can never pass for a complete one. If the hash does not match
+what the manifest promised, **nothing is kept** and any previously cached copy is
+left untouched: the remote file changed under its URL, and that is something you
+want to hear about rather than silently inherit.
+
+`--no-fetch` registers a source without downloading it, for when you cannot
+afford the transfer right now. The first `vdr fetch` then *records* the hash
+instead of checking against one, and says so — that run verifies nothing.
 
 ### Search vs. get
 

@@ -18,3 +18,8 @@ venv/
 # Scratch space for conversions in progress — curated output belongs in a category.
 scratch/
 tmp/
+
+# Fetched sources. The whole point of declaring a large artifact instead of
+# committing it is that these bytes never enter the history. Override the
+# location with VDR_CACHE if you want them on another drive.
+.cache/

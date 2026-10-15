@@ -132,6 +132,43 @@ itself; for any other change it asks for `-m` rather than guessing. Check where
 things stand at any time with `vdr status`, or `vdr status --check`, which exits
 1 if anything is uncommitted or unpushed.
 
+## Large files: sources
+
+Some things never go in the repo — a portable binary, an installer, a big
+archive. Git is append-only, so one 200 MB commit is 200 MB in every clone
+forever. Those are tracked as **sources**: a row with a URL and a sha256 and no
+file in the store.
+
+```bash
+vdr list                        # sources are listed at the end
+vdr info vlc-portable           # url, version, license, hash, cache state
+vdr fetch vlc-portable          # download it into .cache/ (git ignores it)
+vdr get vlc-portable --abs      # where the fetched copy is
+vdr cp vlc-portable ./tools/    # copy it out, once fetched
+```
+
+**If a task needs a large third-party binary, check `vdr list` for a source
+before downloading anything yourself.** Fetching through `vdr` verifies the
+hash; a hand-rolled download verifies nothing.
+
+Read commands never hit the network: `vdr get` on an unfetched source tells you
+to fetch it rather than quietly pulling hundreds of megabytes. If a fetch fails
+on a hash mismatch, **do not work around it** — the remote file changed under
+its URL, which is a thing to report, not to bypass.
+
+To declare a new one:
+
+```bash
+vdr source <url> <alias> "[tag,tag]" --version 1.2.3 --license MIT
+```
+
+It downloads once to record the hash and size, writes the row, and leaves the
+description as `TODO` for you to fill in — same as `vdr add`, and it wants the
+same `vdr commit --push` afterwards. `vdr untrack <alias>` drops a declaration.
+
+**Never commit a large binary into a category folder instead.** If something is
+big enough that you hesitated, it is a source.
+
 ## What not to do
 
 - Do not generate a replacement icon or logo. If the store has no fitting

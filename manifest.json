@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-10-05",
+  "generated": "2026-10-15",
   "categories": {
     "images": {
       "description": "Bitmaps that are not our own marks: third-party brand images we are allowed to show (each item says under which terms).",
@@ -924,5 +924,9 @@
         ]
       }
     ]
+  },
+  "sources": {
+    "description": "",
+    "items": []
   }
 }

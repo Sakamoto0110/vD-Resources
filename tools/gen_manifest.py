@@ -26,6 +26,10 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW_DIR = "raw"
+# Large artifacts are declared, not stored: a source is a row with a URL and a
+# hash and no file in the repo. `vdr fetch` materialises it into a cache that
+# git never sees, which is why this block has to survive a rescan untouched.
+SOURCES_KEY = "sources"
 # Meta folders, not asset categories -- they must never reach the manifest.
 SKIP_DIRS = {".git", "tools", "templates", "__pycache__", RAW_DIR}
 SKIP_FILES = {"manifest.json", "MANIFEST.md", "README.md", "AGENTS.md", "CLAUDE.md"}
@@ -81,12 +85,20 @@ def dominant_colors(im, limit=2, min_distance=90):
     return out
 
 
+def sha256_file(abspath, chunk=1 << 20):
+    """Hash a file a megabyte at a time -- a fetched source can be gigabytes."""
+    h = hashlib.sha256()
+    with open(abspath, "rb") as fh:
+        for block in iter(lambda: fh.read(chunk), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
 def measure(abspath, relpath):
-    data = open(abspath, "rb").read()
     info = {
         "path": relpath,
-        "bytes": len(data),
-        "sha256": hashlib.sha256(data).hexdigest(),
+        "bytes": os.path.getsize(abspath),
+        "sha256": sha256_file(abspath),
     }
     ext = os.path.splitext(relpath)[1].lower()
     if ext in IMAGE_EXT:
@@ -151,7 +163,7 @@ def scan_raw():
 # --------------------------------------------------------------------------- #
 def load_previous():
     if not os.path.exists(MANIFEST_JSON):
-        return {}, {}
+        return {}, {}, {}
     with open(MANIFEST_JSON, encoding="utf-8") as fh:
         prev = json.load(fh)
     by_path = {}
@@ -163,7 +175,9 @@ def load_previous():
     cat_desc = {k: v.get("description", "")
                 for k, v in prev.get("categories", {}).items()}
     cat_desc[RAW_DIR] = prev.get("raw", {}).get("description", "")
-    return by_path, cat_desc
+    # Sources are the one part of the manifest a rescan cannot recover: there
+    # is no file on disk to measure, only the declaration. Carry it verbatim.
+    return by_path, cat_desc, prev.get(SOURCES_KEY, {})
 
 
 def merge(item, prev_by_path, aliased=True):
@@ -202,10 +216,32 @@ def alias_index(doc):
     return idx
 
 
+def source_items(doc):
+    return list(doc.get(SOURCES_KEY, {}).get("items", []))
+
+
+def source_index(doc):
+    """alias -> the sources claiming it."""
+    idx = {}
+    for item in source_items(doc):
+        for a in item.get("aliases", []):
+            idx.setdefault(a, []).append(item)
+    return idx
+
+
+def source_name(item):
+    """A source has no filename, so its shortest alias is its name."""
+    aliases = item.get("aliases", [])
+    return sorted(aliases, key=lambda a: (len(a), a))[0] if aliases else "(unnamed)"
+
+
 def validate_aliases(doc):
     """An alias must be unique across the whole store, and well-formed."""
     errors = []
-    for alias, paths in sorted(alias_index(doc).items()):
+    files = alias_index(doc)
+    srcs = source_index(doc)
+
+    for alias, paths in sorted(files.items()):
         if len(paths) > 1:
             errors.append("alias %r is claimed by %d files: %s -- an alias must "
                           "address exactly one file, use tags to group"
@@ -213,6 +249,25 @@ def validate_aliases(doc):
         if not ALIAS_RE.match(alias):
             errors.append("alias %r is not lowercase kebab-case (%s)"
                           % (alias, ", ".join(sorted(paths))))
+
+    for alias, items in sorted(srcs.items()):
+        if len(items) > 1:
+            errors.append("alias %r is claimed by %d sources -- an alias must "
+                          "address exactly one thing" % (alias, len(items)))
+        if not ALIAS_RE.match(alias):
+            errors.append("source alias %r is not lowercase kebab-case" % alias)
+        if alias in files:
+            errors.append("alias %r is claimed by both a source and %s -- one "
+                          "name, one thing" % (alias, ", ".join(files[alias])))
+
+    # A file always answers to its own filename. A source has no file, so an
+    # alias is the only way to reach it at all.
+    for item in source_items(doc):
+        if not item.get("aliases"):
+            errors.append("a source with url %r has no alias, so nothing can "
+                          "address it" % item.get("fetch", {}).get("url", "?"))
+        if not item.get("fetch", {}).get("url"):
+            errors.append("source %r has no fetch.url" % source_name(item))
     return errors
 
 
@@ -244,7 +299,10 @@ def render_md(doc):
     L.append("# Manifest")
     L.append("")
     L.append("Inventory of this repository: **%d curated files** across **%d categories**, "
-             "plus **%d raw originals**." % (total, len(doc["categories"]), len(raw_items)))
+             "plus **%d raw originals**%s."
+             % (total, len(doc["categories"]), len(raw_items),
+                " and **%d declared sources**" % len(source_items(doc))
+                if source_items(doc) else ""))
     L.append("")
     L.append("Generated `%s` by [`tools/gen_manifest.py`](tools/gen_manifest.py). "
              "Do not edit the tables by hand -- edit [`manifest.json`](manifest.json) "
@@ -264,6 +322,12 @@ def render_md(doc):
     L.append("| [`%s/`](%s) | %d files | originals, listed at the end |"
              % (RAW_DIR, RAW_DIR, len(raw_items)))
     L.append("")
+    if source_items(doc):
+        L.append("Plus **%d sources** — large artifacts that are declared rather "
+                 "than stored, listed at the end. They are not in this repo: "
+                 "`vdr fetch <alias>` downloads one into a local cache git never "
+                 "sees." % len(source_items(doc)))
+        L.append("")
 
     idx = alias_index(doc)
     L.append("## Aliases")
@@ -343,12 +407,55 @@ def render_md(doc):
                  % (os.path.basename(i["path"]), i["path"], fmt_shape(i),
                     fmt_bytes(i["bytes"]), i["sha256"][:12], feeds))
     L.append("")
+
+    srcs = source_items(doc)
+    if srcs:
+        L.append("---")
+        L.append("")
+        L.append("## Sources -- declared, not stored")
+        L.append("")
+        if doc[SOURCES_KEY].get("description"):
+            L.append(doc[SOURCES_KEY]["description"])
+            L.append("")
+        L.append("None of these files are in the repo. Each row is the recipe for "
+                 "getting one: `vdr fetch <alias>` downloads it, checks it against "
+                 "the sha256 below, and keeps it in a cache git ignores. That is "
+                 "what keeps a 200 MB portable binary out of everyone's clone "
+                 "forever.")
+        L.append("")
+        L.append("| Alias | Also known as | What it is | Version | Size | License | From |")
+        L.append("|---|---|---|---|---|---|---|")
+        for i in srcs:
+            name = source_name(i)
+            extra = [a for a in i.get("aliases", []) if a != name]
+            f = i.get("fetch", {})
+            size = fmt_bytes(f["bytes"]) if f.get("bytes") else "—"
+            host = f.get("url", "").split("/")[2] if "//" in f.get("url", "") else "?"
+            L.append("| `%s` | %s | %s | %s | %s | %s | [%s](%s) |"
+                     % (name, " ".join("`%s`" % a for a in extra) or "—",
+                        i.get("description", ""), f.get("version") or "—", size,
+                        f.get("license") or "—", host, f.get("url", "")))
+        L.append("")
+        L.append("| Alias | sha256 | Archive layout |")
+        L.append("|---|---|---|")
+        for i in srcs:
+            f = i.get("fetch", {})
+            sha = "`%s`" % f["sha256"][:12] if f.get("sha256") else "_not recorded_"
+            L.append("| `%s` | %s | %s |"
+                     % (source_name(i), sha, "`%s`" % f["extract"]
+                        if f.get("extract") else "—"))
+        L.append("")
+        notes = [i for i in srcs if i.get("notes")]
+        for i in notes:
+            L.append("- **%s** -- %s" % (source_name(i), i["notes"]))
+        if notes:
+            L.append("")
     return "\n".join(L)
 
 
 # --------------------------------------------------------------------------- #
 def build():
-    prev_by_path, prev_cat_desc = load_previous()
+    prev_by_path, prev_cat_desc, prev_sources = load_previous()
 
     categories = {}
     scanned = scan_categories()
@@ -366,6 +473,10 @@ def build():
         "raw": {
             "description": prev_cat_desc.get(RAW_DIR, ""),
             "items": raw_items,
+        },
+        SOURCES_KEY: {
+            "description": prev_sources.get("description", ""),
+            "items": prev_sources.get("items", []),
         },
     }
 
