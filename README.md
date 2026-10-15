@@ -88,6 +88,15 @@ it was. `del` and `purge` ask before deleting (`--yes` to skip), and `purge`
 refuses to remove a raw file that other curated files still cite, rather than
 orphaning them.
 
+Neither will delete a file that other items record as their **source**, and the
+refusal happens before anything is removed — catching it afterwards would mean
+deleting the file and only then finding the manifest unwritable. That matters
+most for a generator: for a set of generated assets the script is the only route
+back to the files, so losing it turns seventy-three reproducible sprites into
+art nobody can redraw, with a provenance note that lies. A `source` naming a
+file that is not in the store is a validation error too, so it cannot creep in
+by hand-editing `manifest.json` either.
+
 ### Versioning
 
 The store is a git repo, and an asset that reached the folder but not the

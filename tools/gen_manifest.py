@@ -296,6 +296,37 @@ def validate_aliases(doc):
     return errors
 
 
+def validate_sources(doc):
+    """A recorded source must still be in the store.
+
+    Provenance naming a file nobody kept is worse than none at all: for a
+    converted asset it is the proof of what it came from, and for a generated
+    one it is the only thing that makes it reproducible. Grouped by the missing
+    file, because one script can be the source of seventy-three items and
+    seventy-three copies of the same line help no one.
+    """
+    missing = {}
+    for cat in doc["categories"].values():
+        for item in cat["items"]:
+            src = item.get("source")
+            if src and not os.path.exists(
+                    os.path.join(ROOT, src.replace("/", os.sep))):
+                missing.setdefault(src, []).append(item["path"])
+    errors = []
+    for src, users in sorted(missing.items()):
+        errors.append("%s is recorded as the source of %s but is not in the "
+                      "store: %s%s"
+                      % (src, plural(len(users), "item"),
+                         ", ".join(sorted(users)[:3]),
+                         ", ..." if len(users) > 3 else ""))
+    return errors
+
+
+def validate(doc):
+    """Everything that must hold before either manifest is written."""
+    return validate_aliases(doc) + validate_sources(doc)
+
+
 # --------------------------------------------------------------------------- #
 # rendering MANIFEST.md
 # --------------------------------------------------------------------------- #
@@ -526,11 +557,12 @@ def _strip_date(text):
 def regenerate():
     """Rescan and rewrite both manifests. Returns (doc, gone, errors).
 
-    Nothing is written when there are errors, so a broken alias table can
-    never land on disk. vdr calls this after every mutation.
+    Nothing is written when there are errors, so neither a broken alias table
+    nor a provenance pointing at nothing can land on disk. vdr calls this after
+    every mutation.
     """
     doc, gone = build()
-    errors = validate_aliases(doc)
+    errors = validate(doc)
     if errors:
         return doc, gone, errors
     with open(MANIFEST_JSON, "w", encoding="utf-8") as fh:
@@ -547,11 +579,11 @@ def main():
 
     doc, gone = build()
 
-    errors = validate_aliases(doc)
+    errors = validate(doc)
     if errors:
         for e in errors:
             print("error: " + e, file=sys.stderr)
-        print("nothing written -- fix the aliases in manifest.json first", file=sys.stderr)
+        print("nothing written -- fix manifest.json first", file=sys.stderr)
         return 1
 
     js = json.dumps(doc, indent=2, ensure_ascii=False) + "\n"

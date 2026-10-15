@@ -1254,9 +1254,29 @@ def cmd_addset(args):
     return 0
 
 
+def dependents(doc, path):
+    """Curated items that name this file as where they came from."""
+    return sorted(i["path"] for i in curated(doc)
+                  if i.get("source") == path and i["path"] != path)
+
+
 def _delete(args, also_source):
     doc = load()
     item = require(doc, args.alias)
+
+    # Catching this after the fact would mean deleting the file and only then
+    # finding the manifest unwritable, which leaves the store worse than it
+    # started. A generator is the extreme case: for generated assets the script
+    # is the only thing that makes them reproducible.
+    users = dependents(doc, item["path"])
+    if users:
+        die("%s is the recorded source of %s, which would be left claiming a "
+            "provenance that is gone:\n  %s%s\nDelete those first, or rewrite "
+            "their source field in manifest.json."
+            % (item["path"], gen.plural(len(users), "item"),
+               "\n  ".join(users[:3]),
+               "\n  ... and %d more" % (len(users) - 3) if len(users) > 3 else ""))
+
     curated_abs = os.path.join(ROOT, item["path"].replace("/", os.sep))
     source = item.get("source") if also_source else None
 

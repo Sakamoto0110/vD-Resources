@@ -204,6 +204,11 @@ big enough that you hesitated, it is a source.
 - Do not edit `MANIFEST.md`; it is generated.
 - Do not delete from `raw/` — it is the provenance archive. `vdr del` removes a
   curated file and keeps the original; `vdr purge` removes both and asks first.
+- Do not delete a generator, and do not work around the refusal. `del` and
+  `purge` stop while anything records the file as its source. For generated
+  assets the script is the only route back to the files, so removing it turns a
+  reproducible set into art nobody can redraw, carrying a provenance note that
+  now lies. If a generator really must go, retire the assets it produced first.
 
 ## Notes on the neko mark
 
