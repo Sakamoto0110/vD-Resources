@@ -38,7 +38,8 @@ IMAGE_EXT = {".png", ".ico", ".jpg", ".jpeg", ".webp", ".gif", ".bmp"}
 MANIFEST_JSON = os.path.join(ROOT, "manifest.json")
 MANIFEST_MD = os.path.join(ROOT, "MANIFEST.md")
 
-HUMAN_FIELDS = ("aliases", "title", "description", "tags", "source", "derivation", "notes")
+HUMAN_FIELDS = ("aliases", "title", "description", "tags", "source", "derivation",
+                "notes", "license", "license_file")
 
 # An alias addresses exactly one file: "use neko-blue" has to be unambiguous.
 # Grouping is what tags are for. Every curated file always answers to its own
@@ -118,6 +119,23 @@ def measure(abspath, relpath):
                 if h:
                     info["dimensions"] = [float(w), float(h.group(1))]
         except OSError as exc:
+            info["error"] = "%s: %s" % (type(exc).__name__, exc)
+    if ext in (".ttf", ".otf"):
+        # Which outline flavour a font carries decides whether a minimal
+        # rasteriser can read it at all, so it belongs next to the size rather
+        # than buried in prose. Read straight from the sfnt table directory --
+        # no font library for four fields.
+        try:
+            with open(abspath, "rb") as fh:
+                head = fh.read(12)
+                tag, num = head[:4], int.from_bytes(head[4:6], "big")
+                dirn = fh.read(16 * num)
+            tags = {dirn[i * 16:i * 16 + 4].decode("latin-1").strip()
+                    for i in range(num)}
+            info["format"] = "OTF" if tag == b"OTTO" else "TTF"
+            info["outlines"] = "CFF" if {"CFF", "CFF2"} & tags else "glyf"
+            info["variable"] = "fvar" in tags
+        except (OSError, ValueError, UnicodeDecodeError) as exc:
             info["error"] = "%s: %s" % (type(exc).__name__, exc)
     if ext in IMAGE_EXT:
         try:
@@ -296,27 +314,30 @@ def validate_aliases(doc):
     return errors
 
 
-def validate_sources(doc):
-    """A recorded source must still be in the store.
+def validate_refs(doc):
+    """Every store path an item points at must still be here.
 
-    Provenance naming a file nobody kept is worse than none at all: for a
-    converted asset it is the proof of what it came from, and for a generated
-    one it is the only thing that makes it reproducible. Grouped by the missing
-    file, because one script can be the source of seventy-three items and
-    seventy-three copies of the same line help no one.
+    `source` is provenance: naming a file nobody kept is worse than none at
+    all, since for a generated asset it is the only route back to the files.
+    `license_file` is an obligation: a licence that points at nothing cannot
+    travel with the asset, which for the OFL is the whole requirement.
+
+    Grouped by the missing file, because one script can be the source of
+    seventy-three items and seventy-three copies of the same line help no one.
     """
     missing = {}
     for cat in doc["categories"].values():
         for item in cat["items"]:
-            src = item.get("source")
-            if src and not os.path.exists(
-                    os.path.join(ROOT, src.replace("/", os.sep))):
-                missing.setdefault(src, []).append(item["path"])
+            for field in ("source", "license_file"):
+                ref = item.get(field)
+                if ref and not os.path.exists(
+                        os.path.join(ROOT, ref.replace("/", os.sep))):
+                    missing.setdefault((field, ref), []).append(item["path"])
     errors = []
-    for src, users in sorted(missing.items()):
-        errors.append("%s is recorded as the source of %s but is not in the "
+    for (field, ref), users in sorted(missing.items()):
+        errors.append("%s is recorded as the %s of %s but is not in the "
                       "store: %s%s"
-                      % (src, plural(len(users), "item"),
+                      % (ref, field.replace("_", " "), plural(len(users), "item"),
                          ", ".join(sorted(users)[:3]),
                          ", ..." if len(users) > 3 else ""))
     return errors
@@ -324,7 +345,7 @@ def validate_sources(doc):
 
 def validate(doc):
     """Everything that must hold before either manifest is written."""
-    return validate_aliases(doc) + validate_sources(doc)
+    return validate_aliases(doc) + validate_refs(doc)
 
 
 # --------------------------------------------------------------------------- #
@@ -340,6 +361,9 @@ def plural(n, word, many=None):
 
 
 def fmt_shape(item):
+    if "outlines" in item:
+        return "%s %s%s" % (item.get("format", "?"), item["outlines"],
+                            ", variable" if item.get("variable") else ", static")
     if "icon_sizes" in item:
         return "ICO " + "/".join(str(s) for s in item["icon_sizes"])
     if "dimensions" in item:
@@ -442,6 +466,16 @@ def render_md(doc):
         if any(i.get("derivation") == "converted" for i in cat["items"]):
             L.append("⚙ = produced by conversion from the raw source, "
                      "not an original file.")
+            L.append("")
+        licensed = [i for i in cat["items"] if i.get("license")]
+        if licensed:
+            for i in licensed:
+                lic = i["license"]
+                if i.get("license_file"):
+                    lic += (", and the licence text travels with it in "
+                            "[`%s`](%s) -- `vdr cp` copies it alongside"
+                            % (i["license_file"], i["license_file"]))
+                L.append("- **%s** -- %s." % (os.path.basename(i["path"]), lic))
             L.append("")
         notes = [i for i in cat["items"] if i.get("notes")]
         if notes:

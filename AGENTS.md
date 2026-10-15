@@ -169,6 +169,27 @@ itself; for any other change it asks for `-m` rather than guessing. Check where
 things stand at any time with `vdr status`, or `vdr status --check`, which exits
 1 if anything is uncommitted or unpushed.
 
+## Third-party assets and their licence
+
+An asset from outside records `license` and, when the licence has to travel
+with it, `license_file` pointing at the licence text inside the store. `vdr cp`
+then copies that file alongside automatically:
+
+```bash
+vdr cp inter ./PixieEngine/assets/
+#   fonts/inter-regular.ttf   -> ...
+#   + fonts/inter-license.txt -> ...  (licence, copied with it)
+```
+
+This is not bookkeeping. The SIL OFL requires its text to accompany the font
+wherever the font goes, so a game that ships `inter-regular.ttf` must ship the
+licence too — the tool carries the obligation so nobody has to remember it.
+`del` and `purge` refuse to remove a licence file anything still points at, and
+a `license_file` naming a file that is not in the store is a validation error.
+
+**Never strip a licence file out of a copy to tidy a folder.** If an asset's
+terms are in your way, say so and ask — do not ship it without them.
+
 ## Large files: sources
 
 Some things never go in the repo — a portable binary, an installer, a big

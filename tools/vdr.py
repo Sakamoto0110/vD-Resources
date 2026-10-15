@@ -93,7 +93,7 @@ EXT_TYPE = {
     ".ttf": "font", ".otf": "font", ".woff": "font", ".woff2": "font",
     ".py": "script", ".ps1": "script", ".sh": "script",
     ".cmd": "script", ".bat": "script",
-    ".json": "data", ".csv": "data", ".tsv": "data",
+    ".json": "data", ".csv": "data", ".tsv": "data", ".txt": "data",
 }
 
 # Types whose curated file has a fixed extension regardless of what came in.
@@ -900,6 +900,8 @@ def cmd_info(args):
         ("sha256", item["sha256"]),
         ("source", item.get("source", "-")),
         ("derivation", item.get("derivation", "-")),
+        ("license", item.get("license", "-")),
+        ("license file", item.get("license_file", "-")),
     ]
     width = max(len(k) for k, _ in rows)
     for k, v in rows:
@@ -1279,9 +1281,20 @@ def cmd_addset(args):
 
 
 def dependents(doc, path):
-    """Curated items that name this file as where they came from."""
-    return sorted(i["path"] for i in curated(doc)
-                  if i.get("source") == path and i["path"] != path)
+    """Curated items that point at this file: as their source, or their licence.
+
+    Both are references validate_refs() refuses to leave dangling, so deleting
+    the target has to be refused for either -- a licence file is the one an
+    obligation hangs on, and the OFL does not care that it was an accident.
+    """
+    out = []
+    for item in curated(doc):
+        if item["path"] == path:
+            continue
+        for field in ("source", "license_file"):
+            if item.get(field) == path:
+                out.append((field, item["path"]))
+    return sorted(out)
 
 
 def _delete(args, also_source):
@@ -1294,12 +1307,22 @@ def _delete(args, also_source):
     # is the only thing that makes them reproducible.
     users = dependents(doc, item["path"])
     if users:
-        die("%s is the recorded source of %s, which would be left claiming a "
-            "provenance that is gone:\n  %s%s\nDelete those first, or rewrite "
-            "their source field in manifest.json."
-            % (item["path"], gen.plural(len(users), "item"),
-               "\n  ".join(users[:3]),
-               "\n  ... and %d more" % (len(users) - 3) if len(users) > 3 else ""))
+        by_field = {}
+        for field, path in users:
+            by_field.setdefault(field, []).append(path)
+        lines = []
+        for field, paths in sorted(by_field.items()):
+            why = ("would be left claiming a provenance that is gone"
+                   if field == "source" else
+                   "could then be copied out without the licence they require")
+            lines.append("%s of %s, which %s:"
+                         % ("the recorded source" if field == "source"
+                            else "the licence file", gen.plural(len(paths), "item"), why))
+            lines += ["  " + p for p in sorted(paths)[:3]]
+            if len(paths) > 3:
+                lines.append("  ... and %d more" % (len(paths) - 3))
+        die("%s is %s\nDelete those first, or rewrite the field in manifest.json."
+            % (item["path"], "\n".join(lines)))
 
     curated_abs = os.path.join(ROOT, item["path"].replace("/", os.sep))
     source = item.get("source") if also_source else None
@@ -1366,6 +1389,33 @@ def _copy_out(item, dest, want_src):
     return label, dst
 
 
+def _carry_licences(doc, items, dest, already):
+    """Copy the licence of anything that has one, alongside it.
+
+    The OFL does not ask that a licence be filed somewhere, it asks that the
+    text accompany the font wherever it goes -- so a project that copies a font
+    out and ships it has to get the licence with it. Leaving that to whoever
+    remembers is how a game gets exported out of compliance; the tool is the
+    right place to hold the obligation. Returns the paths it wrote.
+    """
+    written = []
+    for item in items:
+        ref = item.get("license_file")
+        if not ref or ref in already:
+            continue
+        already.add(ref)
+        lic = by_path(doc, ref)
+        if lic is None:
+            # validate_refs refuses to write a manifest naming a file that is
+            # not here, so this only happens to a store already broken.
+            print("vdr: %s names %s as its licence and it is not in the store"
+                  % (item["path"], ref), file=sys.stderr)
+            continue
+        _, dst = _copy_out(lic, dest, False)
+        written.append((ref, dst))
+    return written
+
+
 def cmd_cp(args):
     doc = load()
     # Tags are how the store groups things, and a set is exactly what a project
@@ -1384,11 +1434,21 @@ def cmd_cp(args):
             if len(items) <= 10:
                 print("%s  ->  %s" % (label, dst))
         print("copied %s into %s" % (gen.plural(len(items), "file"), args.dest))
+        # A selector wide enough to match the font usually matches its licence
+        # too; seeding the seen-set with what was just copied keeps it from
+        # being written twice and announced as if it had been missing.
+        done = {i["path"] for i in items}
+        for ref, dst in _carry_licences(doc, items, args.dest, done):
+            print("  + %s  ->  %s  (licence, copied with it)" % (ref, dst))
         return 0
 
     item = require_any(doc, args.alias)
     label, dst = _copy_out(item, args.dest, args.src)
     print("%s  ->  %s" % (label, dst))
+    if not is_source(item) and item.get("license_file"):
+        target = args.dest if os.path.isdir(args.dest) else os.path.dirname(dst) or "."
+        for ref, lic_dst in _carry_licences(doc, [item], target, set()):
+            print("  + %s  ->  %s  (licence, copied with it)" % (ref, lic_dst))
     return 0
 
 

@@ -25,6 +25,78 @@
         }
       ]
     },
+    "fonts": {
+      "description": "Typefaces for embedding in an application, with the licence text that has to travel with them. Only static instances with TrueType (`glyf`) outlines are kept: that is what a minimal rasteriser such as stb_truetype can read, where OpenType/CFF outlines and variable-font axes are not. Where an item records a `license_file`, `vdr cp` copies it alongside automatically.",
+      "items": [
+        {
+          "path": "fonts/inter-bold.ttf",
+          "aliases": [
+            "inter-bold.ttf"
+          ],
+          "title": "inter-bold",
+          "description": "Inter Bold, the companion weight to inter-regular, for emphasis and headings. Inter 4.001, the static instance from the official rsms/inter release Inter-4.1.zip (github.com/rsms/inter, tag v4.1, published 2024-11-16), taken unchanged from `extras/ttf/` in that archive. Verified on the way in: sfnt version 0x00010000 with a `glyf` table, no `CFF`, no `fvar` -- so stb_truetype can rasterise it and no variable axis is silently ignored. ",
+          "tags": [
+            "bold",
+            "font",
+            "inter",
+            "sans",
+            "ui"
+          ],
+          "source": "raw/inter/Inter-Bold.ttf",
+          "derivation": "copy",
+          "license": "SIL Open Font License 1.1",
+          "license_file": "fonts/inter-license.txt",
+          "bytes": 420428,
+          "sha256": "288316099b1e0a47a4716d159098005eef7c0066921f34e3200393dbdb01947f",
+          "format": "TTF",
+          "outlines": "glyf",
+          "variable": false
+        },
+        {
+          "path": "fonts/inter-license.txt",
+          "aliases": [
+            "inter-license.txt"
+          ],
+          "title": "inter-license",
+          "description": "The SIL Open Font License 1.1 as shipped with Inter 4.1, copyright 2016 The Inter Project Authors. Not reference material: the OFL requires this text to accompany the font wherever the font goes, so anything shipping inter-regular or inter-bold has to ship this too. `vdr cp` copies it automatically alongside either weight.",
+          "tags": [
+            "font",
+            "inter",
+            "license",
+            "ofl"
+          ],
+          "source": "raw/inter/LICENSE.txt",
+          "derivation": "copy",
+          "notes": "Renamed from the archive's `LICENSE.txt`, which says nothing about whose licence it is once it sits in a shared store next to other families. The OFL does not require a particular filename, only that the text accompany the font.",
+          "bytes": 4380,
+          "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        },
+        {
+          "path": "fonts/inter-regular.ttf",
+          "aliases": [
+            "inter-regular.ttf",
+            "inter"
+          ],
+          "title": "inter-regular",
+          "description": "Inter Regular, a sans-serif designed for screen UI, which holds up at the small sizes a tool UI runs at. Inter 4.001, the static instance from the official rsms/inter release Inter-4.1.zip (github.com/rsms/inter, tag v4.1, published 2024-11-16), taken unchanged from `extras/ttf/` in that archive. Verified on the way in: sfnt version 0x00010000 with a `glyf` table, no `CFF`, no `fvar` -- so stb_truetype can rasterise it and no variable axis is silently ignored. The alias `inter` resolves here.",
+          "tags": [
+            "font",
+            "inter",
+            "sans",
+            "ui"
+          ],
+          "source": "raw/inter/Inter-Regular.ttf",
+          "derivation": "copy",
+          "license": "SIL Open Font License 1.1",
+          "license_file": "fonts/inter-license.txt",
+          "bytes": 411640,
+          "sha256": "40d692fce188e4471e2b3cba937be967878f631ad3ebbbdcd587687c7ebe0c82",
+          "format": "TTF",
+          "outlines": "glyf",
+          "variable": false
+        }
+      ]
+    },
     "images": {
       "description": "Bitmaps that are not our own marks: third-party brand images we are allowed to show (each item says under which terms).",
       "items": [
@@ -3202,6 +3274,36 @@
   "raw": {
     "description": "Untouched originals, kept for provenance. Nothing here is consumed by a project directly -- the curated copies in the category folders are. Names in this folder are whatever they arrived as.",
     "items": [
+      {
+        "path": "raw/inter/Inter-Bold.ttf",
+        "title": "Inter-Bold",
+        "description": "TODO",
+        "tags": [],
+        "bytes": 420428,
+        "sha256": "288316099b1e0a47a4716d159098005eef7c0066921f34e3200393dbdb01947f",
+        "format": "TTF",
+        "outlines": "glyf",
+        "variable": false
+      },
+      {
+        "path": "raw/inter/Inter-Regular.ttf",
+        "title": "Inter-Regular",
+        "description": "TODO",
+        "tags": [],
+        "bytes": 411640,
+        "sha256": "40d692fce188e4471e2b3cba937be967878f631ad3ebbbdcd587687c7ebe0c82",
+        "format": "TTF",
+        "outlines": "glyf",
+        "variable": false
+      },
+      {
+        "path": "raw/inter/LICENSE.txt",
+        "title": "LICENSE",
+        "description": "TODO",
+        "tags": [],
+        "bytes": 4380,
+        "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+      },
       {
         "path": "raw/logic-gates/logic_gates.py",
         "title": "logic_gates",

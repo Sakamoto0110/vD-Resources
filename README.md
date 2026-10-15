@@ -132,6 +132,24 @@ pre-flight check — note it answers a different question from `vdr sync --check
 which compares the manifests against the files on disk and says nothing about
 git.
 
+### Licences that have to travel
+
+A third-party asset records `license`, and `license_file` when the terms require
+the licence text to go wherever the asset goes. `vdr cp` then carries it:
+
+```bash
+vdr cp inter ./MyApp/assets/
+#   fonts/inter-regular.ttf   -> ./MyApp/assets/inter-regular.ttf
+#   + fonts/inter-license.txt -> ./MyApp/assets/inter-license.txt  (licence, copied with it)
+```
+
+The SIL OFL does not ask that a licence be filed somewhere, it asks that the
+text accompany the font wherever it goes. Leaving that to whoever remembers is
+how an exported game ends up out of compliance, so the tool holds the
+obligation instead: `del` and `purge` refuse to remove a licence file anything
+still points at, and a `license_file` naming a file that is not in the store is
+a validation error, the same as a dangling `source`.
+
 ### Generated sets
 
 A script that draws sixty sprites produces one asset conceptually and sixty
