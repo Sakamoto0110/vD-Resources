@@ -65,7 +65,7 @@ folder on `PATH`; `vdr.cmd` (Windows) and `vdr` (sh) both forward to
 | `vdr rem <alias>` | detach one (the file stays) |
 | `vdr del <alias>` | delete the curated file, keep its raw |
 | `vdr purge <alias>` | delete the curated file **and** its raw |
-| `vdr cp <alias> <dest>` | copy an asset out into a project |
+| `vdr cp <alias\|[tags]> <dest>` | copy one asset, or a whole tagged set, into a project |
 | `vdr sync [--check]` | rebuild the manifests |
 | `vdr status [--check]` | pending changes and unpushed commits; `--check` exits 1 on either |
 | `vdr commit [-m] [--push]` | stage and commit the store, writing the message for you |
@@ -79,6 +79,7 @@ otherwise need parsing, so `vdr` composes into scripts and `.csproj` steps.
 ```bash
 vdr get neko-purple --abs        # C:\...\windows_icons\neko-purple.ico
 vdr cp neko-purple ./MyApp       # drop the icon into a project
+vdr cp [logic,sprite] ./assets   # or a whole tagged set at once
 vdr search "*.ico" --F           # globs work
 ```
 

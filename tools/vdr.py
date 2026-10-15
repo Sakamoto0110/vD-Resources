@@ -1321,9 +1321,8 @@ def cmd_purge(args):
     return _delete(args, also_source=True)
 
 
-def cmd_cp(args):
-    doc = load()
-    item = require_any(doc, args.alias)
+def _copy_out(item, dest, want_src):
+    """Copy one item out of the store. Returns (what it was, where it went)."""
     if is_source(item):
         src = cache_path(item)
         if not os.path.exists(src):
@@ -1331,15 +1330,40 @@ def cmd_cp(args):
                 % (gen.source_name(item), gen.source_name(item)))
         label = source_filename(item)
     else:
-        path = item.get("source") if args.src else item["path"]
+        path = item.get("source") if want_src else item["path"]
         if not path:
             die("no raw source recorded for " + item["path"])
         src = os.path.join(ROOT, path.replace("/", os.sep))
         label = path
-    dst = args.dest
+    dst = dest
     if os.path.isdir(dst):
         dst = os.path.join(dst, os.path.basename(src))
     shutil.copy2(src, dst)
+    return label, dst
+
+
+def cmd_cp(args):
+    doc = load()
+    # Tags are how the store groups things, and a set is exactly what a project
+    # wants to pull: `get` took tags from the start, so `cp` taking them is the
+    # half that was missing rather than a new idea.
+    if looks_like_tags(args.alias):
+        tags = parse_tag_list(args.alias)
+        items = by_tags(doc, tags, args.any)
+        if not items:
+            die("no file carries %s %s" % ("any of" if args.any else "all of", tags))
+        if not os.path.isdir(args.dest):
+            die("%s match, so the destination has to be a folder that exists: %s"
+                % (gen.plural(len(items), "file"), args.dest))
+        for item in items:
+            label, dst = _copy_out(item, args.dest, args.src)
+            if len(items) <= 10:
+                print("%s  ->  %s" % (label, dst))
+        print("copied %s into %s" % (gen.plural(len(items), "file"), args.dest))
+        return 0
+
+    item = require_any(doc, args.alias)
+    label, dst = _copy_out(item, args.dest, args.src)
     print("%s  ->  %s" % (label, dst))
     return 0
 
@@ -1635,10 +1659,11 @@ def build_parser():
     p.add_argument("--yes", action="store_true")
     p.set_defaults(fn=cmd_purge)
 
-    p = sub.add_parser("cp", help="copy an asset out into a project")
-    p.add_argument("alias")
+    p = sub.add_parser("cp", help="copy an asset, or a whole tagged set, into a project")
+    p.add_argument("alias", help="an alias, or [tag1,tag2] for the whole set")
     p.add_argument("dest")
     p.add_argument("--src", action="store_true", help="copy the raw original instead")
+    p.add_argument("--any", action="store_true", help="match any tag, not all")
     p.set_defaults(fn=cmd_cp)
 
     p = sub.add_parser("sync", help="rebuild the manifests")

@@ -44,6 +44,17 @@ greppable back to the store:
 vdr cp neko-purple-light ./MyApp/assets/
 ```
 
+A tag copies the whole set in one go, which is how a generated set is meant to
+be pulled — the destination has to be a folder that already exists:
+
+```bash
+vdr cp [logic,sprite] ./PixieEngine/assets/    # every sprite in the set
+vdr cp gates.json ./PixieEngine/assets/        # the data that goes with them
+```
+
+Check what a selector covers with `vdr get [tags]` before copying; it prints the
+same list without writing anything.
+
 ### C++ / Win32 — window and executable icon
 
 Put the `.ico` next to the project, reference it from a `.rc`, and compile that
