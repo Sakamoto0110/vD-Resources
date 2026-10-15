@@ -115,6 +115,32 @@ replace the `TODO` description it leaves in `manifest.json` and re-run
 Never write into a category folder by hand without running `vdr sync` after —
 the manifest is the index everything else relies on.
 
+### A set of generated files
+
+If a script produced the assets, register them as a set rather than one at a
+time, and store the script too — the assets are only reproducible with it.
+
+```bash
+vdr add ./make_sprites.py script --name make_sprites \
+    --category scripts/my-set --batch my-set
+cp ./README.md scripts/my-set/README.md      # documents it; not a manifest item
+vdr addset ./out sprite "[my-set]" --glob "*.png" --name-tags \
+    --generated-by scripts/my-set/make_sprites.py \
+    --description 'One description for the whole set.'
+```
+
+- **Category says what a file *is*, not where it came from.** PNGs go to
+  `sprites/` or `images/`, SVGs to `vectors/`, a JSON of coordinates to `data/`.
+  A set spanning three categories is normal — the shared tag holds it together,
+  which is what tags are for. Do not invent a `generated/` category.
+- `--generated-by` skips the `raw/` copies on purpose. `raw/` archives what
+  arrived from outside; generated output's provenance is the script and the
+  exact command, recorded in the script's entry.
+- Keep a script's filename as its own README types it, `--name` if needed. For a
+  script the filename is an interface, so the kebab-case rule yields to it.
+- Record the exact command, the interpreter and library versions, and whether the
+  outputs form one versioned set, in the script's `notes`.
+
 **An add is not finished until it is committed and pushed.** The store is a git
 repo, and an asset that only exists in this folder is an asset the other
 machines do not have. So the full sequence is:

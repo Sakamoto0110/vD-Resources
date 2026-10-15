@@ -60,6 +60,7 @@ folder on `PATH`; `vdr.cmd` (Windows) and `vdr` (sh) both forward to
 | `vdr list [category]` | what is in the store |
 | `vdr tags` | every tag, with counts |
 | `vdr add <file> [type] [tags]` | copy in, curate, tag, register |
+| `vdr addset <folder> <type> [tags]` | register a whole generated set at once |
 | `vdr reg <file> <alias>` | attach another alias |
 | `vdr rem <alias>` | detach one (the file stays) |
 | `vdr del <alias>` | delete the curated file, keep its raw |
@@ -120,6 +121,38 @@ says so. `vdr status --check` is the one to hang off a shell prompt or a
 pre-flight check — note it answers a different question from `vdr sync --check`,
 which compares the manifests against the files on disk and says nothing about
 git.
+
+### Generated sets
+
+A script that draws sixty sprites produces one asset conceptually and sixty
+files practically. `vdr add` sixty times would mean sixty preflights, sixty
+`raw/` duplicates and sixty descriptions for twelve drawings at five sizes:
+
+```bash
+vdr addset ./out sprite "[logic,logic-gates,gate]" \
+    --glob "gate-*.png" --name-tags \
+    --generated-by scripts/logic-gates/logic_gates.py \
+    --description 'Logic gate body, ANSI symbol, white stroke on transparent.'
+```
+
+One preflight runs over every alias **before anything is copied**, so a set that
+would collide costs nothing. The description is given once for the set — each
+row in `MANIFEST.md` already carries its own filename and shape, which is where
+the specifics belong. `--glob` is repeatable, and `--name-tags` tags each file by
+its name segments while skipping numbers, so `gate-xor-64` is tagged `xor`
+without the `64` becoming a kind of thing.
+
+`--generated-by` records `derivation: generated` pointing at the script, and
+**skips the `raw/` copies**. That is the dividing line: `raw/` archives what
+arrived from outside, and for generated output the provenance is the generator
+plus the command, which the script's own entry records. Sixty byte-identical
+copies in `raw/` would prove nothing git does not already hold.
+
+The generator itself goes in `scripts/<name>/`, together with a `README.md` that
+documents it. That README is **not** a manifest item — `SKIP_FILES` drops
+`README.md` at any depth — which is deliberate: a real usage document is prose
+for a human, and an extract squeezed into a manifest field would be a worse
+second copy that drifts from it. The script's `notes` point at it.
 
 ### Sources — large files, declared instead of stored
 
