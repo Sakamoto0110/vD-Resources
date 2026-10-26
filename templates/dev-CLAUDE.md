@@ -3,7 +3,7 @@
 ## Shared assets — read before hunting for an icon or logo
 
 Icons, logos and other reusable assets for **every** project under this folder
-live in one place: `C:\Users\Nekovih\dev\.resources` (the private repo
+live in one place: `%USERPROFILE%\dev\.resources` (the private repo
 `vD-Resources`). It has a CLI, `vdr`, that works from any directory.
 
 ```bash
@@ -14,7 +14,7 @@ vdr cp neko-purple-light ./assets/   # copy it into the project
 ```
 
 If `vdr` is not on `PATH` in this shell, call
-`C:\Users\Nekovih\dev\.resources\vdr.cmd` directly — same tool.
+`%USERPROFILE%\dev\.resources\vdr.cmd` directly — same tool.
 
 Do not search the project tree for an asset, generate a replacement, or copy one
 in by hand under a new name. An alias addresses exactly one file; a tag selects a

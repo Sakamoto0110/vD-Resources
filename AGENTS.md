@@ -1,7 +1,7 @@
 # Shared asset store — instructions for agents
 
-Reusable assets for every project under `C:\Users\Nekovih\dev` live in one
-place: **`C:\Users\Nekovih\dev\.resources`** (the private repo `vD-Resources`).
+Reusable assets for every project under `%USERPROFILE%\dev` live in one
+place: **`%USERPROFILE%\dev\.resources`** (the private repo `vD-Resources`).
 
 **If a task needs an icon, a logo, or any reusable asset, look here first.** Do
 not search the project tree for one, do not generate a new one, and do not copy
@@ -24,7 +24,7 @@ vdr get [icon,white]            # every file carrying all those tags
 If `vdr` is not on `PATH` in the current shell, call it directly — same tool:
 
 ```bash
-C:\Users\Nekovih\dev\.resources\vdr.cmd get neko-purple-light --abs
+%USERPROFILE%\dev\.resources\vdr.cmd get neko-purple-light --abs
 ```
 
 **An alias addresses exactly one file. A tag selects a group.** `neko-purple`
@@ -262,6 +262,6 @@ solid glyph over shrinking this one.
 ---
 
 This file is the source of truth. Sessions in other projects reach it through
-thin pointers at `C:\Users\Nekovih\dev\CLAUDE.md` and
-`C:\Users\Nekovih\dev\AGENTS.md`, because agents discover instruction files by
+thin pointers at `%USERPROFILE%\dev\CLAUDE.md` and
+`%USERPROFILE%\dev\AGENTS.md`, because agents discover instruction files by
 walking *up* from the working directory and never descend into sibling folders.

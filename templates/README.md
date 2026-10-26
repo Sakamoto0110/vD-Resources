@@ -1,6 +1,6 @@
 # templates
 
-Copies of the pointer files that live at `C:\Users\Nekovih\dev`, kept here
+Copies of the pointer files that live at `%USERPROFILE%\dev`, kept here
 because that folder is not a git repository and would otherwise be unbacked.
 
     dev-CLAUDE.md  ->  dev/CLAUDE.md      Claude Code, any project under dev/
