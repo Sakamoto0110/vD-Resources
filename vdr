@@ -1,2 +1,6 @@
 #!/usr/bin/env sh
-exec python "$(dirname "$0")/tools/vdr.py" "$@"
+# The Microsoft Store alias answers to "python" without being one, so probe it.
+if python -c "" >/dev/null 2>&1; then
+    exec python "$(dirname "$0")/tools/vdr.py" "$@"
+fi
+exec py "$(dirname "$0")/tools/vdr.py" "$@"
