@@ -62,6 +62,7 @@ folder on `PATH`; `vdr.cmd` (Windows) and `vdr` (sh) both forward to
 | `vdr sets [--members]` | files that came from one source and belong together |
 | `vdr pack <folder> <alias>` | bring a third-party bundle in whole, as one entry |
 | `vdr packs [--sections]` | the bundles held whole, with their terms |
+| `vdr ls <pack[:path\|glob]>` | what is inside a pack; `*` one folder, `**` any depth |
 | `vdr add <file> [type] [tags]` | copy in, curate, tag, register |
 | `vdr addset <folder> <type> [tags]` | register a whole generated set at once |
 | `vdr reg <file> <alias>` | attach another alias |
@@ -150,6 +151,8 @@ so a rescan stats one file per pack rather than walking a thousand.
 ```bash
 vdr pack ./SomeBundle somepack "[sprite,pack]" --license "..."
 vdr packs --sections
+vdr ls "megapack:AnimalPack/Bear/**/*.png"   # look before copying
+vdr ls "**/idle.png" --dirs                   # every idle.png, counted per folder
 vdr cp megapack:AnimalPack ./assets/     # a section, 461 sprites, tree intact
 vdr cp "megapack:UI Bundle" ./assets/    # quote a vendor name with spaces
 ```

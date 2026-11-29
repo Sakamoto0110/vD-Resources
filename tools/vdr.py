@@ -194,11 +194,29 @@ def require(doc, ref):
     return item
 
 
+def is_pack(item):
+    """Packs are the rows that carry an inventory instead of being one file."""
+    return "inventory" in item
+
+
+def resolve_pack(doc, ref):
+    for p in gen.pack_items_of(doc):
+        if ref in (p.get("aliases") or []) or ref == os.path.basename(p["path"]):
+            return p
+    return None
+
+
 def require_any(doc, ref):
-    """A curated file or a source -- for the commands that serve both."""
+    """A curated file, a source or a pack -- for the commands that serve all three.
+
+    Packs were missing here, which made `vdr get megapack` answer "no alias
+    'megapack' -- did you mean: megapack", since the alias index knew them.
+    """
     item = resolve(doc, ref)
     if item is None:
         item = resolve_source(doc, ref)
+    if item is None:
+        item = resolve_pack(doc, ref)
     if item is None:
         hint = ""
         known = set(gen.alias_index(doc)) | set(gen.source_index(doc))
@@ -847,6 +865,9 @@ def cmd_get(args):
 
     rc = 0
     for item in items:
+        if is_pack(item):
+            print(out_path(item["path"], args.abs))
+            continue
         if is_source(item):
             # A read command must not reach for the network: say where it would
             # be and what to run, rather than quietly downloading 200 MB.
@@ -902,6 +923,8 @@ def cmd_info(args):
         return 0
     if is_source(item):
         return _info_source(item)
+    if is_pack(item):
+        return _info_pack(item)
 
     fn = os.path.basename(item["path"])
     extra = [a for a in item.get("aliases", []) if a != fn]
@@ -982,6 +1005,47 @@ def _info_source(item):
         print()
         print("`vdr fetch %s` downloads it; `vdr cp %s <dir>` needs it fetched "
               "first" % (gen.source_name(item), gen.source_name(item)))
+    return 0
+
+
+def _info_pack(item):
+    anim = item.get("animated") or 0
+    rows = [
+        ("kind", "pack -- a third-party bundle held whole"),
+        ("name", gen.alias_or_name(item)),
+        ("aliases", "  ".join(item.get("aliases") or []) or "-"),
+        ("folder", item["path"]),
+        ("tags", "  ".join(item.get("tags", [])) or "-"),
+        ("sprites", str(item.get("sprites", "?"))),
+        ("formats", "  ".join("%s %d" % kv for kv in
+                              sorted((item.get("by_format") or {}).items())) or "-"),
+        ("animated", "%d, %s frames, longest %d"
+                     % (anim, item.get("frames", "?"), item.get("max_frames", 0))
+                     if anim else "none"),
+        ("size", gen.fmt_bytes(item.get("bytes", 0))),
+        ("inventory", item.get("inventory") or "-"),
+        ("license", item.get("license") or "NOT RECORDED"),
+    ]
+    width = max(len(k) for k, _ in rows)
+    for k, v in rows:
+        print("%-*s  %s" % (width, k, v))
+    secs = item.get("sections") or {}
+    if secs:
+        print()
+        root = item.get("section_root")
+        print("sections%s:" % (" (under %s/)" % root if root else ""))
+        for name, n in secs.items():
+            print("  %-34s %d" % (name, n))
+        if item.get("loose"):
+            print("  %-34s %d" % ("(loose, at the top)", item["loose"]))
+    print()
+    print(item.get("description", ""))
+    if item.get("notes"):
+        print()
+        print("note: " + item["notes"])
+    print()
+    print("browse with `vdr ls %s:<path or glob>`, copy with `vdr cp %s:<section>`"
+          % (gen.alias_or_name(item), gen.alias_or_name(item)))
     return 0
 
 
@@ -1803,6 +1867,117 @@ def cmd_packs(args):
     return 0
 
 
+def pack_inventory(pack):
+    """The pack's own index, read on demand -- per-sprite rows never enter the
+    manifest, that being the point of holding a pack whole."""
+    inv_rel = pack.get("inventory")
+    if not inv_rel:
+        return {}
+    try:
+        with open(os.path.join(ROOT, inv_rel.replace("/", os.sep)),
+                  encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError) as exc:
+        print("vdr: cannot read %s: %s" % (inv_rel, exc), file=sys.stderr)
+        return {}
+
+
+def glob_re(pattern):
+    """The shell's rules: `*` stays inside one folder, `**` crosses any number.
+
+    fnmatch lets `*` run across slashes, so `Bear/*.png` would also catch
+    everything under Bear's subfolders -- which is what `**` is for. Case is
+    ignored: these are a vendor's names on a case-insensitive filesystem.
+    """
+    import re
+    out, i = [], 0
+    while i < len(pattern):
+        if pattern.startswith("**/", i):
+            out.append("(?:.*/)?")
+            i += 3
+        elif pattern.startswith("**", i):
+            out.append(".*")
+            i += 2
+        elif pattern[i] == "*":
+            out.append("[^/]*")
+            i += 1
+        elif pattern[i] == "?":
+            out.append("[^/]")
+            i += 1
+        else:
+            out.append(re.escape(pattern[i]))
+            i += 1
+    return re.compile("^" + "".join(out) + "$", re.IGNORECASE)
+
+
+def cmd_ls(args):
+    doc = load()
+    name, sep, pattern = args.target.partition(":")
+    pack = resolve_pack(doc, name) if name else None
+    if pack is not None:
+        packs = [pack]
+    elif sep:
+        die("no pack %r -- there are: %s"
+            % (name, ", ".join(gen.alias_or_name(p) for p in gen.pack_items_of(doc))))
+    else:
+        # No pack named: the whole target is a pattern, searched in every pack.
+        packs, pattern = gen.pack_items_of(doc), args.target
+    pattern = pattern.strip().replace("\\", "/").strip("/")
+    wild = any(c in pattern for c in "*?")
+
+    total, by_dir = 0, {}
+    for p in packs:
+        root = p.get("section_root") or ""
+        pat = pattern
+        # Accept a path typed with the vendor's wrapper folder too.
+        if root and pat.lower().startswith(root.lower() + "/"):
+            pat = pat[len(root) + 1:]
+        rx = glob_re(pat) if wild else None
+        cut = len(root) + 1 if root else 0
+        hits = []
+        for s in pack_inventory(p).get("sprites", []):
+            full = s.get("path", "").replace("\\", "/")
+            rel_ = full[cut:] if cut and full.startswith(root + "/") else full
+            if wild:
+                ok = rx.match(rel_)
+            else:
+                # A plain path is a folder to list beneath, or one file.
+                low, want = rel_.lower(), pat.lower()
+                ok = not want or low == want or low.startswith(want + "/")
+            if ok:
+                hits.append((rel_, full, s))
+        if not hits:
+            continue
+        total += len(hits)
+        if args.abs:
+            for _, full, _ in hits:
+                print(os.path.join(ROOT, p["path"].replace("/", os.sep),
+                                   full.replace("/", os.sep)))
+            continue
+        if args.dirs:
+            for rel_, _, _ in hits:
+                d = rel_.rsplit("/", 1)[0] if "/" in rel_ else "."
+                key = (gen.alias_or_name(p), d)
+                by_dir[key] = by_dir.get(key, 0) + 1
+            continue
+        print("%s  (%s)" % (gen.alias_or_name(p), gen.plural(len(hits), "match", "matches")))
+        for rel_, _, s in sorted(hits, key=lambda h: h[0].lower()):
+            shape = "%sx%s" % (s.get("width", "?"), s.get("height", "?"))
+            fr = s.get("frames") or 1
+            print("  %-60s %-9s %s" % (rel_, shape, "%d frames" % fr if fr > 1 else ""))
+        print()
+
+    if args.dirs and by_dir:
+        for (pk, d), n in sorted(by_dir.items(), key=lambda kv: (kv[0][0], kv[0][1].lower())):
+            print("  %-14s %-56s %d" % (pk, d, n))
+    if not total:
+        print("nothing matches %r" % args.target, file=sys.stderr)
+        return 1
+    if not args.abs:
+        print("%s in total" % gen.plural(total, "sprite"))
+    return 0
+
+
 def animated_sprites(pack):
     """(path, frames, format) for the moving ones, read from the pack's index.
 
@@ -2063,6 +2238,14 @@ def build_parser():
     p.add_argument("--force", action="store_true", help="replace an existing pack")
     p.add_argument("--yes", action="store_true")
     p.set_defaults(fn=cmd_pack)
+
+    p = sub.add_parser("ls", help="what is inside a pack, by folder or glob")
+    p.add_argument("target",
+                   help="pack, pack:folder, pack:glob, or a glob across every pack. "
+                        "`*` stays in one folder, `**` crosses any number")
+    p.add_argument("--abs", action="store_true", help="absolute paths only, for piping")
+    p.add_argument("--dirs", action="store_true", help="count matches per folder instead")
+    p.set_defaults(fn=cmd_ls)
 
     p = sub.add_parser("packs", help="the third-party bundles held whole")
     p.add_argument("--sections", action="store_true", help="name every section")

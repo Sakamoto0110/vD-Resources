@@ -216,6 +216,23 @@ vdr packs --animated            # which sprites move, and in how many frames
 vdr get megapack --abs          # the pack folder
 ```
 
+Look inside with `vdr ls`. It reads the pack's own inventory, so it costs
+nothing however big the pack is. Shell glob rules: `*` stays inside one
+folder, `**` crosses any number of them; a path with no wildcard lists that
+folder and everything beneath it.
+
+```bash
+vdr ls megapack:AnimalPack/Bear              # Bear and all its subfolders
+vdr ls "megapack:AnimalPack/Bear/*.png"      # only PNGs directly in Bear
+vdr ls "megapack:AnimalPack/Bear/**/*.png"   # PNGs in Bear at any depth
+vdr ls "**/idle.png"                         # every idle.png in every pack
+vdr ls megapack:AnimalPack --dirs            # counts per folder instead
+vdr ls "megapack:**/*.gif" --abs             # absolute paths, for piping
+```
+
+Paths are shown relative to the pack's sections, without the vendor's wrapper
+folder; typing the wrapper in works too.
+
 Pull a section out with `pack:section` — the folders inside it come along,
 which is not cosmetic: `idle.png` occurs nine times inside one section alone,
 and those folders are the only thing keeping them apart.
