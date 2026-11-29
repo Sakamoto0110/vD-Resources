@@ -94,6 +94,103 @@
           "format": "TTF",
           "outlines": "glyf",
           "variable": false
+        },
+        {
+          "path": "fonts/nk57-monospace-bold-italic.ttf",
+          "aliases": [
+            "nk57-monospace-bold-italic.ttf"
+          ],
+          "title": "nk57-monospace-bold-italic",
+          "description": "NK57 Monospace Bold Italic, weight 700 with the slant drawn into the glyphs. Version 1.001 by Ray Larabie, released 2024. Taken unchanged from the Weapons-Lab project's assets folder. Static TrueType: sfnt 0x00010000 with `glyf`, no `CFF`, no `fvar`, so stb_truetype rasterises it as is.",
+          "tags": [
+            "bold",
+            "cc0",
+            "font",
+            "italic",
+            "monospace",
+            "nk57"
+          ],
+          "source": "raw/nk57/nk57-monospace-bold-italic.ttf",
+          "derivation": "copy",
+          "notes": "CC0 1.0 is a public-domain dedication, not a licence with conditions: the font's own name table says 'No rights reserved' and 'whatever you want to do with this font, the answer will be yes'. So unlike Inter there is no `license_file` -- nothing has to travel with it -- but the terms are still recorded, because 'known to need nothing' and 'never checked' look the same otherwise. Vendor metadata quirk, harmless when loading by path: on all four files the legacy style fields say Regular -- nameID 2 is 'Regular', fsSelection sets only the regular bit, macStyle sets neither bold nor italic, and post.italicAngle is 0.0 even on the italics. The real weight is in OS/2 usWeightClass (400/700) and the real style in nameID 17 and the PostScript names. Installed system-wide, Windows will not link the four as one family, and an app's bold/italic buttons will synthesise a style instead of using these files.",
+          "license": "CC0 1.0 Universal -- public domain dedication, no conditions",
+          "bytes": 93228,
+          "sha256": "e9773b1fa4753193e07375c73adae139576032549c622f9d0976db63d60a4fbb",
+          "format": "TTF",
+          "outlines": "glyf",
+          "variable": false
+        },
+        {
+          "path": "fonts/nk57-monospace-bold.ttf",
+          "aliases": [
+            "nk57-monospace-bold.ttf"
+          ],
+          "title": "nk57-monospace-bold",
+          "description": "NK57 Monospace Bold, weight 700. Version 1.001 by Ray Larabie, released 2024. Taken unchanged from the Weapons-Lab project's assets folder. Static TrueType: sfnt 0x00010000 with `glyf`, no `CFF`, no `fvar`, so stb_truetype rasterises it as is.",
+          "tags": [
+            "bold",
+            "cc0",
+            "font",
+            "monospace",
+            "nk57"
+          ],
+          "source": "raw/nk57/nk57-monospace-bold.ttf",
+          "derivation": "copy",
+          "notes": "CC0 1.0 is a public-domain dedication, not a licence with conditions: the font's own name table says 'No rights reserved' and 'whatever you want to do with this font, the answer will be yes'. So unlike Inter there is no `license_file` -- nothing has to travel with it -- but the terms are still recorded, because 'known to need nothing' and 'never checked' look the same otherwise. Vendor metadata quirk, harmless when loading by path: on all four files the legacy style fields say Regular -- nameID 2 is 'Regular', fsSelection sets only the regular bit, macStyle sets neither bold nor italic, and post.italicAngle is 0.0 even on the italics. The real weight is in OS/2 usWeightClass (400/700) and the real style in nameID 17 and the PostScript names. Installed system-wide, Windows will not link the four as one family, and an app's bold/italic buttons will synthesise a style instead of using these files.",
+          "license": "CC0 1.0 Universal -- public domain dedication, no conditions",
+          "bytes": 79576,
+          "sha256": "0550b621cf92e393c0a4a0a79a3c143db78419ce7465ad56457cf5ddaeb3f019",
+          "format": "TTF",
+          "outlines": "glyf",
+          "variable": false
+        },
+        {
+          "path": "fonts/nk57-monospace-italic.ttf",
+          "aliases": [
+            "nk57-monospace-italic.ttf"
+          ],
+          "title": "nk57-monospace-italic",
+          "description": "NK57 Monospace Italic, weight 400 with the slant drawn into the glyphs. Version 1.001 by Ray Larabie, released 2024. Taken unchanged from the Weapons-Lab project's assets folder. Static TrueType: sfnt 0x00010000 with `glyf`, no `CFF`, no `fvar`, so stb_truetype rasterises it as is.",
+          "tags": [
+            "cc0",
+            "font",
+            "italic",
+            "monospace",
+            "nk57"
+          ],
+          "source": "raw/nk57/nk57-monospace-italic.ttf",
+          "derivation": "copy",
+          "notes": "CC0 1.0 is a public-domain dedication, not a licence with conditions: the font's own name table says 'No rights reserved' and 'whatever you want to do with this font, the answer will be yes'. So unlike Inter there is no `license_file` -- nothing has to travel with it -- but the terms are still recorded, because 'known to need nothing' and 'never checked' look the same otherwise. Vendor metadata quirk, harmless when loading by path: on all four files the legacy style fields say Regular -- nameID 2 is 'Regular', fsSelection sets only the regular bit, macStyle sets neither bold nor italic, and post.italicAngle is 0.0 even on the italics. The real weight is in OS/2 usWeightClass (400/700) and the real style in nameID 17 and the PostScript names. Installed system-wide, Windows will not link the four as one family, and an app's bold/italic buttons will synthesise a style instead of using these files.",
+          "license": "CC0 1.0 Universal -- public domain dedication, no conditions",
+          "bytes": 93912,
+          "sha256": "f7daf0a08fa2c72febd8d2bf1ad6f7dd8e648e25cbea3d0e89bde6d886a97b3b",
+          "format": "TTF",
+          "outlines": "glyf",
+          "variable": false
+        },
+        {
+          "path": "fonts/nk57-monospace-regular.ttf",
+          "aliases": [
+            "nk57-monospace-regular.ttf",
+            "nk57"
+          ],
+          "title": "nk57-monospace-regular",
+          "description": "NK57 Monospace Regular, weight 400. The alias `nk57` resolves here. Version 1.001 by Ray Larabie, released 2024. Taken unchanged from the Weapons-Lab project's assets folder. Static TrueType: sfnt 0x00010000 with `glyf`, no `CFF`, no `fvar`, so stb_truetype rasterises it as is.",
+          "tags": [
+            "cc0",
+            "font",
+            "monospace",
+            "nk57"
+          ],
+          "source": "raw/nk57/nk57-monospace-regular.ttf",
+          "derivation": "copy",
+          "notes": "CC0 1.0 is a public-domain dedication, not a licence with conditions: the font's own name table says 'No rights reserved' and 'whatever you want to do with this font, the answer will be yes'. So unlike Inter there is no `license_file` -- nothing has to travel with it -- but the terms are still recorded, because 'known to need nothing' and 'never checked' look the same otherwise. Vendor metadata quirk, harmless when loading by path: on all four files the legacy style fields say Regular -- nameID 2 is 'Regular', fsSelection sets only the regular bit, macStyle sets neither bold nor italic, and post.italicAngle is 0.0 even on the italics. The real weight is in OS/2 usWeightClass (400/700) and the real style in nameID 17 and the PostScript names. Installed system-wide, Windows will not link the four as one family, and an app's bold/italic buttons will synthesise a style instead of using these files.",
+          "license": "CC0 1.0 Universal -- public domain dedication, no conditions",
+          "bytes": 79816,
+          "sha256": "8f1eca3b0f1e113f99f0e6bc56b19c407af854ef0a41ea1fd348557184f37675",
+          "format": "TTF",
+          "outlines": "glyf",
+          "variable": false
         }
       ]
     },
@@ -3569,6 +3666,50 @@
             "coverage": 1.0
           }
         ]
+      },
+      {
+        "path": "raw/nk57/nk57-monospace-bold-italic.ttf",
+        "title": "nk57-monospace-bold-italic",
+        "description": "TODO",
+        "tags": [],
+        "bytes": 93228,
+        "sha256": "e9773b1fa4753193e07375c73adae139576032549c622f9d0976db63d60a4fbb",
+        "format": "TTF",
+        "outlines": "glyf",
+        "variable": false
+      },
+      {
+        "path": "raw/nk57/nk57-monospace-bold.ttf",
+        "title": "nk57-monospace-bold",
+        "description": "TODO",
+        "tags": [],
+        "bytes": 79576,
+        "sha256": "0550b621cf92e393c0a4a0a79a3c143db78419ce7465ad56457cf5ddaeb3f019",
+        "format": "TTF",
+        "outlines": "glyf",
+        "variable": false
+      },
+      {
+        "path": "raw/nk57/nk57-monospace-italic.ttf",
+        "title": "nk57-monospace-italic",
+        "description": "TODO",
+        "tags": [],
+        "bytes": 93912,
+        "sha256": "f7daf0a08fa2c72febd8d2bf1ad6f7dd8e648e25cbea3d0e89bde6d886a97b3b",
+        "format": "TTF",
+        "outlines": "glyf",
+        "variable": false
+      },
+      {
+        "path": "raw/nk57/nk57-monospace-regular.ttf",
+        "title": "nk57-monospace-regular",
+        "description": "TODO",
+        "tags": [],
+        "bytes": 79816,
+        "sha256": "8f1eca3b0f1e113f99f0e6bc56b19c407af854ef0a41ea1fd348557184f37675",
+        "format": "TTF",
+        "outlines": "glyf",
+        "variable": false
       },
       {
         "path": "raw/pixie-logo/logo.ico",
