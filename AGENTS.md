@@ -202,6 +202,44 @@ a `license_file` naming a file that is not in the store is a validation error.
 **Never strip a licence file out of a copy to tidy a folder.** If an asset's
 terms are in your way, say so and ask — do not ship it without them.
 
+## Packs: third-party bundles held whole
+
+A pack is a bought or downloaded bundle of hundreds of sprites that nobody
+curated one by one. It is **one entry**, not one per file — in the bundles here
+`idle.png` appears nineteen times, so a global alias per sprite is impossible,
+and 1410 rows would push `MANIFEST.md` past the size GitHub still renders.
+
+```bash
+vdr packs                       # every pack, with counts, formats and terms
+vdr packs --sections            # and the section names
+vdr get megapack --abs          # the pack folder
+```
+
+Inside a pack, a sprite is reached **by section and path**, not by alias. The
+pack's own `inventory.json` carries the per-sprite detail — path, format,
+dimensions, frames, bytes, and both a byte hash and a pixel hash — and the
+store reads that instead of walking the files, which is why a 1031-sprite pack
+costs one row and no scan time.
+
+To bring one in:
+
+```bash
+vdr pack <folder> <alias> "[tags]" --license "<terms>"
+```
+
+The folder must carry an `inventory.json`; that file is the only measurement
+there is. **`--license` is required**, and `unknown` is an acceptable answer —
+what is not acceptable is leaving it unsaid. A pack with no `license`, or with
+no alias, fails validation.
+
+**Do not record who bought it.** Vendor, product and date identify a purchase;
+an e-mail address or account name is personal data that would then live in
+every clone. Keep the receipt outside the repo.
+
+**A receipt is not a licence.** It proves the purchase, not what the terms
+permit. If the terms were not captured, say so in `license` rather than
+guessing a grant.
+
 ## Large files: sources
 
 Some things never go in the repo — a portable binary, an installer, a big

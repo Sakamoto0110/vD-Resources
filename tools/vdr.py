@@ -1625,6 +1625,84 @@ def cmd_untrack(args):
     return 0
 
 
+def cmd_pack(args):
+    """Bring a third-party bundle in whole, as one entry."""
+    src = os.path.abspath(args.folder)
+    if not os.path.isdir(src):
+        die("not a folder: " + args.folder)
+    inv = os.path.join(src, gen.INVENTORY)
+    if not os.path.exists(inv):
+        die("%s has no %s -- that file is the pack's only measurement, since "
+            "nothing here walks a thousand sprites to count them"
+            % (args.folder, gen.INVENTORY))
+
+    doc = load()
+    alias = normalize_alias(args.alias, " (nothing copied)")
+    owner = by_alias(doc, alias)
+    if owner:
+        die("alias %r already points at %s (nothing copied)" % (alias, owner["path"]))
+    dst = os.path.join(ROOT, gen.PACKS_DIR, alias)
+    if os.path.exists(dst) and not args.force:
+        die("packs/%s already exists -- pass --force to replace (nothing copied)"
+            % alias)
+
+    with open(inv, encoding="utf-8") as fh:
+        meta = json.load(fh).get("totals", {})
+    n, size = meta.get("sprites", "?"), gen.fmt_bytes(meta.get("bytes", 0))
+    print("about to copy %s into packs/%s" % (args.folder, alias))
+    print("  %s sprites, %s" % (n, size))
+    print("  licence: %s" % args.license)
+    if not confirm("copy it?", args.yes):
+        print("cancelled")
+        return 1
+
+    sys.stdout.flush()
+    if os.path.exists(dst) and args.force:
+        shutil.rmtree(dst)
+    os.makedirs(os.path.join(ROOT, gen.PACKS_DIR), exist_ok=True)
+    shutil.copytree(src, dst)
+
+    def mutate(d):
+        block = d.setdefault(gen.PACKS_KEY, {"description": "", "items": []})
+        path = rel("%s/%s" % (gen.PACKS_DIR, alias))
+        block["items"] = [i for i in block["items"] if i["path"] != path]
+        row = {"path": path, "aliases": [alias], "title": alias,
+               "description": "TODO",
+               "tags": parse_tag_list(args.tags) if args.tags else [],
+               "license": args.license}
+        if args.license_file:
+            row["license_file"] = args.license_file
+        block["items"].append(row)
+        block["items"].sort(key=lambda i: i["path"])
+
+    write_manifest(mutate, quiet=True)
+    print("added packs/%s" % alias)
+    print("\nnow write its description in manifest.json (currently TODO)")
+    return 0
+
+
+def cmd_packs(args):
+    doc = load()
+    packs = gen.pack_items_of(doc)
+    if not packs:
+        print("no packs")
+        return 0
+    for p in packs:
+        print("%s  (%s sprites, %s)"
+              % (gen.alias_or_name(p), p.get("sprites", "?"),
+                 gen.fmt_bytes(p.get("bytes", 0))))
+        print("  at       %s" % p["path"])
+        print("  formats  %s" % "  ".join("%s %d" % kv for kv in
+                                          sorted((p.get("by_format") or {}).items())))
+        print("  licence  %s" % (p.get("license") or "NOT RECORDED"))
+        secs = p.get("sections") or []
+        if secs:
+            print("  sections %s" % ("  ".join(secs) if args.sections
+                                     else gen.plural(len(secs), "section")))
+        print()
+    return 0
+
+
 def cmd_fetch(args):
     doc = load()
     if args.all:
@@ -1847,6 +1925,22 @@ def build_parser():
     p.add_argument("--push", action="store_true", help="and push it (implies --commit)")
     p.add_argument("--yes", action="store_true", help="do not ask before committing")
     p.set_defaults(fn=cmd_source)
+
+    p = sub.add_parser("pack", help="bring a third-party bundle in whole, as one entry")
+    p.add_argument("folder", help="the pack folder, which must carry an inventory.json")
+    p.add_argument("alias", help="what to call it here; the vendor's folder name is not one")
+    p.add_argument("tags", nargs="?", help="[tag1,tag2]")
+    p.add_argument("--license", required=True,
+                   help="the terms. Required, and 'unknown' is a valid answer -- "
+                        "what is not allowed is leaving it unsaid")
+    p.add_argument("--license-file", help="store path of the licence text, if there is one")
+    p.add_argument("--force", action="store_true", help="replace an existing pack")
+    p.add_argument("--yes", action="store_true")
+    p.set_defaults(fn=cmd_pack)
+
+    p = sub.add_parser("packs", help="the third-party bundles held whole")
+    p.add_argument("--sections", action="store_true", help="name every section")
+    p.set_defaults(fn=cmd_packs)
 
     p = sub.add_parser("untrack", help="drop a source declaration (the file was never here)")
     p.add_argument("alias")

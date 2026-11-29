@@ -30,6 +30,20 @@ Files that came from one source and belong together. A set spans categories by n
 | `Neko_Logo_White` | [`Neko_Logo_White.png`](raw/neko-logo/Neko_Logo_White.png) | 2 | `logos/` 1 · `windows_icons/` 1 |
 | `logic-gates` | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) | 73 | `data/` 1 · `sprites/` 60 · `vectors/` 12 |
 
+## Packs
+
+Third-party bundles, held whole. Nobody curated these file by file -- one library alone repeats `idle.png` nineteen times -- so a pack is one row here and its own `inventory.json` carries the per-sprite detail. Inside, a sprite is addressed by section and path, not by a global alias.
+
+| Pack | Sprites | Formats | Sections | Size | Licence |
+|---|---|---|---|---|---|
+| [`megapack`](packs/megapack) | 1031 | aseprite 14 · gif 20 · png 997 | 1 | 7.9 MB | Commercial — 'MEGA BUNDLE Forest, Cat, Ui user interface, Animals' by ToffeeCraft, purchased 2026-11-13. Vendor terms not captured: check the product page before redistributing this folder or shipping the art. |
+| [`sprites-free`](packs/sprites-free) | 367 | aseprite 3 · gif 44 · png 320 | 1 | 13.5 MB | Mixed and unrecorded — separately authored free packs (Monster Pack series, PixelHorse, Canines, and others), each under its own terms, none of which shipped a licence file. Treat per subfolder; this is not one grant. |
+| [`topdown-basic`](packs/topdown-basic) | 12 | png 12 | 1 | 2.5 MB | Unknown — Cainos 'Pixel Art Top Down - Basic' v1.2.3, obtained free; vendor terms not captured (docs.cainos.net/pixel-art-top-down-basic) |
+
+- **megapack** -- The ToffeeCraft mega bundle: five sections -- AnimalPack (461), CatMegaBundle (203), EnvironmentPack (179), BONUS (170) and UI Bundle (18). Mostly PNG, with 20 animated GIFs and 14 .aseprite sources. The paid one, and the only pack here whose terms are tied to a specific purchase.
+- **sprites-free** -- A collection of free sprite packs gathered from several authors: the Monster Pack series, PixelHorse, Canines, Golem, and about twenty more, each in its own folder. 320 PNG, 44 animated GIF, 3 .aseprite. Because the authors differ, so do the terms -- check the subfolder before shipping anything from here.
+- **topdown-basic** -- Cainos' top-down starter tileset: eleven 512x512 texture sheets under `Texture/` plus a scene overview. The only pack here that is tiles rather than characters.
+
 ## Aliases
 
 What to call a file when asking for it. Each one addresses exactly one file — to reach a *group*, use tags instead. Every file answers to its own filename; the short names below are the convenient ones.
@@ -103,6 +117,7 @@ What to call a file when asking for it. Each one addresses exactly one file — 
 | `lamp-on.svg` | [`vectors/lamp-on.svg`](vectors/lamp-on.svg) |
 | `logic-gates` | [`scripts/logic-gates/logic_gates.py`](scripts/logic-gates/logic_gates.py) |
 | `logic_gates.py` | [`scripts/logic-gates/logic_gates.py`](scripts/logic-gates/logic_gates.py) |
+| `megapack` | [`packs/megapack`](packs/megapack) |
 | `neko` | [`windows_icons/neko-purple.ico`](windows_icons/neko-purple.ico) |
 | `neko-blue` | [`windows_icons/neko-blue.ico`](windows_icons/neko-blue.ico) |
 | `neko-blue.ico` | [`windows_icons/neko-blue.ico`](windows_icons/neko-blue.ico) |
@@ -133,6 +148,8 @@ What to call a file when asking for it. Each one addresses exactly one file — 
 | `power-on-512.png` | [`sprites/power-on-512.png`](sprites/power-on-512.png) |
 | `power-on-64.png` | [`sprites/power-on-64.png`](sprites/power-on-64.png) |
 | `power-on.svg` | [`vectors/power-on.svg`](vectors/power-on.svg) |
+| `sprites-free` | [`packs/sprites-free`](packs/sprites-free) |
+| `topdown-basic` | [`packs/topdown-basic`](packs/topdown-basic) |
 | `vlc` | [`windows_icons/vlc.ico`](windows_icons/vlc.ico) |
 | `vlc.ico` | [`windows_icons/vlc.ico`](windows_icons/vlc.ico) |
 | `vlc.png` | [`images/vlc.png`](images/vlc.png) |

@@ -1,0 +1,2197 @@
+{
+  "schema": "sprite-inventory/1",
+  "folder": "Pixel Art Top Down - Basic",
+  "generated": "2026-11-29T12:50:11-03:00",
+  "paths": "relative to this folder (Pixel Art Top Down - Basic/)",
+  "totals": {
+    "sprites": 12,
+    "by_format": {
+      "png": 12
+    },
+    "animated": 0,
+    "other_files": 3,
+    "bytes": 2633323,
+    "folders": 3
+  },
+  "folders": [
+    {
+      "path": ".",
+      "sprites": 1,
+      "files": 4
+    },
+    {
+      "path": "Texture",
+      "sprites": 9,
+      "files": 9
+    },
+    {
+      "path": "Texture/Extra",
+      "sprites": 2,
+      "files": 2
+    }
+  ],
+  "sprites": [
+    {
+      "path": "Scene Overview.png",
+      "format": "png",
+      "width": 1200,
+      "height": 1200,
+      "frames": 1,
+      "mode": "RGBA",
+      "alpha": false,
+      "colors": null,
+      "bytes": 836279,
+      "sha256": "aaac086a99ab142b19d872dd607a19dc51b60b92c86586c5038b924e5fb7be85",
+      "pixel_sha256": "44a23d0a6212c3b8220cd6681992b6c71281aaee127421e585084669fa4b8d7d"
+    },
+    {
+      "path": "Texture/Extra/TX Plant with Shadow.png",
+      "format": "png",
+      "width": 512,
+      "height": 512,
+      "frames": 1,
+      "mode": "RGBA",
+      "alpha": true,
+      "colors": null,
+      "bytes": 65234,
+      "sha256": "f9fbf5bb5d8518b6f7a7d47339bfc34a23e5b0e2b935ea0317bd76dbcbb96c27",
+      "pixel_sha256": "f4b49afbbd36aa37f897e0a4762f72ebbbdda83e490ee0e0d674674b2f369bed"
+    },
+    {
+      "path": "Texture/Extra/TX Props with Shadow.png",
+      "format": "png",
+      "width": 512,
+      "height": 512,
+      "frames": 1,
+      "mode": "RGBA",
+      "alpha": true,
+      "colors": null,
+      "bytes": 87806,
+      "sha256": "00fec4ada4c03cd1840d9cfa8af9d776bf89b94999a96d6d2fcf7805c11b976c",
+      "pixel_sha256": "6042ffd3107739c7a28ae445821dcab10d42de52185406bd71318b40d76801ca"
+    },
+    {
+      "path": "Texture/TX Plant.png",
+      "format": "png",
+      "width": 512,
+      "height": 512,
+      "frames": 1,
+      "mode": "RGBA",
+      "alpha": true,
+      "colors": null,
+      "bytes": 65183,
+      "sha256": "77b5289f0e85f8e0f059c672ab620208db861e82ecedec615551562032e3752c",
+      "pixel_sha256": "e302e775368f0782bfb6ecfcc5705cedb15ba94a7c1b889a23bb25f0e52bb843"
+    },
+    {
+      "path": "Texture/TX Player.png",
+      "format": "png",
+      "width": 128,
+      "height": 128,
+      "frames": 1,
+      "mode": "RGBA",
+      "alpha": true,
+      "colors": 308,
+      "bytes": 2523,
+      "sha256": "a6693f43c8808e2ffc706d2512268c683d4a1124449812787348b0b4a96dbe94",
+      "pixel_sha256": "72413d7c410b3f141ed62339af831a5565509eb40a6342713304468d98ae2803"
+    },
+    {
+      "path": "Texture/TX Props.png",
+      "format": "png",
+      "width": 512,
+      "height": 512,
+      "frames": 1,
+      "mode": "RGBA",
+      "alpha": true,
+      "colors": null,
+      "bytes": 86563,
+      "sha256": "bc100749fcf3cc9008a0078454f704bc63f9000d6f3e4a91574b83da098fa71e",
+      "pixel_sha256": "4e98cc61a78c639039d53fcb8dc80f077b1448e92376b8d74644af8703cb4721"
+    },
+    {
+      "path": "Texture/TX Shadow Plant.png",
+      "format": "png",
+      "width": 512,
+      "height": 512,
+      "frames": 1,
+      "mode": "RGBA",
+      "alpha": true,
+      "colors": 7,
+      "bytes": 3394,
+      "sha256": "048c9d3b8641d4e190959acd8fefd6998126dfc6409e2def10420d084fa6ebeb",
+      "pixel_sha256": "af748b7c3b7d344272866e4049f36260645bfc2f771a7431113d68691eb8be69"
+    },
+    {
+      "path": "Texture/TX Shadow.png",
+      "format": "png",
+      "width": 512,
+      "height": 512,
+      "frames": 1,
+      "mode": "RGBA",
+      "alpha": true,
+      "colors": 19,
+      "bytes": 9106,
+      "sha256": "1370028dc29e75ba7ed8356a513d6c5b8ac300baf714b50cb8b478d263575143",
+      "pixel_sha256": "9daba59003bc5727b35756d7e4c0252be05f9cc58023921a58944849e12f01ad"
+    },
+    {
+      "path": "Texture/TX Struct.png",
+      "format": "png",
+      "width": 512,
+      "height": 512,
+      "frames": 1,
+      "mode": "RGBA",
+      "alpha": true,
+      "colors": 2055,
+      "bytes": 40561,
+      "sha256": "ef29e2c13d1dc77e2431ee38a9c9a118b420352d3b27c7ac28adbc3224cdb5a8",
+      "pixel_sha256": "bf97a03f1b69e8813b670648f7076b9240bc51cb0a0089379b4f9a2fe92fd5bc"
+    },
+    {
+      "path": "Texture/TX Tileset Grass.png",
+      "format": "png",
+      "width": 256,
+      "height": 256,
+      "frames": 1,
+      "mode": "RGBA",
+      "alpha": true,
+      "colors": 60,
+      "bytes": 11016,
+      "sha256": "3afee45fa3ab4f2908114d5caa84fad20df568e276782550d3e9548e4e40a555",
+      "pixel_sha256": "775cdb08dc4afd0d1987c8f9d814d79a4a577b7d9780fc65b675a23c2c702e60"
+    },
+    {
+      "path": "Texture/TX Tileset Stone Ground.png",
+      "format": "png",
+      "width": 256,
+      "height": 256,
+      "frames": 1,
+      "mode": "RGBA",
+      "alpha": true,
+      "colors": 254,
+      "bytes": 8503,
+      "sha256": "fc5b3817bc03b760bba398d5f356b19cb5d901252d9ce18f97880666b17e7315",
+      "pixel_sha256": "78637b3528c1dd8fb4aec0e2ea0641fb5835d8351b3c31ab4c33fd529ce71fe2"
+    },
+    {
+      "path": "Texture/TX Tileset Wall.png",
+      "format": "png",
+      "width": 512,
+      "height": 512,
+      "frames": 1,
+      "mode": "RGBA",
+      "alpha": true,
+      "colors": 916,
+      "bytes": 17283,
+      "sha256": "9c32a07a940e23352dd43a92f724480fedf0cd43edd530219d6e29801e9cc2bb",
+      "pixel_sha256": "0320a833fd637cb5eb43576461e9bb3a12aa86ce22a20bb935b9d02cb41da767"
+    }
+  ],
+  "other_files": [
+    {
+      "path": "Changelog.txt",
+      "kind": "text",
+      "bytes": 580,
+      "sha256": "d4bd717fed29b7ed00c5572a782fa25e155ff60d92a52c2324860b9ff508fd61"
+    },
+    {
+      "path": "Documentation.url",
+      "kind": "link",
+      "bytes": 74,
+      "sha256": "540f7d5c3955b7fe5ba74b45b3b6a6ed3c090390afd3d38f979018f46a63afdb",
+      "url": "https://docs.cainos.net/pixel-art-top-down-basic"
+    },
+    {
+      "path": "Pixel Art Top Down - Basic v1.2.3.unitypackage",
+      "kind": "unitypackage",
+      "bytes": 1399218,
+      "sha256": "3293586c0ca39798722345175a97f2972c19a5fb1d07f83775a5fd165f4a6367",
+      "entries": 313,
+      "sprites": 9,
+      "contents": [
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Animation/AC Player.controller",
+          "kind": "other",
+          "bytes": 12380,
+          "sha256": "ab917afbc75dc772a397b12342a7ce2eff77a7b9ab3b4682ca6c2cd731e4553f"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Animation/AM Player E.anim",
+          "kind": "other",
+          "bytes": 2772,
+          "sha256": "77a56e25d9fc09afdbfc9c2737e8dbd0267a38448f49bcac6e5ad900c599643a"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Animation/AM Player Idle.anim",
+          "kind": "other",
+          "bytes": 3269,
+          "sha256": "63bec79d5b0762f37c9ef005ce7f85ea18bd5d7a4eb1264c89523db6250ef755"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Animation/AM Player Move.anim",
+          "kind": "other",
+          "bytes": 3273,
+          "sha256": "61ac82b4fe4e9d798d2a3820a89a82b4ed30986f972867845059c4b52db57c1b"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Animation/AM Player N.anim",
+          "kind": "other",
+          "bytes": 1770,
+          "sha256": "2e3f6ac51847e65e9f5f563930c9558b19bfe7917ebd611ad30bc2fce702d68f"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Animation/AM Player S.anim",
+          "kind": "other",
+          "bytes": 1770,
+          "sha256": "4fde83f1503615b15177d99661ab587e0eee19913fb626cea1a99eab153ad273"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Animation/AM Player W.anim",
+          "kind": "other",
+          "bytes": 1770,
+          "sha256": "c99ff779257cd2f399cecf7e5e1cf30f1b218802a59bbb331bb7a9d3eb8d849f"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Changelog.txt",
+          "kind": "text",
+          "bytes": 583,
+          "sha256": "2f5daa6fe7df09db941ba55359b064092fd9e706adfac00c4e4faa055e1911be"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Documentation.url",
+          "kind": "link",
+          "bytes": 74,
+          "sha256": "540f7d5c3955b7fe5ba74b45b3b6a6ed3c090390afd3d38f979018f46a63afdb",
+          "also_loose": {
+            "match": "binary",
+            "path": "Documentation.url"
+          }
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Material/MT FX Rune Glow.mat",
+          "kind": "other",
+          "bytes": 1771,
+          "sha256": "828cb4f118926286e2bc3c615020c0ccc5a5cf2bb06b88907568ce9da621fd23"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Material/MT Props.mat",
+          "kind": "other",
+          "bytes": 3156,
+          "sha256": "979e740b2298b36e28909edf22bb44a73f2a20c6464e95fb3fed304075a544f4"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Material/MT Shadow.mat",
+          "kind": "other",
+          "bytes": 3223,
+          "sha256": "3f462be8228c08da23f4354a21b60a12624eb607791a4169ced090401bead323"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Material/MT Tileset.mat",
+          "kind": "other",
+          "bytes": 3158,
+          "sha256": "9e099247ec72358aadd479a8415541c7548c7e41cd5a0291e7eda38508df2c08"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Patch - URP 2D Lit - Unity 6.0 to 6.2.unitypackage",
+          "kind": "unitypackage",
+          "bytes": 126697,
+          "sha256": "65e5e0c57363a4c2b1d92f7abae3106e5bded21ef24f8220e6c1725cc30d1435"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Patch - URP 2D Lit - Unity 6.3.unitypackage",
+          "kind": "unitypackage",
+          "bytes": 121464,
+          "sha256": "f47887304dd9080e04577730c247efc8bc6072ef648de315b1a26c50d1e9c6fe"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Patch - URP 2D Lit.unitypackage",
+          "kind": "unitypackage",
+          "bytes": 123718,
+          "sha256": "a9137e747141831261c13dd424e24b34314fcd5c873902c67f252b9cfbf10336"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Plant/PF Plant - Bush 01.prefab",
+          "kind": "other",
+          "bytes": 4675,
+          "sha256": "858ddc0a006fd1ec587bc325de716ee8aeddd1f067799db64160074924bdf6a5"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Plant/PF Plant - Bush 02.prefab",
+          "kind": "other",
+          "bytes": 4684,
+          "sha256": "7b583e1c51bb5d425cde3974a6a64d7f20bcc54315c1d70ecaa4895865f8746a"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Plant/PF Plant - Bush 03.prefab",
+          "kind": "other",
+          "bytes": 4678,
+          "sha256": "15af76eac639b21b380c1bc56b7e9fda7222a3d25e9cfbb09b72396a26ce36e2"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Plant/PF Plant - Bush 04.prefab",
+          "kind": "other",
+          "bytes": 4673,
+          "sha256": "e1a73c21d40347fff5225895a112314b24cb342b03e9078f3c6dce04edd06fec"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Plant/PF Plant - Bush 05.prefab",
+          "kind": "other",
+          "bytes": 4690,
+          "sha256": "222510052db0ecbbcef994fd599d9ed25f179a4aec6402287aef3de87539e3f2"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Plant/PF Plant - Bush 06.prefab",
+          "kind": "other",
+          "bytes": 5474,
+          "sha256": "6bd6791b57afff72b21759a98f3a9cd1106e5946393ce798a08bf061823f7215"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Plant/PF Plant - Flower 01.prefab",
+          "kind": "other",
+          "bytes": 2342,
+          "sha256": "a039e9a22b5e72c48eff109edfa7f04757a06e30a63f1e227ae0df659bd4f44e"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Plant/PF Plant - Grass 01.prefab",
+          "kind": "other",
+          "bytes": 2473,
+          "sha256": "0b1f35657e4633930752bee74a810cca44441714a054c62cd4d2bcf5a7fdce70"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Plant/PF Plant - Grass 02.prefab",
+          "kind": "other",
+          "bytes": 2468,
+          "sha256": "6d29a5ba9547400617814ad77d167a1e81d15ca501acea72fcb2503c75350baa"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Plant/PF Plant - Grass 03.prefab",
+          "kind": "other",
+          "bytes": 2472,
+          "sha256": "12dd44ce5841457ab84995ecb0c1b8361354d25f59d09a6240eac6867f2ac7e8"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Plant/PF Plant - Grass 04.prefab",
+          "kind": "other",
+          "bytes": 2476,
+          "sha256": "5c1fadd96102c8346a7f7fc0684146b05de02cb954bb231152a741cf8cb31824"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Plant/PF Plant - Grass 05.prefab",
+          "kind": "other",
+          "bytes": 2471,
+          "sha256": "18b2277385959436004e3eb17fc5d84075615dc3415a00024c9e31aaca640045"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Plant/PF Plant - Grass 06.prefab",
+          "kind": "other",
+          "bytes": 2474,
+          "sha256": "e65c1196219d7a4ae9bf76fbdbc2aec61c53894a1e14f0a4993abd5e96fc0826"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Plant/PF Plant - Grass 07.prefab",
+          "kind": "other",
+          "bytes": 2471,
+          "sha256": "7638b2d898b3d3bbd0b1b36d6cbb357dbd83fdb8313d8d9f6066c1f76c3aecd1"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Plant/PF Plant - Grass 08.prefab",
+          "kind": "other",
+          "bytes": 2474,
+          "sha256": "0cb50bbeb9ad31f8d750f343f21d6a7be0ba59b86d7595e60d20a7c453291ab7"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Plant/PF Plant - Grass 09.prefab",
+          "kind": "other",
+          "bytes": 2469,
+          "sha256": "97ac21e6292f6b174e7a6be198af2c6888e60d402642c66a4597c5097f93b49d"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Plant/PF Plant - Grass 10.prefab",
+          "kind": "other",
+          "bytes": 2470,
+          "sha256": "630bfcd299050bac6a9a35c5af5a045c0bd190588b1929d0f98715a9077d12b2"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Plant/PF Plant - Grass 11.prefab",
+          "kind": "other",
+          "bytes": 2473,
+          "sha256": "6effffdc5ce8af5671cf026bd1d409cb144e266a9c23c4294a26ffc103b3f705"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Plant/PF Plant - Grass 12.prefab",
+          "kind": "other",
+          "bytes": 2473,
+          "sha256": "13225850f965055ac6b0123288e7c39483894a2fcb48c8b225feca5944408f6c"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Plant/PF Plant - Grass 13.prefab",
+          "kind": "other",
+          "bytes": 2469,
+          "sha256": "5104d72a61f8bc03a4e40c6ba87016f89097b45bc99a1f642ae0c5612772a48c"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Plant/PF Plant - Grass 14.prefab",
+          "kind": "other",
+          "bytes": 2473,
+          "sha256": "000e17681bf26f8f0951e31295b122604fe7c5fd07df1cf2181e936ceec83f92"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Plant/PF Plant - Grass 15.prefab",
+          "kind": "other",
+          "bytes": 2467,
+          "sha256": "d0a9aefcff8ed7b2cadf6ca199fa452afe26f94de238338a05806e3724b3153e"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Plant/PF Plant - Tree 01.prefab",
+          "kind": "other",
+          "bytes": 8716,
+          "sha256": "ac308d678d86d9898968528185e0bccc438d750c17183516dadce4dc601e2c17"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Plant/PF Plant - Tree 02.prefab",
+          "kind": "other",
+          "bytes": 8720,
+          "sha256": "47df1c96279142b6140ff21c9f2c94ec8d02fafca18b701318fc136c2f523f97"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Plant/PF Plant - Tree 03.prefab",
+          "kind": "other",
+          "bytes": 8709,
+          "sha256": "bdc23cca0025fbe49393137d55b8c79ff34ea9bb34be7c4d2aa3c755ad6cdff5"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Player/PF Player.prefab",
+          "kind": "other",
+          "bytes": 7121,
+          "sha256": "169d79a9f7b3e2c0de67c5c0cf319650f22d81d36cb82e8c5e3f04f22ad0144d"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Altar 01.prefab",
+          "kind": "other",
+          "bytes": 17128,
+          "sha256": "ce3958fc0fda7c3bd64b87cdc10b848fd6b7856178d093c010b51b492752e9ff"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Barrel 01.prefab",
+          "kind": "other",
+          "bytes": 6170,
+          "sha256": "f2bc41c7bf2d7f72f7542c18e1e15bb167b30cf2536d10e32a9245030fc23748"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Brick 01.prefab",
+          "kind": "other",
+          "bytes": 2375,
+          "sha256": "891c1c1ecf16f2f331bf52578fe19d8aa49cf5c61a5c78c2498fa80cf4c88562"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Brick 02.prefab",
+          "kind": "other",
+          "bytes": 2375,
+          "sha256": "48ddb894bdd5d79440a463123673e97fa605f9f22cc107c03d20e6e93322b675"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Brick 03.prefab",
+          "kind": "other",
+          "bytes": 4782,
+          "sha256": "93e0b02c645915f2b50655b819c67aadec5ff76ce5371ece19238f3e7dcea0b8"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Chest 01 Open.prefab",
+          "kind": "other",
+          "bytes": 5437,
+          "sha256": "798a01210ba5bba7a6bd6db76b107e4a07390f31887947b2a956b707160b70af"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Chest 01.prefab",
+          "kind": "other",
+          "bytes": 5432,
+          "sha256": "1c1928968bb6f609929849be5a9be5da2c86bc7a77bf6b10623c96b28c965d43"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Crate 01.prefab",
+          "kind": "other",
+          "bytes": 5995,
+          "sha256": "2a7005e99be67f067f7a20248eebd2a2247886edb3819c92083bcbfad7be931b"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Crate 02.prefab",
+          "kind": "other",
+          "bytes": 6010,
+          "sha256": "17af8a3d0fba5742cad7bc2f53b49d568e389f690c04a258c44585b57b0bf653"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Gravestone 01.prefab",
+          "kind": "other",
+          "bytes": 5430,
+          "sha256": "b851f2fae739398ced9e4a8515b9664e7b90c888c69c7c8f3004469c38aba574"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Gravestone 02.prefab",
+          "kind": "other",
+          "bytes": 5439,
+          "sha256": "78a24d7fe8b6eaf787cf61b08551ec2260958fd370d4d549755f811a6f1a0ceb"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Gravestone 03.prefab",
+          "kind": "other",
+          "bytes": 5440,
+          "sha256": "585faa8728f40c5cb441049899e9b82c4ef5b8ca0f5ebc6af962ddd7eb85da4e"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Pillar 01.prefab",
+          "kind": "other",
+          "bytes": 5426,
+          "sha256": "a319dbbfcce2329c4526bb1555eb22c9b15c3f3221fe24b97d732ba05e2d8866"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Pillar 02.prefab",
+          "kind": "other",
+          "bytes": 5430,
+          "sha256": "13ccb1cb258b10695caf825d2fb906949d434c04b23ada8658850b2495bacf47"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Pot 01.prefab",
+          "kind": "other",
+          "bytes": 6172,
+          "sha256": "dbbd434b22d30f7af2071617b58a6dc18c7e6a89f0691ce3df3bcab9b14928c8"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Pot 02.prefab",
+          "kind": "other",
+          "bytes": 6167,
+          "sha256": "c3f179f057997b9c018982248ccf94c61a0e167a2ec8528adf6a8ab5c9565219"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Pot 03.prefab",
+          "kind": "other",
+          "bytes": 6168,
+          "sha256": "29291039de394246ccd94a73742fabc224fad7898140cd757796bcc67e9f4935"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Road Sign 01 E.prefab",
+          "kind": "other",
+          "bytes": 5454,
+          "sha256": "f0a8ca18deea0652fbfdac1aa8dbd8818788fb12be771cffb8c935160be8a639"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Road Sign 01 W.prefab",
+          "kind": "other",
+          "bytes": 5452,
+          "sha256": "262e16b48e516ab49a0210421a4df6d57c1fb5cc95fb4366607877d2b69ce894"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Rune Pillar Broken.prefab",
+          "kind": "other",
+          "bytes": 7792,
+          "sha256": "15b42d591b966f62c39fca7d2f5a57c534d4582a59d2d7cddee6ce6c3fdfaabc"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Rune Pillar X2.prefab",
+          "kind": "other",
+          "bytes": 9314,
+          "sha256": "9b2ccfdf9e8113f6b2f0658da792b87650d9020df01f8d11c59e00585ade3d8d"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Rune Pillar X3.prefab",
+          "kind": "other",
+          "bytes": 8905,
+          "sha256": "5f6958c2784eb8222c0b62953871b22ef5039698dc39ad47d3c48d436a9eb38b"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Statue 01.prefab",
+          "kind": "other",
+          "bytes": 5679,
+          "sha256": "6634fe066aac575235d7a0aafe6ed3f9b6c142e97c6426fb229bdea2504da9ff"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Stone 01.prefab",
+          "kind": "other",
+          "bytes": 4765,
+          "sha256": "f56aa7aa8c1245bd8a7a369714e013d8969a3036174b9ed60e5851ce89c5596a"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Stone 02.prefab",
+          "kind": "other",
+          "bytes": 4768,
+          "sha256": "198345f70f2c2ede439aaaff4e145b9e80e6e98eb0dc0bffa1f794f1ebbf99d0"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Stone 03.prefab",
+          "kind": "other",
+          "bytes": 4765,
+          "sha256": "f43c910d92042ff7d4194f62eabc2d4310d49debef0adba81ef0bfc79284a710"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Stone 04.prefab",
+          "kind": "other",
+          "bytes": 4769,
+          "sha256": "e3563aae295a1221150f9ba25d637a094a0154d88a3d2b10a81d483956fbdea9"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Stone 05.prefab",
+          "kind": "other",
+          "bytes": 5534,
+          "sha256": "127b96c1af9de84b219685a09c80a850b24ec47c5c1b256ca7bf850f047d2427"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Stone 06.prefab",
+          "kind": "other",
+          "bytes": 5704,
+          "sha256": "8019e2dc0271c032f0ccc29e41d170d13a2816f7d442b896a61841d9952b1503"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Stone 07.prefab",
+          "kind": "other",
+          "bytes": 5692,
+          "sha256": "02c4e0ff2aeeb3c2f5b7a282d3634fa0a34cd3f9106987b74563909ad7241025"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Stone Bench 01 E.prefab",
+          "kind": "other",
+          "bytes": 5449,
+          "sha256": "f5b0375f030b2a4bfc361baa22aef8afd8de773b69acd967b640a7ad722ce83e"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Stone Bench 01 S.prefab",
+          "kind": "other",
+          "bytes": 5448,
+          "sha256": "6979684c8e29ef25741c4f753c38d2b20149aa38f2c92722ee376cc36dcaeb87"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Stone Bench 01 W.prefab",
+          "kind": "other",
+          "bytes": 5451,
+          "sha256": "9b1d4db6564b63d7ee3ecc9073b8c4d56291740ef135b8011faa2b383837829e"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Stone Coffin 01 H.prefab",
+          "kind": "other",
+          "bytes": 5424,
+          "sha256": "6de4b38ac6826543c89c5199dfe789503ce8a8b50d8795a30fbb13b11f584515"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Stone Coffin 01 V.prefab",
+          "kind": "other",
+          "bytes": 5427,
+          "sha256": "1f148936e9f410eee603c89c26ecbbc00980b7a108e86f9e69482c8858d72826"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Stone Cube 01.prefab",
+          "kind": "other",
+          "bytes": 6004,
+          "sha256": "9ede6af94707013203a157757d24f44b088b624ad3cf79ffff93ff59e22ceef7"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Stone Lantern 01.prefab",
+          "kind": "other",
+          "bytes": 5440,
+          "sha256": "6361e818a2d91880547e626867f81b0ef40168ed03dc2e01d3b3883f66d757ee"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Well 01.prefab",
+          "kind": "other",
+          "bytes": 5800,
+          "sha256": "372b9fe38ae8b454f5c7a084cecafe5e20e60976de791cb93fc44a1b3838f341"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Wooden Gate 01 Opened.prefab",
+          "kind": "other",
+          "bytes": 5696,
+          "sha256": "703b4ebdc473ef44fe27e9734624cdd718f10e9c4c4fa2a172164ab9a3869de0"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Props - Wooden Gate 01.prefab",
+          "kind": "other",
+          "bytes": 5440,
+          "sha256": "5cd55fdf9c830481006344ccdc9004b81a14c436795efb09a1b31e508757eb83"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Struct - Gate 01.prefab",
+          "kind": "other",
+          "bytes": 13474,
+          "sha256": "9dc360d4b398751069fb8b0c136fdf9dd05a00a5b49eb1dbfeea78d86928ba10"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Struct - Gate 02.prefab",
+          "kind": "other",
+          "bytes": 13611,
+          "sha256": "43c6465f741b564c065915288d97bfd9a61b5be36900cf10690c1038286697fb"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Struct - Stairs E 01.prefab",
+          "kind": "other",
+          "bytes": 12969,
+          "sha256": "eea9c66f73c988c24958db9fb4cd979fb60bf71c7498593af9abc3f015c49191"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Struct - Stairs E 02.prefab",
+          "kind": "other",
+          "bytes": 12969,
+          "sha256": "c674b3c3a9ca0623e9163f4d1cec421fcf722f9f2ff4521a93bdca9701fe6c63"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Struct - Stairs S 01 L.prefab",
+          "kind": "other",
+          "bytes": 11598,
+          "sha256": "e535a2ff903a5d58f36c50542106a24957bc698cc015a24692f16d89620d8315"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Struct - Stairs S 01 M.prefab",
+          "kind": "other",
+          "bytes": 11586,
+          "sha256": "3fd1bb563b3e8c11092b2c97d7d599b3938135119f64fbd981f81ac6260d8451"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Struct - Stairs S 01 R.prefab",
+          "kind": "other",
+          "bytes": 11598,
+          "sha256": "08000c9b585c07274492836ca7cfd651b28a7c83ba486b77c3017c4fa49afcf2"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Struct - Stairs S 02 L.prefab",
+          "kind": "other",
+          "bytes": 11596,
+          "sha256": "98fa32d931ec640b37d78bc99bc167c5c4956d7f7171a3e103acc286ab20573f"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Struct - Stairs S 02 M.prefab",
+          "kind": "other",
+          "bytes": 11593,
+          "sha256": "3059191abfebe878e99e2467d7ac7445712aa8d30ec6f67cc9dd701d7c15a99a"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Struct - Stairs S 02 R.prefab",
+          "kind": "other",
+          "bytes": 11598,
+          "sha256": "8c9f19aa9ce92e1b4c8400bdb563a757f1985f81e40217cf5538bde5c3d4222b"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Struct - Stairs W 01.prefab",
+          "kind": "other",
+          "bytes": 12960,
+          "sha256": "f516fef601877b2bcaf3f5702a9af9e16726b04394729564b12667875c020a20"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Prefab/Props/PF Struct - Stairs W 02.prefab",
+          "kind": "other",
+          "bytes": 12960,
+          "sha256": "d184ddccb8e81bda233edf0179a3278e059ce77b23046c6a1d4cccbf2ae2ee71"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Preset/Tags & Layers - Pixel Art Top Down - Basic.preset",
+          "kind": "other",
+          "bytes": 6004,
+          "sha256": "0c6aa7bce8edc80ba0806c74b910b31304bb8e5f890b5fed1839ff62784c4cf4"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Scene/SC All Props.unity",
+          "kind": "other",
+          "bytes": 450664,
+          "sha256": "4340056ab45c7301953114a6ee0b6feb261a3ef18f9ad94aa6869ffbbc589ce8"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Scene/SC Demo.unity",
+          "kind": "other",
+          "bytes": 1200238,
+          "sha256": "9e07946b3022288e91d2314442dd490f2b9fdfc86c0687924a8b39ddcccfe8ab"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Script/CameraFollow.cs",
+          "kind": "other",
+          "bytes": 788,
+          "sha256": "c34be325fa0b3c0aa4c789dfde9db9f2cc5aa0d06f9ff8173235970aa304d5f0"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Script/PropsAltar.cs",
+          "kind": "other",
+          "bytes": 976,
+          "sha256": "63b52fdf89abc05010b37be7d0eebb294d644041caae089b98749577019c1690"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Script/SpriteColorAnimation.cs",
+          "kind": "other",
+          "bytes": 801,
+          "sha256": "17101b3fefeb9fb50ac06fa864b69a54e6405e17503db262c69f0c239edefca3"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Script/StairsLayerTrigger.cs",
+          "kind": "other",
+          "bytes": 2569,
+          "sha256": "2a779a3e71fc030427e6f7247fb1a92344ea4024cece550191a116cba0c6b008"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Script/TopDownCharacterController.cs",
+          "kind": "other",
+          "bytes": 1268,
+          "sha256": "d6652634d096a938326671fa65bf3b75678979e5f71e0f06dff77ad1571c8daf"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Shader/SH Sprite Shadow Mask.shader",
+          "kind": "other",
+          "bytes": 1641,
+          "sha256": "33b12dc6a9609f80ca8c8aad00d0f61eaa960c79119475dabee97dc1c0a632e1"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Shader/SH Sprite Shadow.shader",
+          "kind": "other",
+          "bytes": 1535,
+          "sha256": "ec6e9f1f60cec53021bded244a128a5d3119e6ddbfb855c7b7c89cfd0b1b9d91"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Texture/TX Plant.png",
+          "kind": "image",
+          "format": "png",
+          "width": 512,
+          "height": 512,
+          "frames": 1,
+          "mode": "RGBA",
+          "alpha": true,
+          "colors": null,
+          "bytes": 65183,
+          "sha256": "77b5289f0e85f8e0f059c672ab620208db861e82ecedec615551562032e3752c",
+          "also_loose": {
+            "match": "binary",
+            "path": "Texture/TX Plant.png"
+          }
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Texture/TX Player.png",
+          "kind": "image",
+          "format": "png",
+          "width": 128,
+          "height": 128,
+          "frames": 1,
+          "mode": "RGBA",
+          "alpha": true,
+          "colors": 308,
+          "bytes": 2523,
+          "sha256": "a6693f43c8808e2ffc706d2512268c683d4a1124449812787348b0b4a96dbe94",
+          "also_loose": {
+            "match": "binary",
+            "path": "Texture/TX Player.png"
+          }
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Texture/TX Props.png",
+          "kind": "image",
+          "format": "png",
+          "width": 512,
+          "height": 512,
+          "frames": 1,
+          "mode": "RGBA",
+          "alpha": true,
+          "colors": null,
+          "bytes": 86563,
+          "sha256": "bc100749fcf3cc9008a0078454f704bc63f9000d6f3e4a91574b83da098fa71e",
+          "also_loose": {
+            "match": "binary",
+            "path": "Texture/TX Props.png"
+          }
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Texture/TX Shadow Plant.png",
+          "kind": "image",
+          "format": "png",
+          "width": 512,
+          "height": 512,
+          "frames": 1,
+          "mode": "RGBA",
+          "alpha": true,
+          "colors": 7,
+          "bytes": 3394,
+          "sha256": "048c9d3b8641d4e190959acd8fefd6998126dfc6409e2def10420d084fa6ebeb",
+          "also_loose": {
+            "match": "binary",
+            "path": "Texture/TX Shadow Plant.png"
+          }
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Texture/TX Shadow.png",
+          "kind": "image",
+          "format": "png",
+          "width": 512,
+          "height": 512,
+          "frames": 1,
+          "mode": "RGBA",
+          "alpha": true,
+          "colors": 19,
+          "bytes": 9106,
+          "sha256": "1370028dc29e75ba7ed8356a513d6c5b8ac300baf714b50cb8b478d263575143",
+          "also_loose": {
+            "match": "binary",
+            "path": "Texture/TX Shadow.png"
+          }
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Texture/TX Struct.png",
+          "kind": "image",
+          "format": "png",
+          "width": 512,
+          "height": 512,
+          "frames": 1,
+          "mode": "RGBA",
+          "alpha": true,
+          "colors": 2055,
+          "bytes": 40561,
+          "sha256": "ef29e2c13d1dc77e2431ee38a9c9a118b420352d3b27c7ac28adbc3224cdb5a8",
+          "also_loose": {
+            "match": "binary",
+            "path": "Texture/TX Struct.png"
+          }
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Texture/TX Tileset Grass.png",
+          "kind": "image",
+          "format": "png",
+          "width": 256,
+          "height": 256,
+          "frames": 1,
+          "mode": "RGBA",
+          "alpha": true,
+          "colors": 60,
+          "bytes": 11016,
+          "sha256": "3afee45fa3ab4f2908114d5caa84fad20df568e276782550d3e9548e4e40a555",
+          "also_loose": {
+            "match": "binary",
+            "path": "Texture/TX Tileset Grass.png"
+          }
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Texture/TX Tileset Stone Ground.png",
+          "kind": "image",
+          "format": "png",
+          "width": 256,
+          "height": 256,
+          "frames": 1,
+          "mode": "RGBA",
+          "alpha": true,
+          "colors": 254,
+          "bytes": 8503,
+          "sha256": "fc5b3817bc03b760bba398d5f356b19cb5d901252d9ce18f97880666b17e7315",
+          "also_loose": {
+            "match": "binary",
+            "path": "Texture/TX Tileset Stone Ground.png"
+          }
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Texture/TX Tileset Wall.png",
+          "kind": "image",
+          "format": "png",
+          "width": 512,
+          "height": 512,
+          "frames": 1,
+          "mode": "RGBA",
+          "alpha": true,
+          "colors": 916,
+          "bytes": 17283,
+          "sha256": "9c32a07a940e23352dd43a92f724480fedf0cd43edd530219d6e29801e9cc2bb",
+          "also_loose": {
+            "match": "binary",
+            "path": "Texture/TX Tileset Wall.png"
+          }
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass.prefab",
+          "kind": "other",
+          "bytes": 34295,
+          "sha256": "fae2f2efe41ff1fbf74677403f64c36a49398da9004fe73593b1e37dcaebdd79"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass 0.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "59b5dce77f55fecb072c574098678954160a8378371b576283469056e2dcfaa4"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass 1.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "a41d3ed4e21f1f4416743ed765412789f8820166dbd2f8b9d060b0feeee0d6de"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass 10.asset",
+          "kind": "other",
+          "bytes": 818,
+          "sha256": "6f25ac46dd4c78034573cb012a23a7b21999ff53bf367f70934bc3b5c80dd0cd"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass 11.asset",
+          "kind": "other",
+          "bytes": 818,
+          "sha256": "c34d4b878987de7a5da2416230fbe5edb5303ea6375977f7be73febbd807fd9e"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass 12.asset",
+          "kind": "other",
+          "bytes": 818,
+          "sha256": "5fb45fbf28b9cd8fbd5c599ffc1aa97c616a16c1e62f418bde7c541d4f293447"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass 13.asset",
+          "kind": "other",
+          "bytes": 818,
+          "sha256": "82c3e0ccd80591cc2f798cf8637b909d02a50ef2ec34d58301e6253c1ac232d3"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass 14.asset",
+          "kind": "other",
+          "bytes": 818,
+          "sha256": "1f655f69126f9ea921a09310e85957d75ae8426fa72797a33149463ce5b3ab99"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass 15.asset",
+          "kind": "other",
+          "bytes": 818,
+          "sha256": "e321c46428a1d4c7bd80dd109c2d4c2cb03a00c2f26b029a86222f5f2bf0270f"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass 2.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "1d8111f8bc87f7420c774e7ab711e533f021fa24c1daafcc15dbf05be54277b9"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass 3.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "645d3b758e12571e88dc18a21dd923dcc4febb8ea4a5819922687def29c69bb8"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass 4.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "d9f1fb8eaac3d30c86d3a7e7c8972ad757b332f24dbeae4ec7294936d2508fb6"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass 5.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "5e6b7dc1fab3cd54e80de83b7f539a20f937d7b409c3626fa666c37a51c854b8"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass 6.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "8760e22ef9dc3bc71fe52aecf811c66283ebc90192566ad8190eb1588521ce21"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass 7.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "3c76542c8e9186374932ccae8896e1434264a8bac847dbc7fff197ec7c6fc65d"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass 8.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "b31bdfe15ded46686bdac8aacacd42bb6c9b6f20d9d8eb93999cbf8271993cad"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass 9.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "4aa9a65c855ad42bb9f4f4f3742734d082b6ecefba242ea3b36ed57da8b13638"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Flower 0.asset",
+          "kind": "other",
+          "bytes": 824,
+          "sha256": "29d1bad3156b8d8ee32ca85023c4382a39f082034aad5b9f73091d3b41f2497c"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Flower 1.asset",
+          "kind": "other",
+          "bytes": 824,
+          "sha256": "e9eb0e813ad67f051eea3f3dfe8686b8aa60ade7faebaa0edd2039d38c0490be"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Flower 10.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "e034ab0d7b44111ee60075210881f69a8c01a01d842e7e5bf64a3977acb7db99"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Flower 11.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "3e48603d244d0c18a00e8900f2dfc38c126791c754c13e46ef1d7194e0d06952"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Flower 12.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "04d5ecf24d31b5263f5473e3f7cac881b2e62749f693fcce2c4f80a2b84b82d4"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Flower 13.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "ce9b4cfa9fea94dbcb10ae30c9a5acf1e852de616299a299c966c524a5369107"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Flower 14.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "a54fabf06f532c58139e1ada40ec3339b56cc22e9d5dcd6d6afb3a2dafe3d536"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Flower 15.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "05d43fd1abe447bf5ccf88f4fcfeb97076e0f8ea38528ee491b4328b5869c467"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Flower 2.asset",
+          "kind": "other",
+          "bytes": 824,
+          "sha256": "4e1f2e4b7eca6d9eada49acedcd02a73e625c5e13e73ffd0ac6157f684efeda4"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Flower 3.asset",
+          "kind": "other",
+          "bytes": 824,
+          "sha256": "e317beb74ae02a1a8db56bd7e10acc1fdab703257f7255b8936e7d7065ccdfa0"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Flower 4.asset",
+          "kind": "other",
+          "bytes": 824,
+          "sha256": "8db879074e9a500b00be90a7fc7bbd4e9c73c190e510a18d2788743d5c759f1b"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Flower 5.asset",
+          "kind": "other",
+          "bytes": 824,
+          "sha256": "180247887cef7ae932c2e179c25c217b055e6dc2925474b4e292e0d6a9df5a4b"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Flower 6.asset",
+          "kind": "other",
+          "bytes": 824,
+          "sha256": "6e3e5a1c6f04107b2e89c243cd564f1afb45784a1310a59884218f02d9d89308"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Flower 7.asset",
+          "kind": "other",
+          "bytes": 824,
+          "sha256": "67980a27c6ef47aba7295a51634c9cccc39a5b7f8d163a763f2e0212eead8642"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Flower 8.asset",
+          "kind": "other",
+          "bytes": 824,
+          "sha256": "2def00fa1f5d766de38042168cf1b93ffb8bee762f5e962b2338678a734bad6a"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Flower 9.asset",
+          "kind": "other",
+          "bytes": 824,
+          "sha256": "f67411266522b3fcf952d46ec8506ba74395995d4f77233be51cac3582687eb2"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Pavement 0.asset",
+          "kind": "other",
+          "bytes": 826,
+          "sha256": "e9b1af3c4140b1ab8b6e515cc76ac4ac0a82c8c28da7ad46005db40c5dc6281b"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Pavement 1.asset",
+          "kind": "other",
+          "bytes": 826,
+          "sha256": "4181c0f617ea64beb43f3a71c91e50a4816e637c19562b8bdfeda6e551ee4aa5"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Pavement 2.asset",
+          "kind": "other",
+          "bytes": 826,
+          "sha256": "443b655dae2e852b7664d24d96d45963f3467c22bcd5625e4431e8c9d097d8d0"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Pavement 3.asset",
+          "kind": "other",
+          "bytes": 826,
+          "sha256": "f5a18f191e298a09ca999102452ad2992a75502e467a39b1ca5102da27aae91d"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Pavement 4.asset",
+          "kind": "other",
+          "bytes": 826,
+          "sha256": "2831514d01401e956bf12ffb3baf00ce09002ad35b6dfd923e0bf43487d75548"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Pavement 5.asset",
+          "kind": "other",
+          "bytes": 826,
+          "sha256": "74ae276b312a484cdd031b8c81bfc86682c49eedfa84ee709261fac7abf3a07f"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Pavement 6.asset",
+          "kind": "other",
+          "bytes": 826,
+          "sha256": "041d965f0415819f1a083d77fa08a256c9f637850bed7f945a8c7fdc4a2c4716"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass Pavement 7.asset",
+          "kind": "other",
+          "bytes": 826,
+          "sha256": "cebcbfa904ece8455eca1befe8fb2eabfd255f4bbe1a9306446a73232a262b01"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_34.asset",
+          "kind": "other",
+          "bytes": 818,
+          "sha256": "8fa76072f9a0d28f67c87aa7601a5f4e874e453f4b75b593a0d542b00488d6c0"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_35.asset",
+          "kind": "other",
+          "bytes": 818,
+          "sha256": "51b5f211d8d43986f27d518e23abe476678c3851fca045afb6da45f414544e6f"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_36.asset",
+          "kind": "other",
+          "bytes": 818,
+          "sha256": "00e30d95019b54a5784bb64828b6ac9f88f41a8b872244270d5abcf289f966ad"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_37.asset",
+          "kind": "other",
+          "bytes": 818,
+          "sha256": "dd82e25d9c6a5f15fa8bbcc6eb7cfeef962cf5067fa9936a0e9217f5c37e1b6a"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_38.asset",
+          "kind": "other",
+          "bytes": 818,
+          "sha256": "1129d2aefb0fe3f0807f33f984d366f42ade11b4d5d89b03588710060369fbec"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_39.asset",
+          "kind": "other",
+          "bytes": 818,
+          "sha256": "309629435b1763941a49d1347916ac8a6ccfb0f660df4ded206aab7007c6058a"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_42.asset",
+          "kind": "other",
+          "bytes": 818,
+          "sha256": "3e0cd40c8f88be526964ccc76577e40e320975badf2fc24171eeb4e0b981db90"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_43.asset",
+          "kind": "other",
+          "bytes": 818,
+          "sha256": "0a3eaff20e1092dff062a5ad53249a6fc9b59bd41d612fcf3c7ea55609bfffec"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_44.asset",
+          "kind": "other",
+          "bytes": 818,
+          "sha256": "2dde23b0b4d7c733abfeec4dcca99fd242b329a094bfe4563c1aaf810c0d8477"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_45.asset",
+          "kind": "other",
+          "bytes": 818,
+          "sha256": "ec0bae5696746bd559a89a0af6d44f6b1f62ebb1999d9a8e15551ec758c16064"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_46.asset",
+          "kind": "other",
+          "bytes": 818,
+          "sha256": "f3ecc0952ea0107b8add76a83d20d529bf0fc671ad255925bdccfde42cfa8e23"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_47.asset",
+          "kind": "other",
+          "bytes": 818,
+          "sha256": "a0a3cf72dc9af8973dbc28f335aa956faec254cdeffbd1c5d52bf1055d9b34b1"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_50.asset",
+          "kind": "other",
+          "bytes": 818,
+          "sha256": "7b457b936d8eab284968e8e7f630cb442ae8a7aca6bd858d2eb5e97ecbd1c897"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_51.asset",
+          "kind": "other",
+          "bytes": 818,
+          "sha256": "ae357394459f289878fb67488108f725f7775787665ffbc40b466db6d969f740"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_52.asset",
+          "kind": "other",
+          "bytes": 818,
+          "sha256": "915bc09fb5c7722529d1296d887f620d60c3673c0fc572f4576afa7bf8f92945"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_53.asset",
+          "kind": "other",
+          "bytes": 818,
+          "sha256": "c14b5b0185d666b9a63e86379c2dc294de9c571f4332086d45be7af612e935cb"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_54.asset",
+          "kind": "other",
+          "bytes": 818,
+          "sha256": "70eb83e1b13ee8fc719c860049824011c7fb1e6cbc1bfa37775fdbbb41ac573c"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_55.asset",
+          "kind": "other",
+          "bytes": 818,
+          "sha256": "73cab51fb62c198beee42004e46aeabb1fef4561d487b676c730d525d8bae1a3"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_58.asset",
+          "kind": "other",
+          "bytes": 818,
+          "sha256": "e9a2a1e7bb67970f173b04829d29161d435e6ac0972b04519969f194a01845e7"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_59.asset",
+          "kind": "other",
+          "bytes": 818,
+          "sha256": "f12346830e176705d0d0cc20bfae8eae698abb5cf6c4b284ae2876efb7a6c393"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_60.asset",
+          "kind": "other",
+          "bytes": 818,
+          "sha256": "90724f32a6ebf4b4c9236b59a8dcbf2249f45086525a5954edf64c44618fcd22"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_61.asset",
+          "kind": "other",
+          "bytes": 818,
+          "sha256": "bb4912c9a10d4a651b05a072d6db058a07bde67c7adc9441d539d828d88c44da"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_62.asset",
+          "kind": "other",
+          "bytes": 818,
+          "sha256": "2d1248d6e849ceaac85965a364baa6a5ce104568098258067cb86fb0cec8bf14"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Grass/TX Tileset Grass_63.asset",
+          "kind": "other",
+          "bytes": 818,
+          "sha256": "b04f58a64a879fa9303340392c38b46d0d4e700bd88db8388b59c2137329e51b"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground.prefab",
+          "kind": "other",
+          "bytes": 29515,
+          "sha256": "074da0ee01890439ba3698cfa5027669284246e4f1fef977985ff28bed7f65f3"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_0.asset",
+          "kind": "other",
+          "bytes": 824,
+          "sha256": "fdf915300f0757e8c08d228fbe1e0550aef13de8d85e1f1bf0de6e785e5a2f9f"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_1.asset",
+          "kind": "other",
+          "bytes": 824,
+          "sha256": "a9e0b74a245a07cd550c161f38154605236db47e3343aaa558d687340a061804"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_10.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "c7aabd425fd5a3baa773d6c6788fc177a39671c784d01dcde7431e0a184ab839"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_11.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "ae8439a1e2ca347d9420a5674ae15f2cc41343803b23aa2bb796ce6385df8d56"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_12.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "19c5cbd0fa71db8b192c332d081b8f2ee43e9f441a7b4038cc0089d382b26c3c"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_13.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "03ed655f238e54199957223e5f004a7565d489f46df8d10987e38a2ac0bbd4e9"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_14.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "7b4b4e94cf891c00d23b794732659c3e498b11d67ba8c71199fb3af1e1ad8de4"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_15.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "30a07c6d54657b93a5ba42240a763cfa2c51e40c1825feba91ae519148b61a3a"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_16.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "5487b0db6030f27ad7b8198a8923f27702b0e255508198556c7c8a2c7723d8c5"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_17.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "142e5fcc281b46cd53d78dffe846f3e1e35cb59c836e12f42e40733433225aea"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_18.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "5696141238392450d6e5fdabc2a075c81fc840b3a65642fe59ef4d4e885f48d5"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_19.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "bfe8dec02fc6d56dd21afb7de29c88b9c532ecb6b856000cdcf4518ef59816f2"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_2.asset",
+          "kind": "other",
+          "bytes": 824,
+          "sha256": "e50eb31ae6da2f5af0ed93e10e62b253e6c79614394972dbb90f5279db1dfdf4"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_20.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "6c4063fa97129973a68e9506aa098d68d47aa00788377a3244b63d17f3c3cf6e"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_21.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "9a55791c39d961d51d344dae537f25db8e678f57f28a7a49759c553ae5580024"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_22.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "cfbae399a02ee669ebace9982336d7655e9b5a692589e57c28af4960535fbde4"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_23.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "67302c48bacd27e4affda56051173420db081b9cdf976592e5a859a06d190f93"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_24.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "eda0f52e64a588db59c7e20d0950cac7c0ed3007cad0f0633ccdee2914603605"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_25.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "e1733e958ec02e7f100c57cca278c3a060c0c4132bb0f120d1fa7bb8939c10f2"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_26.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "5ab72bfa2dc6d51be07b109099abb67be392949df93fcbbbddb6525e810caca9"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_27.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "2e763252c058a3500e80ce8ba6e89c48164fbdf239505c67ca164f4dfea3708a"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_28.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "df344f4791f629f5d8673d1c4ac771e5d3c680fc0b522b3163567e9d80fd598c"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_29.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "69e3500b36abf4686b8e6f0660ae0e2a2d4824ce2d1f5e327e31c62a9467ffe7"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_3.asset",
+          "kind": "other",
+          "bytes": 824,
+          "sha256": "b5f3984a2491f878d0b4bdae95ff55ab0a228ee240aca4608b1a238e7880afa6"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_30.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "5143185d7391743e7a92a754814315ffe975f262c75be67f765a49ac451fd725"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_31.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "15eed1c9f6ec1e105adcddfd5ffa43d391297ea6a875d8821d3255794b7ffcc0"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_32.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "c699c973625e47f46989f0004ee5117a511f790697d6466a0975f57fed95f3ba"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_33.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "16a0f36c3c7824383573249aab0d5adec18b9642d029454e1be5536f97411581"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_34.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "2709497c6e9329d755e75aa8b84ff3522c216b6a4dc3d9b97e0051bc652db6f6"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_35.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "fa1362eddec5a7a9b0469103a4d31818f8b06b1a7c73e7e9577a06c04920b8a4"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_36.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "125a141b3cefb46b3e2fb2d2fcf1f1ee959a667a447358637168946389c39fb9"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_37.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "e060b738fc56e4fe229b8b521dd678ac3425418335076aad78bfe567864c3e06"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_38.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "be7abc722ee5aa17e616a6eefc6923c2efe083064c6c7e88cee1dbccb1df94a3"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_39.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "3c6e0c1225e8ea375a3a4a79ad2d1cf99b73cb1af50f4701379486d0838dd6b2"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_4.asset",
+          "kind": "other",
+          "bytes": 824,
+          "sha256": "7d3b0e69dda5b67df05b911e76a1a3b43918868b40584b8973bdaf75b7af23ca"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_40.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "33e2e3c4f87cb9eea91739857bad5666f3ff83a4dbd4dce073a78c19d9b063ca"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_41.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "ac2302b1218cc22144198bb214a813f770037089bfc5dfac7a0f70b4a9e13963"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_42.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "d5e70ec22347fc542139b675cdeffc2dbcbfe050f861bcd7259be535187eb715"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_43.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "6657960f24fa6fa317413633c6c304689088ca2d13487fdca93be7f3875a6103"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_44.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "649567c475becbcd5e778689164d7e987f2cba9816c1bffe4e59b609abcb6a8f"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_45.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "3be85760d73567e0e4ec025ba3b3ef77c380e8490cf49d53a315570552ca2ff4"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_46.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "2d1be251f6f9ee519814f521a9de9aecaa7f4e4b2276e75b12850321bcb5f32e"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_47.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "37b96c9ae2ddb2f6c4c0ff922e8291b7fedd12115cb6f8cba8803c986ba99ca5"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_48.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "c31925517bef0362b82baeeddb2db095dd06fdb0ab3a2b9d8e0e98a01280942e"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_49.asset",
+          "kind": "other",
+          "bytes": 825,
+          "sha256": "532f8926d1c7f02f545e29d2226f54338e55ca8ab46e9576d229feea9aa10576"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_5.asset",
+          "kind": "other",
+          "bytes": 824,
+          "sha256": "852817440f9b68247a85e4223bf5ff01ff07475da835b80c8420decdacec15c8"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_6.asset",
+          "kind": "other",
+          "bytes": 824,
+          "sha256": "aff53f128642630752dd8a7929a8193437968fc7a0986aa20eae1abe22a0bbb8"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_7.asset",
+          "kind": "other",
+          "bytes": 824,
+          "sha256": "3af5977e33b738d133421dde0816c316f5685bb87fa537b9dabda6fb67ecd5f7"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_8.asset",
+          "kind": "other",
+          "bytes": 824,
+          "sha256": "a10b968b6d422fa839f215fe8245d8d8ee7bf900ee9723a6d8cfdd04996feeb3"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Stone Ground/TX Tileset Stone Ground_9.asset",
+          "kind": "other",
+          "bytes": 824,
+          "sha256": "69f0549c806c463247d5cf94731c8ee50a8ecaef99465035d8656c5e53758e7a"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall.prefab",
+          "kind": "other",
+          "bytes": 34666,
+          "sha256": "d388cba9da42bf63d1e6ebae302b495e917e854ecb1af6c00e5fb37ec30f3734"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Shadow Tileset Wall 1.asset",
+          "kind": "other",
+          "bytes": 823,
+          "sha256": "5a4f2591687648989ba914005d2ad2c01d47a5318d400f38d8cb68827f8c2212"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Shadow Tileset Wall 2.asset",
+          "kind": "other",
+          "bytes": 823,
+          "sha256": "e9347a0c7c0894b6a35b4840b1e8d789e96888051e45d7118efe17a32f1f894d"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Shadow Tileset Wall 3.asset",
+          "kind": "other",
+          "bytes": 823,
+          "sha256": "5d49904bffbfaae8eebef699fbb30afae0a6d83f7daa423fec35da2ef1a62c5f"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Shadow Tileset Wall 4.asset",
+          "kind": "other",
+          "bytes": 823,
+          "sha256": "8bd1be4f1a855e96d4fe3975028a8d0198f9391df474a9343fab94f9d11581e5"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_0.asset",
+          "kind": "other",
+          "bytes": 816,
+          "sha256": "4b8d8ccaa36635a71c3188ab064d123ee6636eaa439204bab8dbc7b7a27a072c"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_1.asset",
+          "kind": "other",
+          "bytes": 816,
+          "sha256": "8513d8e93dbdcad4b5a5559e7eb7bb19f644c66d90f5bcd718733e3d5732ab83"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_10.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "308b9c4b78911d9999921376d953d9ddb1b99129a0c807f8ae16452ad3128dd5"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_11.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "993720c2cf01862b3e7f9809ecd6721f67c123c0825f477e5bf2f4e9db5afdc4"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_12.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "3a0f767598fe40d3905492e60e241b3773d404d49ac795ec34315f66375e4fdd"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_13.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "e786c9e5bbc8b514619d367a18e02467d3ed8562fa2ab223ae69e3c8a7638c46"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_14.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "6d5e6255d61cf7df5c199dd024bba5df41250397060e0559da7a0b135418ffc4"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_15.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "23503d2f349995163da84f7dc7a04e929e1f211c916ac181ed508f84fa8dbd3e"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_16.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "925a09b156f21d01e8ac7c6f997ff241d6cca4a3bf303c0ebfaf17a0c904f80b"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_17.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "924a68b11333ddc861ef23eccbe37567e800dad6c58bbb61cdcf4949e96f5671"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_18.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "e52fd837c3eb50aa18c6ee58c722361076cadb1f4eb0accaebeee652d205d003"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_19.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "2f723c9d59a2e77bfe7c32b78f1075f02d2ca349e9e58c7e16e1235f8f4e9392"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_2.asset",
+          "kind": "other",
+          "bytes": 816,
+          "sha256": "a61653898d88e393cfd1f117e5d2227ab0030d981ab4c70f889042a76b1615b3"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_20.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "79b6c7e1e411a8b3da2d7e7257758ea4f51d28f0562f58ec25777ab41b40ee83"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_21.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "97d524825c749d3dcc4b0c8c78c290388fb33c0707c56edc8acde4e6e8e41c81"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_22.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "df9f201f4d4b35638d2b37bb2a710224fcf95e1b1d9a7bf5ae4770157630a0bb"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_23.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "2c64deb55abd3639020b169da7352ff0d38f02b4a958feaad235dbe4e015d1a6"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_24.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "d27a08c129495506d3e72254089b93ddb728d55397db938137aa1742ffbb6525"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_25.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "da2dfc82d704cf73e40a3da94d695b6f985ef0c83ca98768bbb793463fb4e3a9"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_26.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "e7d523ab0795b627627e6668e02b31dcc13d54f8f379175162f66e8d071bdfbc"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_27.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "ec9cc4c3b9582e51459770365e65c3699126320af764db2320aa70088c1a773a"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_28.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "90122ac8406b1517652982d0853e5dc66ae3e5cf940b47423227fa76924768a6"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_29.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "cda6aefd99387d954f688e673d3b069af8664050d72348d0d7094592ae9e568a"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_3.asset",
+          "kind": "other",
+          "bytes": 816,
+          "sha256": "b9bd056af6cc1fef4ffcc20d76300b26b06ac1943db7cf58ade1d716482a5137"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_30.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "158e64f67c8276e99f87764a39d9a865e0a5cac1e10028d72ce152171cfc311f"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_31.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "20e39137702724136fa6e20a138ec919266e824e6705f704ff19638c1565b49f"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_32.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "9633bf4dffb14afebfb679f0e15b0f9bbfee56281db5ea8885b80c3aa6f30e10"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_33.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "0305c26d6a1af9e02d3cc965e9431c77aa41b33beca961886a9602414fe8ead3"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_34.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "8eca78ed10104a00bcee76373b221876618af08e802bc46939f8189c1eee17a3"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_35.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "3f82d8169370e3a6338516fc6fbe78c8c7393ffea7dc5de39e95ac739a2d882c"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_36.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "e935f71b592159410fc36d80efae814e859b1bc55a0f2b12626cffcd23e2c85b"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_37.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "77feaf45add7794b52a2f6d46215be36b07708e2a2199bc32aa9e7e549ecc822"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_38.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "db5e4dcba0173cefea6b69c3d5482b5fe7387a75e5723d22e22533e4fa487e9e"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_39.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "1bcb0fab92c5c3ee39201b394ce13f0e8e2574a8df670276da3d8d9d4387484b"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_4.asset",
+          "kind": "other",
+          "bytes": 816,
+          "sha256": "0ebcb059fa48d7ea9fb7970dacc8bac3e63785b4e70fb85add1b9423abe3c0b6"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_40.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "d72cda19c6c3cbce2a3efcc663328814b907e7108f3a04933b4b901b28078371"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_41.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "3a804fbfa85efdc6d8134304479f6d58b7f4bd18b6ebaa9701f3860f082bf7a8"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_42.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "87b6c0d67af893d80221ee1f35fa52f3d17c8e83f7c7ca2c1a8227081cb6b6fb"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_43.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "3a497d554268873181912b63a3d1e0b96b12386c568e0cb86aaae01586e8c7a4"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_44.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "9e842dc154cb7f782bbe72ece642ad10eeb008449854ac674201945191a6dd5c"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_45.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "cc4f337577f20ccc97c1a2df075a79bde7f9be60505c873b9c388a7fb10a41c7"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_46.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "a78c9a4f3a5ce25939df106bbb35c5b0e8593551046909c1e3fc89c5093a8eff"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_47.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "d50f5455aafde36b64c5851064f03400decc35838bb37667e146edf710c74a7c"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_48.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "24798aea224cc46c21a8b24f306baad1b897cde0f077ddaf4692466ccd754daa"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_49.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "7f67e1b24d659d398462a0639274e2bbca5b333ffa0aabcd5cd694ee1f96f8c6"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_5.asset",
+          "kind": "other",
+          "bytes": 816,
+          "sha256": "5291224c66171c4cf3ef4f02eac0ea7db6414092619bc1617c7ad1adc1ca516f"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_50.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "03c5df0e2dc99aaa698c65a7fb1e2b7c82a1de6a5b321e94138da603e4adfe51"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_51.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "59addd6e3816ab05b413e6a56603525ddd3637c8ed539f961b24e43fc3b47bf1"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_52.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "238ce6310dc8bd0890cb053e87696172d53a66416b43ca15a69d54f2cc90a7d1"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_53.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "37bf3b31902340caf28eb35989102ac2ece2b4ee1540ec89bb10b086dca5a854"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_54.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "35dbad2826be9c04e0cda5797a54d5dcc6325a5e58fafeafdd90f649d22b441c"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_55.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "53737b17de572739c6bf675796d6af15e37610c17c6d7c89ed1bf25e07ff38dc"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_56.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "6c4ea351e7c534118ec111198477c8ae161df3ddf542d168087986d007f72376"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_57.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "ce239dc224af3ff527154d424935ceeaec2e9604dc83e55050727aa171f91f89"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_58.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "1d91cad856d2109f2972f1de7645d59e607e8cd7fb6f4c52ba274e252f3ff436"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_59.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "ee202aa898a74b56432689118ee11ff04dc1a9489c6c24f780041a0cc71faf7e"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_6.asset",
+          "kind": "other",
+          "bytes": 816,
+          "sha256": "ce297b0f44ab72e781349fbd3143b5e50de2a71fac2ee5ebfd44eb35b4781198"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_60.asset",
+          "kind": "other",
+          "bytes": 817,
+          "sha256": "54ec0051bd016fa98f65132d47db0aba4b51cb609553ed36d7569652904d1fda"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_7.asset",
+          "kind": "other",
+          "bytes": 816,
+          "sha256": "bfa8ab3ca6bd653b17961ddaece983fe29526bea36a051ca84f070c01baabecc"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_8.asset",
+          "kind": "other",
+          "bytes": 816,
+          "sha256": "cee380cb4af9232d2b14c3de8bfddc7158bf745e29d03a382fbb88439730d271"
+        },
+        {
+          "name": "Assets/Cainos/Pixel Art Top Down - Basic/Tile Palette/TP Wall/TX Tileset Wall_9.asset",
+          "kind": "other",
+          "bytes": 816,
+          "sha256": "519a904dba2039f9d6c3acec4078cae8b392474372c55e1ac75976290071d173"
+        },
+        {
+          "name": "ProjectSettings/AudioManager.asset",
+          "kind": "other",
+          "bytes": 377,
+          "sha256": "45e76b4538f1b87ac361bc9bbee72ce03054eda961248334af7cb3996199ff82"
+        },
+        {
+          "name": "ProjectSettings/ClusterInputManager.asset",
+          "kind": "other",
+          "bytes": 120,
+          "sha256": "06a192320121e445dcff1ae8ddad2a948ff671ca134603c043d9f4e920427ea9"
+        },
+        {
+          "name": "ProjectSettings/DynamicsManager.asset",
+          "kind": "other",
+          "bytes": 1193,
+          "sha256": "370a35bb701e3ce17f336d2fb19126e4a5a6dd2f5781f01a557a9bb62da6f324"
+        },
+        {
+          "name": "ProjectSettings/EditorBuildSettings.asset",
+          "kind": "other",
+          "bytes": 168,
+          "sha256": "65f012cb8f5697059abd088f540367a11927a57f0d4acffde2b9e1ed68eb4966"
+        },
+        {
+          "name": "ProjectSettings/EditorSettings.asset",
+          "kind": "other",
+          "bytes": 643,
+          "sha256": "d3aea39a4d3a57a6af67d37960a06ae1019b2196a3e2af04f7cd3b9ac6887b2b"
+        },
+        {
+          "name": "ProjectSettings/GraphicsSettings.asset",
+          "kind": "other",
+          "bytes": 2305,
+          "sha256": "639ffb0309b2d5ded9e0ce61c0d77b68cd8b86b2eace7d2d50ec2e1bb3ed5373"
+        },
+        {
+          "name": "ProjectSettings/InputManager.asset",
+          "kind": "other",
+          "bytes": 10242,
+          "sha256": "d9d4b6157b5b83e4313b220a8b946bf4a45baa37513296ae4b28018790407edb"
+        },
+        {
+          "name": "ProjectSettings/MemorySettings.asset",
+          "kind": "other",
+          "bytes": 1227,
+          "sha256": "a660cb9890d880df92f3b80fa40723f183cc5ef2cb3ecc850b366191f05834c7"
+        },
+        {
+          "name": "ProjectSettings/NavMeshAreas.asset",
+          "kind": "other",
+          "bytes": 1399,
+          "sha256": "deca65f3094943a1af148cf64fd6c0deb503219d12de0e172b7f948d07a8e6a8"
+        },
+        {
+          "name": "ProjectSettings/Physics2DSettings.asset",
+          "kind": "other",
+          "bytes": 2084,
+          "sha256": "12d00f2d319ac55bacc471e0d06a7b79bedb1197986541c203dbc1a141d5f599"
+        },
+        {
+          "name": "ProjectSettings/PresetManager.asset",
+          "kind": "other",
+          "bytes": 355,
+          "sha256": "10886c83ac877747083ae069559dee7e9f811d85c92638952cca91eeeb711142"
+        },
+        {
+          "name": "ProjectSettings/ProjectSettings.asset",
+          "kind": "other",
+          "bytes": 23436,
+          "sha256": "087852fd8277f6d17c4fca13a2903d1137e9bb538bda9a48502f2b1f845777d2"
+        },
+        {
+          "name": "ProjectSettings/QualitySettings.asset",
+          "kind": "other",
+          "bytes": 6936,
+          "sha256": "fdd51ee53503298abab31cf153a2c760b16ea78c207b2ed1b5b0adf4df9c7b00"
+        },
+        {
+          "name": "ProjectSettings/TagManager.asset",
+          "kind": "other",
+          "bytes": 622,
+          "sha256": "07728f47008774158204e1ffdc0c771f4f7f43305875d43156358a02d7e4f9d5"
+        },
+        {
+          "name": "ProjectSettings/TimeManager.asset",
+          "kind": "other",
+          "bytes": 204,
+          "sha256": "79fbaabcbba6279220c6ab0009ed22997d6fd877dcc569f3fa30fb36e9af59f0"
+        },
+        {
+          "name": "ProjectSettings/UnityConnectSettings.asset",
+          "kind": "other",
+          "bytes": 887,
+          "sha256": "4e74085e53160ed0f1210799e8ce72574bace55e4454678007f73f6b2bbb913d"
+        },
+        {
+          "name": "ProjectSettings/VersionControlSettings.asset",
+          "kind": "other",
+          "bytes": 196,
+          "sha256": "b693342eb84fb0378d21cd2a4557d900777709ad00c2ff5041c2d8451b6da246"
+        },
+        {
+          "name": "ProjectSettings/VFXManager.asset",
+          "kind": "other",
+          "bytes": 284,
+          "sha256": "812e070790ddf2aeeea3e83cbdfeb5b51ee434a8e73daedb30a345eb5f119caa"
+        }
+      ]
+    }
+  ]
+}

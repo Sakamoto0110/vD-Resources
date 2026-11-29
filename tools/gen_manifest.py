@@ -26,6 +26,13 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW_DIR = "raw"
+# A pack is a third-party bundle of hundreds or thousands of sprites that
+# nobody curated one by one. Making an item of each would mean 1410 rows and
+# 112 filename collisions -- `idle.png` appears nineteen times across one
+# library -- so the scanner stops at the pack folder and reads the inventory
+# the pack carries. Inside, a sprite is addressed by path and section.
+PACKS_DIR = "packs"
+PACKS_KEY = "packs"
 # Large artifacts are declared, not stored: a source is a row with a URL and a
 # hash and no file in the repo. `vdr fetch` materialises it into a cache that
 # git never sees, which is why this block has to survive a rescan untouched.
@@ -36,7 +43,7 @@ SOURCES_KEY = "sources"
 # Declaring them turns that from silent into noticed.
 LAYOUT_KEY = "layout"
 # Meta folders, not asset categories -- they must never reach the manifest.
-SKIP_DIRS = {".git", "tools", "templates", "__pycache__", RAW_DIR}
+SKIP_DIRS = {".git", "tools", "templates", "__pycache__", RAW_DIR, PACKS_DIR}
 SKIP_FILES = {"manifest.json", "MANIFEST.md", "README.md", "AGENTS.md", "CLAUDE.md"}
 IMAGE_EXT = {".png", ".ico", ".jpg", ".jpeg", ".webp", ".gif", ".bmp"}
 
@@ -192,6 +199,58 @@ def scan_categories():
     return cats
 
 
+INVENTORY = "inventory.json"
+
+
+def scan_packs():
+    """One entry per folder under packs/, measured from the inventory it carries.
+
+    The inventory is the pack's own index -- per-sprite path, size, dimensions
+    and two hashes -- written by whoever assembled the pack. Reading it instead
+    of walking the files is what makes a 1031-sprite bundle cost one row and
+    one stat call rather than 1031 of each.
+    """
+    out = []
+    base = os.path.join(ROOT, PACKS_DIR)
+    if not os.path.isdir(base):
+        return out
+    for entry in sorted(os.listdir(base)):
+        folder = os.path.join(base, entry)
+        if not os.path.isdir(folder) or entry.startswith("."):
+            continue
+        info = {"path": rel(folder), "inventory": None}
+        inv_abs = os.path.join(folder, INVENTORY)
+        if not os.path.exists(inv_abs):
+            info["error"] = "no %s in this pack, so nothing measures it" % INVENTORY
+            out.append(info)
+            continue
+        try:
+            with open(inv_abs, encoding="utf-8") as fh:
+                inv = json.load(fh)
+        except (OSError, ValueError) as exc:
+            info["error"] = "%s: %s" % (type(exc).__name__, exc)
+            out.append(info)
+            continue
+
+        totals = inv.get("totals", {})
+        info["inventory"] = rel(inv_abs)
+        info["inventory_sha256"] = sha256_file(inv_abs)
+        info["sprites"] = totals.get("sprites", len(inv.get("sprites", [])))
+        info["by_format"] = totals.get("by_format", {})
+        info["animated"] = totals.get("animated", 0)
+        info["bytes"] = totals.get("bytes", 0)
+        info["folders"] = totals.get("folders", 0)
+        # Sections are the pack's own top level, the unit a project pulls.
+        seen = []
+        for s in inv.get("sprites", []):
+            head = s.get("path", "").replace("\\", "/").split("/")[0]
+            if head and "." not in head and head not in seen:
+                seen.append(head)
+        info["sections"] = sorted(seen)
+        out.append(info)
+    return out
+
+
 def scan_raw():
     out = []
     base = os.path.join(ROOT, RAW_DIR)
@@ -223,8 +282,11 @@ def load_previous():
     cat_desc = {k: v.get("description", "")
                 for k, v in prev.get("categories", {}).items()}
     cat_desc[RAW_DIR] = prev.get("raw", {}).get("description", "")
+    cat_desc[PACKS_DIR] = prev.get(PACKS_KEY, {}).get("description", "")
     # Sources and layout are the parts a rescan cannot recover: there is no
     # file on disk to measure, only the declaration. Carry them verbatim.
+    for item in prev.get(PACKS_KEY, {}).get("items", []):
+        by_path[item["path"]] = item
     return by_path, cat_desc, prev.get(SOURCES_KEY, {}), prev.get(LAYOUT_KEY, {})
 
 
@@ -236,14 +298,18 @@ def merge(item, prev_by_path, aliased=True):
         if f in old:
             merged[f] = old[f]
 
-    if aliased:
+    if aliased is True:
         # The filename is always an alias, and always the first one. Raw files
         # get none: nothing addresses them by name, they exist for provenance.
         filename = os.path.basename(item["path"])
         extra = [a for a in merged.get("aliases", []) if a != filename]
         merged["aliases"] = [filename] + extra
-    else:
+    elif aliased is False:
         merged.pop("aliases", None)
+    # aliased is None: keep whatever a human wrote. A pack is addressable but
+    # its folder name is a vendor's, not a curated one -- `MegaPackPaid` is no
+    # alias -- so the name is given by hand and there is nothing to fall back
+    # on if it is dropped.
 
     merged.setdefault("title", os.path.splitext(os.path.basename(item["path"]))[0])
     merged.setdefault("description", "TODO")
@@ -255,13 +321,26 @@ def merge(item, prev_by_path, aliased=True):
 
 
 def alias_index(doc):
-    """alias -> path, for every curated file."""
+    """alias -> path, for every curated file and every pack."""
     idx = {}
     for cat in doc["categories"].values():
         for item in cat["items"]:
             for a in item.get("aliases", []):
                 idx.setdefault(a, []).append(item["path"])
+    for item in pack_items_of(doc):
+        for a in item.get("aliases", []):
+            idx.setdefault(a, []).append(item["path"])
     return idx
+
+
+def alias_or_name(item):
+    """A pack's short alias, else its folder name."""
+    aliases = item.get("aliases") or []
+    return sorted(aliases, key=len)[0] if aliases else os.path.basename(item["path"])
+
+
+def pack_items_of(doc):
+    return list(doc.get(PACKS_KEY, {}).get("items", []))
 
 
 def source_items(doc):
@@ -388,6 +467,31 @@ def validate_layout(doc):
             for name, n in sorted(category_dirs().items()) if name not in declared]
 
 
+def validate_packs(doc):
+    """A pack must be measurable and addressable.
+
+    Its inventory is the only measurement there is -- nothing walks a thousand
+    files to check -- so a pack without one is a folder the store cannot
+    describe. And a pack's folder name is the vendor's, never an alias, so
+    without a hand-given one there is no way to ask for it at all.
+    """
+    errors = []
+    for item in pack_items_of(doc):
+        if item.get("error"):
+            errors.append("%s: %s" % (item["path"], item["error"]))
+            continue
+        if not item.get("aliases"):
+            errors.append("%s has no alias -- a pack folder name is the "
+                          "vendor's, so nothing can address it until you give "
+                          "it one in manifest.json" % item["path"])
+        if not item.get("license"):
+            errors.append("%s records no license. A third-party pack without "
+                          "its terms written down is one nobody can tell is "
+                          "safe to ship -- put them in `license`, and the text "
+                          "in `license_file` when there is one" % item["path"])
+    return errors
+
+
 def validate_unique_content(doc):
     """The same bytes must not be curated twice.
 
@@ -438,7 +542,8 @@ def validate_refs(doc):
 
 def validate(doc):
     """Everything that must hold before either manifest is written."""
-    return validate_aliases(doc) + validate_refs(doc) + validate_unique_content(doc)
+    return (validate_aliases(doc) + validate_refs(doc)
+            + validate_unique_content(doc) + validate_packs(doc))
 
 
 # --------------------------------------------------------------------------- #
@@ -527,6 +632,33 @@ def render_md(doc):
             where = " · ".join("`%s/` %d" % (k, v) for k, v in sorted(spread.items()))
             L.append("| `%s` | [`%s`](%s) | %d | %s |"
                      % (set_name(doc, src), os.path.basename(src), src, len(members), where))
+        L.append("")
+
+    packs = pack_items_of(doc)
+    if packs:
+        L.append("## Packs")
+        L.append("")
+        L.append("Third-party bundles, held whole. Nobody curated these file by file -- one "
+                 "library alone repeats `idle.png` nineteen times -- so a pack is one row here "
+                 "and its own `inventory.json` carries the per-sprite detail. Inside, a sprite "
+                 "is addressed by section and path, not by a global alias.")
+        L.append("")
+        L.append("| Pack | Sprites | Formats | Sections | Size | Licence |")
+        L.append("|---|---|---|---|---|---|")
+        for p_ in packs:
+            fmt = " · ".join("%s %d" % (k, v)
+                             for k, v in sorted((p_.get("by_format") or {}).items()))
+            secs = len(p_.get("sections") or [])
+            lic = p_.get("license") or "**not recorded**"
+            if p_.get("license_file"):
+                lic += " ([text](%s))" % p_["license_file"]
+            L.append("| [`%s`](%s) | %s | %s | %s | %s | %s |"
+                     % (alias_or_name(p_), p_["path"], p_.get("sprites", "?"), fmt or "—",
+                        secs or "—", fmt_bytes(p_.get("bytes", 0)), lic))
+        L.append("")
+        for p_ in packs:
+            if p_.get("description"):
+                L.append("- **%s** -- %s" % (alias_or_name(p_), p_["description"]))
         L.append("")
 
     idx = alias_index(doc)
@@ -675,6 +807,9 @@ def build():
             "items": [merge(i, prev_by_path) for i in scanned[name]],
         }
     raw_items = [merge(i, prev_by_path, aliased=False) for i in scan_raw()]
+    # A pack answers to an alias like any addressable thing, but its alias
+    # is hand-given: there is no single filename to fall back on.
+    pack_items = [merge(i, prev_by_path, aliased=None) for i in scan_packs()]
 
     doc = {
         "schema_version": 1,
@@ -691,10 +826,15 @@ def build():
         LAYOUT_KEY: {
             "categories": sorted(prev_layout.get("categories", [])),
         },
+        PACKS_KEY: {
+            "description": prev_cat_desc.get(PACKS_DIR, ""),
+            "items": pack_items,
+        },
     }
 
     seen = ({i["path"] for c in categories.values() for i in c["items"]}
-            | {i["path"] for i in raw_items})
+            | {i["path"] for i in raw_items}
+            | {i["path"] for i in pack_items})
     gone = sorted(set(prev_by_path) - seen)
     return doc, gone
 

@@ -31,3 +31,8 @@
 
 # SVG is text and worth diffing.
 *.svg text eol=lf
+
+# A pack is held verbatim. Git must not rewrite a vendor's line endings inside
+# one: the folder is meant to be the bytes that arrived, and its inventory.json
+# hashes them.
+packs/** -text

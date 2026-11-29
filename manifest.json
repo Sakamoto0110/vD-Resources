@@ -3697,5 +3697,97 @@
       "vectors",
       "windows_icons"
     ]
+  },
+  "packs": {
+    "description": "Third-party bundles, held whole rather than curated file by file. One library here repeats `idle.png` nineteen times, so giving each sprite a global alias is not possible and not wanted: a pack is one entry, its own `inventory.json` carries the per-sprite detail (path, size, dimensions, frames, and both a byte and a pixel hash), and a sprite inside is reached by section and path. Every pack must say what its terms are -- `unknown` is an acceptable answer, silence is not.",
+    "items": [
+      {
+        "path": "packs/megapack",
+        "aliases": [
+          "megapack"
+        ],
+        "title": "megapack",
+        "description": "The ToffeeCraft mega bundle: five sections -- AnimalPack (461), CatMegaBundle (203), EnvironmentPack (179), BONUS (170) and UI Bundle (18). Mostly PNG, with 20 animated GIFs and 14 .aseprite sources. The paid one, and the only pack here whose terms are tied to a specific purchase.",
+        "tags": [
+          "sprite",
+          "pack",
+          "animals",
+          "cat",
+          "ui",
+          "environment"
+        ],
+        "license": "Commercial — 'MEGA BUNDLE Forest, Cat, Ui user interface, Animals' by ToffeeCraft, purchased 2026-11-13. Vendor terms not captured: check the product page before redistributing this folder or shipping the art.",
+        "inventory": "packs/megapack/inventory.json",
+        "inventory_sha256": "1742b1895a8d706f3f11ca70ff1166d88cf50f04188d0cdeda3ece3e237d3163",
+        "sprites": 1031,
+        "by_format": {
+          "aseprite": 14,
+          "gif": 20,
+          "png": 997
+        },
+        "animated": 21,
+        "bytes": 8249212,
+        "folders": 201,
+        "sections": [
+          "MegaPackPaid"
+        ]
+      },
+      {
+        "path": "packs/sprites-free",
+        "aliases": [
+          "sprites-free"
+        ],
+        "title": "sprites-free",
+        "description": "A collection of free sprite packs gathered from several authors: the Monster Pack series, PixelHorse, Canines, Golem, and about twenty more, each in its own folder. 320 PNG, 44 animated GIF, 3 .aseprite. Because the authors differ, so do the terms -- check the subfolder before shipping anything from here.",
+        "tags": [
+          "sprite",
+          "pack",
+          "monsters",
+          "free"
+        ],
+        "license": "Mixed and unrecorded — separately authored free packs (Monster Pack series, PixelHorse, Canines, and others), each under its own terms, none of which shipped a licence file. Treat per subfolder; this is not one grant.",
+        "inventory": "packs/sprites-free/inventory.json",
+        "inventory_sha256": "b0f9fc45e686598c82320d2b9bfd8f2d987472474826331c167711aa9d7df32a",
+        "sprites": 367,
+        "by_format": {
+          "aseprite": 3,
+          "gif": 44,
+          "png": 320
+        },
+        "animated": 47,
+        "bytes": 14176075,
+        "folders": 68,
+        "sections": [
+          "Sprites"
+        ]
+      },
+      {
+        "path": "packs/topdown-basic",
+        "aliases": [
+          "topdown-basic"
+        ],
+        "title": "topdown-basic",
+        "description": "Cainos' top-down starter tileset: eleven 512x512 texture sheets under `Texture/` plus a scene overview. The only pack here that is tiles rather than characters.",
+        "tags": [
+          "sprite",
+          "pack",
+          "topdown",
+          "tileset"
+        ],
+        "license": "Unknown — Cainos 'Pixel Art Top Down - Basic' v1.2.3, obtained free; vendor terms not captured (docs.cainos.net/pixel-art-top-down-basic)",
+        "inventory": "packs/topdown-basic/inventory.json",
+        "inventory_sha256": "e70f0351992bc54fbea37a956e27a000cbae2f004a859b9a51d72d2a1694a6f4",
+        "sprites": 12,
+        "by_format": {
+          "png": 12
+        },
+        "animated": 0,
+        "bytes": 2633323,
+        "folders": 3,
+        "sections": [
+          "Texture"
+        ]
+      }
+    ]
   }
 }

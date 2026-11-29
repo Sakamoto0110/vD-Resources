@@ -60,6 +60,8 @@ folder on `PATH`; `vdr.cmd` (Windows) and `vdr` (sh) both forward to
 | `vdr list [category]` | what is in the store |
 | `vdr tags` | every tag, with counts |
 | `vdr sets [--members]` | files that came from one source and belong together |
+| `vdr pack <folder> <alias>` | bring a third-party bundle in whole, as one entry |
+| `vdr packs [--sections]` | the bundles held whole, with their terms |
 | `vdr add <file> [type] [tags]` | copy in, curate, tag, register |
 | `vdr addset <folder> <type> [tags]` | register a whole generated set at once |
 | `vdr reg <file> <alias>` | attach another alias |
@@ -132,6 +134,29 @@ says so. `vdr status --check` is the one to hang off a shell prompt or a
 pre-flight check — note it answers a different question from `vdr sync --check`,
 which compares the manifests against the files on disk and says nothing about
 git.
+
+### Packs — bundles held whole
+
+A third-party bundle is one entry, not one per file. The three here hold 1410
+sprites between them, and that is exactly why: `idle.png` occurs nineteen times
+across them, so the store's rule that a filename is a globally unique alias
+cannot survive contact with them — and 1410 rows would take `MANIFEST.md` to
+roughly 0.8 MB, past the 512 KB where GitHub stops rendering markdown.
+
+Held as packs instead, those 1410 sprites cost **three rows, 57 KB of manifest,
+and no scan time at all**: the pack's own `inventory.json` is the measurement,
+so a rescan stats one file per pack rather than walking a thousand.
+
+```bash
+vdr pack ./SomeBundle somepack "[sprite,pack]" --license "..."
+vdr packs --sections
+```
+
+`--license` is required and `unknown` is a fine answer; silence is not, and a
+pack without it fails validation. Record the vendor, the product and the date —
+never the buyer's e-mail or account, which would otherwise live in every clone.
+A receipt proves a purchase, not a grant: if the terms were not captured, say
+that instead of guessing.
 
 ### Declared categories
 
