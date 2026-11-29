@@ -68,6 +68,50 @@ Sketch:
 Recording which layer produced each tag lets Phase 1 and 2 be re-run without
 touching what a human decided in Phase 3.
 
+## Rule: ambiguity is recorded, never guessed
+
+Decided by the owner: **when a tag is ambiguous, the sweep records the question
+and the owner decides.** Nothing ambiguous is resolved by guessing, at any
+phase.
+
+What counts as ambiguous:
+
+- **Normalisation**: a token that could map more than one way. `collor` is
+  probably *color*; `pochi` and `mochi` are character names, not words; a
+  plural might be a proper noun.
+- **Strips**: `width = k·height` but no animation verb in the name, or a frame
+  taller than 64 — could be animation, could be a tileset or a row of props.
+- **Semantics**: the contact sheet does not settle it — top-down or side-view,
+  enemy or neutral animal, prop or tile.
+- **Vocabulary**: a term with no entry in `vocabulary.json` that is close to
+  one that has (`death` next to `die`).
+
+How it is recorded:
+
+- In the folder's entry in `tags.json`, as `questions`: what is uncertain, the
+  candidates, and the evidence (the token, the dimensions, the folder).
+- The tag in question is **left off** until decided — never written
+  provisionally, because a provisional tag gets copied out and used.
+- A folder with an open question **does not count as covered** in the coverage
+  report, so a resumed sweep comes back to it.
+- `vdr` prints every open question across all packs in one place, grouped by
+  kind, so the owner answers them in a batch rather than one per run.
+
+**A decision is written back where it applies everywhere** — into the
+normalisation table or `vocabulary.json`, not only into the one folder that
+raised it. `collor → color` answered once is answered for every pack, present
+and future. The same question is never asked twice.
+
+```json
+"AnimalPack/Bear/Grizzly": {
+  "tags": ["animal", "bear", "grizzly", "character"],
+  "questions": [
+    {"kind": "semantic", "ask": "top-down or side-view?",
+     "candidates": ["top-down", "side-view"], "evidence": "contact sheet, frame 1"}
+  ]
+}
+```
+
 ## Phases
 
 ### Phase 1 — Mechanical tags (code; deterministic; re-runnable)
@@ -108,7 +152,10 @@ side-view.
 - [ ] `packs/vocabulary.json`: allowed tags with their synonyms, so `die`,
       `death` and `dead` cannot all appear.
 - [ ] Validation refuses a tag outside the vocabulary.
-- [ ] Human review of each pack's semantic layer before it is committed.
+- [ ] Review is **answering the open questions**, not re-reading every tag:
+      the unambiguous ones went in on evidence, the rest are waiting as
+      questions. Each answer goes into the normalisation table or the
+      vocabulary, so it holds for every pack.
 
 ### Phase 5 — Wire into vdr
 
@@ -120,8 +167,10 @@ side-view.
 - [ ] `vdr tags` includes pack tags, marked as such.
 - [ ] Validation: every path in a `tags.json` exists in that pack's inventory;
       every tag is in the vocabulary.
-- [ ] Coverage report: leaf folders with no semantic tag yet. This is what a
-      resumed sweep starts from.
+- [ ] Coverage report: leaf folders with no semantic tag yet, or with an open
+      question. This is what a resumed sweep starts from.
+- [ ] `vdr questions` (or a flag on an existing command): every open question
+      across all packs, grouped by kind, for answering in one sitting.
 
 ## Execution
 
@@ -142,14 +191,18 @@ Order:
 Phases 1, 2 and 5 are code and fit one round. Phase 3 is the vision calls.
 Phase 4 is the owner's review time.
 
-## Open decisions
+## Decisions
 
-- [ ] **Tag language.** Recommendation: English — the vendors' names and every
-      tag already in the store are English.
-- [ ] **Strip false positives.** The detector will flag some tilesets; review
-      catches them. Acceptable?
+- [x] **Tag language: English.** Decided by the owner, 2026-11-29. Matches the
+      vendors' names and every tag already in the store.
+- [x] **Ambiguity: recorded, owner decides.** Decided by the owner, 2026-11-29.
+      See "Rule: ambiguity is recorded, never guessed" above.
+- [x] **Strip false positives** — settled by the ambiguity rule rather than
+      decided separately: a strip without an animation verb, or with tall
+      frames, is a question, not a tag. *(Inferred from the rule above; the
+      owner can overrule.)*
 - [ ] **Semantic depth.** Only *what it is* and *perspective*, or also style and
-      palette?
+      palette? Still open.
 
 ## Out of scope here
 
