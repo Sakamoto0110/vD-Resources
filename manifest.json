@@ -3726,6 +3726,8 @@
           "png": 997
         },
         "animated": 21,
+        "frames": 1493,
+        "max_frames": 55,
         "bytes": 8249212,
         "folders": 201,
         "section_root": "MegaPackPaid",
@@ -3761,6 +3763,8 @@
           "png": 320
         },
         "animated": 47,
+        "frames": 2601,
+        "max_frames": 416,
         "bytes": 14176075,
         "folders": 68,
         "section_root": "Sprites",
@@ -3815,6 +3819,8 @@
           "png": 12
         },
         "animated": 0,
+        "frames": 12,
+        "max_frames": 1,
         "bytes": 2633323,
         "folders": 3,
         "section_root": "",

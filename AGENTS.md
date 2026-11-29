@@ -212,6 +212,7 @@ and 1410 rows would push `MANIFEST.md` past the size GitHub still renders.
 ```bash
 vdr packs                       # every pack, with counts, formats and terms
 vdr packs --sections            # and the section names
+vdr packs --animated            # which sprites move, and in how many frames
 vdr get megapack --abs          # the pack folder
 ```
 

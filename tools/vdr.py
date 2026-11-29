@@ -1762,13 +1762,44 @@ def cmd_packs(args):
         print("  at       %s" % p["path"])
         print("  formats  %s" % "  ".join("%s %d" % kv for kv in
                                           sorted((p.get("by_format") or {}).items())))
+        anim = p.get("animated") or 0
+        if anim:
+            print("  animated %d of %s, %s frames in total, longest %d"
+                  % (anim, p.get("sprites", "?"), p.get("frames", "?"),
+                     p.get("max_frames", 0)))
+        else:
+            print("  animated none")
         print("  licence  %s" % (p.get("license") or "NOT RECORDED"))
         secs = p.get("sections") or []
         if secs:
             print("  sections %s" % ("  ".join(secs) if args.sections
                                      else gen.plural(len(secs), "section")))
+        if args.animated and anim:
+            for path, n, fmt in animated_sprites(p):
+                print("    %4d frames  %-8s %s" % (n, fmt, path))
         print()
     return 0
+
+
+def animated_sprites(pack):
+    """(path, frames, format) for the moving ones, read from the pack's index.
+
+    Per-sprite rows stay out of the manifest -- that is the point of holding a
+    pack whole -- so this reads the inventory the pack carries, on demand.
+    """
+    inv_rel = pack.get("inventory")
+    if not inv_rel:
+        return []
+    try:
+        with open(os.path.join(ROOT, inv_rel.replace("/", os.sep)),
+                  encoding="utf-8") as fh:
+            inv = json.load(fh)
+    except (OSError, ValueError) as exc:
+        print("vdr: cannot read %s: %s" % (inv_rel, exc), file=sys.stderr)
+        return []
+    rows = [(s.get("path", "?"), s.get("frames") or 1, s.get("format", "?"))
+            for s in inv.get("sprites", []) if (s.get("frames") or 1) > 1]
+    return sorted(rows, key=lambda r: (-r[1], r[0]))
 
 
 def cmd_fetch(args):
@@ -2010,6 +2041,8 @@ def build_parser():
 
     p = sub.add_parser("packs", help="the third-party bundles held whole")
     p.add_argument("--sections", action="store_true", help="name every section")
+    p.add_argument("--animated", action="store_true",
+                   help="list the moving sprites and their frame counts")
     p.set_defaults(fn=cmd_packs)
 
     p = sub.add_parser("untrack", help="drop a source declaration (the file was never here)")

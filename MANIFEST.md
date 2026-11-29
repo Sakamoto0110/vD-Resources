@@ -34,11 +34,11 @@ Files that came from one source and belong together. A set spans categories by n
 
 Third-party bundles, held whole. Nobody curated these file by file -- one library alone repeats `idle.png` nineteen times -- so a pack is one row here and its own `inventory.json` carries the per-sprite detail. Inside, a sprite is addressed by section and path, not by a global alias.
 
-| Pack | Sprites | Formats | Sections | Size | Licence |
-|---|---|---|---|---|---|
-| [`megapack`](packs/megapack) | 1031 | aseprite 14 · gif 20 · png 997 | 5 | 7.9 MB | Commercial — 'MEGA BUNDLE Forest, Cat, Ui user interface, Animals' by ToffeeCraft, purchased 2026-11-13. Vendor terms not captured: check the product page before redistributing this folder or shipping the art. |
-| [`sprites-free`](packs/sprites-free) | 367 | aseprite 3 · gif 44 · png 320 | 26 | 13.5 MB | Mixed and unrecorded — separately authored free packs (Monster Pack series, PixelHorse, Canines, and others), each under its own terms, none of which shipped a licence file. Treat per subfolder; this is not one grant. |
-| [`topdown-basic`](packs/topdown-basic) | 12 | png 12 | 1 | 2.5 MB | Unknown — Cainos 'Pixel Art Top Down - Basic' v1.2.3, obtained free; vendor terms not captured (docs.cainos.net/pixel-art-top-down-basic) |
+| Pack | Sprites | Animated | Formats | Sections | Size | Licence |
+|---|---|---|---|---|---|---|
+| [`megapack`](packs/megapack) | 1031 | 21, 1493 frames (longest 55) | aseprite 14 · gif 20 · png 997 | 5 | 7.9 MB | Commercial — 'MEGA BUNDLE Forest, Cat, Ui user interface, Animals' by ToffeeCraft, purchased 2026-11-13. Vendor terms not captured: check the product page before redistributing this folder or shipping the art. |
+| [`sprites-free`](packs/sprites-free) | 367 | 47, 2601 frames (longest 416) | aseprite 3 · gif 44 · png 320 | 26 | 13.5 MB | Mixed and unrecorded — separately authored free packs (Monster Pack series, PixelHorse, Canines, and others), each under its own terms, none of which shipped a licence file. Treat per subfolder; this is not one grant. |
+| [`topdown-basic`](packs/topdown-basic) | 12 | — | png 12 | 1 | 2.5 MB | Unknown — Cainos 'Pixel Art Top Down - Basic' v1.2.3, obtained free; vendor terms not captured (docs.cainos.net/pixel-art-top-down-basic) |
 
 - **megapack** -- The ToffeeCraft mega bundle: five sections -- AnimalPack (461), CatMegaBundle (203), EnvironmentPack (179), BONUS (170) and UI Bundle (18). Mostly PNG, with 20 animated GIFs and 14 .aseprite sources. The paid one, and the only pack here whose terms are tied to a specific purchase.
 - **sprites-free** -- A collection of free sprite packs gathered from several authors: the Monster Pack series, PixelHorse, Canines, Golem, and about twenty more, each in its own folder. 320 PNG, 44 animated GIF, 3 .aseprite. Because the authors differ, so do the terms -- check the subfolder before shipping anything from here.

@@ -238,6 +238,12 @@ def scan_packs():
         info["sprites"] = totals.get("sprites", len(inv.get("sprites", [])))
         info["by_format"] = totals.get("by_format", {})
         info["animated"] = totals.get("animated", 0)
+        # Frame counts live per sprite in the inventory; the pack row carries
+        # the two numbers worth seeing without opening it -- how much animation
+        # is in here, and whether any of it is long.
+        frames = [s.get("frames") or 1 for s in inv.get("sprites", [])]
+        info["frames"] = sum(frames)
+        info["max_frames"] = max(frames) if frames else 0
         info["bytes"] = totals.get("bytes", 0)
         info["folders"] = totals.get("folders", 0)
         paths = [s.get("path", "").replace("\\", "/") for s in inv.get("sprites", [])]
@@ -670,8 +676,8 @@ def render_md(doc):
                  "and its own `inventory.json` carries the per-sprite detail. Inside, a sprite "
                  "is addressed by section and path, not by a global alias.")
         L.append("")
-        L.append("| Pack | Sprites | Formats | Sections | Size | Licence |")
-        L.append("|---|---|---|---|---|---|")
+        L.append("| Pack | Sprites | Animated | Formats | Sections | Size | Licence |")
+        L.append("|---|---|---|---|---|---|---|")
         for p_ in packs:
             fmt = " · ".join("%s %d" % (k, v)
                              for k, v in sorted((p_.get("by_format") or {}).items()))
@@ -679,9 +685,13 @@ def render_md(doc):
             lic = p_.get("license") or "**not recorded**"
             if p_.get("license_file"):
                 lic += " ([text](%s))" % p_["license_file"]
-            L.append("| [`%s`](%s) | %s | %s | %s | %s | %s |"
-                     % (alias_or_name(p_), p_["path"], p_.get("sprites", "?"), fmt or "—",
-                        secs or "—", fmt_bytes(p_.get("bytes", 0)), lic))
+            anim = p_.get("animated") or 0
+            cell = "—" if not anim else ("%d, %s frames (longest %d)"
+                                         % (anim, p_.get("frames", "?"),
+                                            p_.get("max_frames", 0)))
+            L.append("| [`%s`](%s) | %s | %s | %s | %s | %s | %s |"
+                     % (alias_or_name(p_), p_["path"], p_.get("sprites", "?"), cell,
+                        fmt or "—", secs or "—", fmt_bytes(p_.get("bytes", 0)), lic))
         L.append("")
         for p_ in packs:
             if p_.get("description"):
