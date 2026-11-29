@@ -3685,5 +3685,17 @@
   "sources": {
     "description": "",
     "items": []
+  },
+  "layout": {
+    "categories": [
+      "data",
+      "fonts",
+      "images",
+      "logos",
+      "scripts",
+      "sprites",
+      "vectors",
+      "windows_icons"
+    ]
   }
 }

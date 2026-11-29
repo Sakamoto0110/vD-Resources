@@ -362,6 +362,22 @@ def infer_tags(measured, rtype, stem):
 # --------------------------------------------------------------------------- #
 # writing
 # --------------------------------------------------------------------------- #
+def layout_warnings(doc):
+    """Print undeclared-category warnings. They never block: see validate_layout."""
+    warns = gen.validate_layout(doc)
+    for w in warns:
+        print("vdr: warning: " + w, file=sys.stderr)
+    return warns
+
+
+def declare_category(d, category):
+    """Register a category vdr is creating, so only hand-made folders warn."""
+    block = d.setdefault(gen.LAYOUT_KEY, {"categories": []})
+    top = category.split("/")[0]
+    if top not in block["categories"]:
+        block["categories"] = sorted(block["categories"] + [top])
+
+
 def write_manifest(mutate, quiet=False):
     """Apply a change to manifest.json, then rebuild -- rolling back on error.
 
@@ -1142,6 +1158,7 @@ def cmd_add(args):
             tags = infer_tags(gen.measure(cur_dst, cur_rel), rtype, stem)
 
         def mutate(d):
+            declare_category(d, category)
             cat = d["categories"].setdefault(category, {"description": "", "items": []})
             # Replacing a file in place must not throw away what a human wrote
             # about it. "Keep the human fields, refresh everything measurable"
@@ -1263,6 +1280,7 @@ def cmd_addset(args):
             shutil.copy2(src, dst)
 
         def mutate(d):
+            declare_category(d, category)
             cat = d["categories"].setdefault(category, {"description": "", "items": []})
             keep = {cur_rel for _, _, cur_rel, _ in plan}
             # Snapshot before dropping them: a re-run over the same paths still
@@ -1493,7 +1511,9 @@ def cmd_cp(args):
 
 def cmd_sync(args):
     if args.check:
-        return _sync_check()
+        rc = _sync_check()
+        warns = layout_warnings(load())
+        return 1 if (rc or (args.strict and warns)) else 0
     doc, gone, errors = gen.regenerate()
     for e in errors:
         print("vdr: " + e, file=sys.stderr)
@@ -1509,7 +1529,8 @@ def cmd_sync(args):
                 print("  needs a description: " + i["path"])
     for p in gone:
         print("  removed since last run: " + p)
-    return 0
+    warns = layout_warnings(doc)
+    return 1 if (args.strict and warns) else 0
 
 
 def _sync_check():
@@ -1795,6 +1816,8 @@ def build_parser():
 
     p = sub.add_parser("sync", help="rebuild the manifests")
     p.add_argument("--check", action="store_true", help="verify without writing")
+    p.add_argument("--strict", action="store_true",
+                   help="exit 1 on a layout warning too, for a pre-flight check")
     p.set_defaults(fn=cmd_sync)
 
     p = sub.add_parser("status", help="pending changes and unpushed commits")

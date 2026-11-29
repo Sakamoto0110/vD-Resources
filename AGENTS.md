@@ -251,6 +251,12 @@ big enough that you hesitated, it is a source.
   drift from the first. Add an alias or a tag instead. (`raw/` is exempt: an
   original being byte-identical to the file it feeds is the normal case.)
 - Do not edit `MANIFEST.md`; it is generated.
+- Do not create a category folder by hand. The scanner treats any top-level
+  folder as a category, so one made by hand becomes a second home for a kind
+  of thing that already has one — an `imagens/` beside `images/`. `vdr sync`
+  warns about any folder that `layout.categories` in `manifest.json` does not
+  declare; `vdr add` declares one it creates itself, so a warning means a human
+  made it. It is a warning, not a block: fix it, do not learn to scroll past it.
 - Do not delete from `raw/` — it is the provenance archive. `vdr del` removes a
   curated file and keeps the original; `vdr purge` removes both and asks first.
 - Do not delete a generator, and do not work around the refusal. `del` and

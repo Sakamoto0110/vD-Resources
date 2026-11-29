@@ -30,6 +30,11 @@ RAW_DIR = "raw"
 # hash and no file in the repo. `vdr fetch` materialises it into a cache that
 # git never sees, which is why this block has to survive a rescan untouched.
 SOURCES_KEY = "sources"
+# The categories this store means to have. The scanner treats any top-level
+# folder as one, which is how a second home for the same kind of thing appears
+# without anyone deciding to create it -- an `images/` beside an `assets/images/`.
+# Declaring them turns that from silent into noticed.
+LAYOUT_KEY = "layout"
 # Meta folders, not asset categories -- they must never reach the manifest.
 SKIP_DIRS = {".git", "tools", "templates", "__pycache__", RAW_DIR}
 SKIP_FILES = {"manifest.json", "MANIFEST.md", "README.md", "AGENTS.md", "CLAUDE.md"}
@@ -206,7 +211,7 @@ def scan_raw():
 # --------------------------------------------------------------------------- #
 def load_previous():
     if not os.path.exists(MANIFEST_JSON):
-        return {}, {}, {}
+        return {}, {}, {}, {}
     with open(MANIFEST_JSON, encoding="utf-8") as fh:
         prev = json.load(fh)
     by_path = {}
@@ -218,9 +223,9 @@ def load_previous():
     cat_desc = {k: v.get("description", "")
                 for k, v in prev.get("categories", {}).items()}
     cat_desc[RAW_DIR] = prev.get("raw", {}).get("description", "")
-    # Sources are the one part of the manifest a rescan cannot recover: there
-    # is no file on disk to measure, only the declaration. Carry it verbatim.
-    return by_path, cat_desc, prev.get(SOURCES_KEY, {})
+    # Sources and layout are the parts a rescan cannot recover: there is no
+    # file on disk to measure, only the declaration. Carry them verbatim.
+    return by_path, cat_desc, prev.get(SOURCES_KEY, {}), prev.get(LAYOUT_KEY, {})
 
 
 def merge(item, prev_by_path, aliased=True):
@@ -340,6 +345,47 @@ def set_name(doc, source):
                 if bare:
                     return sorted(bare, key=len)[0]
     return os.path.splitext(os.path.basename(source))[0]
+
+
+def category_dirs():
+    """Top-level folders the scanner would treat as categories, with file counts.
+
+    Deliberately cheap -- no hashing, no PIL -- so checking the layout costs
+    nothing next to a full rescan.
+    """
+    out = {}
+    for entry in sorted(os.listdir(ROOT)):
+        full = os.path.join(ROOT, entry)
+        if not os.path.isdir(full) or entry in SKIP_DIRS or entry.startswith("."):
+            continue
+        n = 0
+        for dirpath, dirnames, filenames in os.walk(full):
+            dirnames[:] = [d for d in dirnames
+                           if d not in SKIP_DIRS and not d.startswith(".")]
+            n += len([f for f in filenames
+                      if f not in SKIP_FILES and not f.startswith(".")])
+        if n:
+            out[entry] = n
+    return out
+
+
+def validate_layout(doc):
+    """Top-level folders holding files that the layout does not declare.
+
+    A warning, never an error. The scanner treats any such folder as a
+    category, so this is the drift that happens without anyone choosing it;
+    but a bulk import should not be stopped dead by it, and an undeclared
+    folder is a question, not corruption. `vdr add` declares a category it
+    creates itself, so what reaches here was made by hand.
+    """
+    declared = set(doc.get(LAYOUT_KEY, {}).get("categories", []))
+    if not declared:
+        return []                 # nothing declared yet -- nothing to judge against
+    return ["%s/ holds %s and is not a declared category, so the scanner is "
+            "treating it as one. Add it to layout.categories in manifest.json "
+            "if it belongs, or move those files into a category that exists"
+            % (name, plural(n, "file"))
+            for name, n in sorted(category_dirs().items()) if name not in declared]
 
 
 def validate_unique_content(doc):
@@ -619,7 +665,7 @@ def render_md(doc):
 
 # --------------------------------------------------------------------------- #
 def build():
-    prev_by_path, prev_cat_desc, prev_sources = load_previous()
+    prev_by_path, prev_cat_desc, prev_sources, prev_layout = load_previous()
 
     categories = {}
     scanned = scan_categories()
@@ -641,6 +687,9 @@ def build():
         SOURCES_KEY: {
             "description": prev_sources.get("description", ""),
             "items": prev_sources.get("items", []),
+        },
+        LAYOUT_KEY: {
+            "categories": sorted(prev_layout.get("categories", [])),
         },
     }
 

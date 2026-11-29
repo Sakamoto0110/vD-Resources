@@ -67,7 +67,7 @@ folder on `PATH`; `vdr.cmd` (Windows) and `vdr` (sh) both forward to
 | `vdr del <alias>` | delete the curated file, keep its raw |
 | `vdr purge <alias>` | delete the curated file **and** its raw |
 | `vdr cp <alias\|[tags]> <dest>` | copy one asset, or a whole tagged set, into a project |
-| `vdr sync [--check]` | rebuild the manifests |
+| `vdr sync [--check] [--strict]` | rebuild the manifests; `--strict` also fails on a layout warning |
 | `vdr status [--check]` | pending changes and unpushed commits; `--check` exits 1 on either |
 | `vdr commit [-m] [--push]` | stage and commit the store, writing the message for you |
 | `vdr source <url> [name] [tags]` | track a large file by URL instead of storing it |
@@ -132,6 +132,27 @@ says so. `vdr status --check` is the one to hang off a shell prompt or a
 pre-flight check — note it answers a different question from `vdr sync --check`,
 which compares the manifests against the files on disk and says nothing about
 git.
+
+### Declared categories
+
+The scanner treats **any** top-level folder as a category. That is what lets a
+second home for one kind of thing appear without anyone deciding to create it —
+an `imagens/` next to `images/`, and now the store has two answers to the same
+question. `layout.categories` in `manifest.json` says which folders are meant:
+
+```
+vdr: warning: imagens/ holds 1 file and is not a declared category, so the
+scanner is treating it as one. Add it to layout.categories in manifest.json if
+it belongs, or move those files into a category that exists
+```
+
+It **warns and still writes**. An undeclared folder is a question, not
+corruption, and a bulk import should not stop dead on one. `vdr sync --strict`
+exits 1 on it instead, for a pre-flight check or a hook. `vdr add` declares a
+category it creates itself, so a warning always means a human made the folder.
+
+The check reads directory names only — no hashing, no image decoding — so it
+costs nothing next to the rescan it rides along with.
 
 ### Sets — what the folders cannot show
 
