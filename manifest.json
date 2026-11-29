@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-10-15",
+  "generated": "2026-11-29",
   "categories": {
     "data": {
       "description": "Data files that describe other assets -- coordinates, anchors, generation options. Not art and not images: a sprite's pin anchors and hit box live here while the sprite itself lives in `sprites/`.",
@@ -3339,13 +3339,13 @@
               255,
               255
             ],
-            "coverage": 93.2
+            "coverage": 93.1
           },
           {
-            "hex": "#325364",
+            "hex": "#325264",
             "rgb": [
               50,
-              83,
+              82,
               100
             ],
             "coverage": 1.8

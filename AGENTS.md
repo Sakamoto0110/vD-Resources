@@ -27,6 +27,18 @@ If `vdr` is not on `PATH` in the current shell, call it directly — same tool:
 %USERPROFILE%\dev\.resources\vdr.cmd get neko-purple-light --abs
 ```
 
+A **set** is files that came from one source and belong together — a script's
+output, or a raw original feeding several curated files. A set spans categories
+by nature, since one logic gate is a PNG *and* an SVG *and* a row in a JSON, so
+no folder can group it. `vdr sets` lists them, `vdr info` names the set on any
+member and lists the outputs on a generator, and `MANIFEST.md` has a Sets table.
+
+```bash
+vdr sets                        # every set, and which categories it spans
+vdr sets --members              # with every file
+vdr get [logic-gates]           # the set as paths, via its shared tag
+```
+
 **An alias addresses exactly one file. A tag selects a group.** `neko-purple`
 is one specific `.ico`; `[icon,purple]` is every purple icon. Short aliases
 currently exist only for the `.ico` files — the PNG marks answer to their
@@ -233,6 +245,11 @@ big enough that you hesitated, it is a source.
   asset, say so and ask.
 - Do not copy an asset into a project under a renamed file. Keep the curated
   name so it greps back here.
+- Do not bring the same bytes into the store twice. Two curated files with one
+  sha256 is a validation error, whatever they are named or wherever they sit —
+  the second copy is the duplication this store exists to end, and it will
+  drift from the first. Add an alias or a tag instead. (`raw/` is exempt: an
+  original being byte-identical to the file it feeds is the normal case.)
 - Do not edit `MANIFEST.md`; it is generated.
 - Do not delete from `raw/` — it is the provenance archive. `vdr del` removes a
   curated file and keeps the original; `vdr purge` removes both and asks first.

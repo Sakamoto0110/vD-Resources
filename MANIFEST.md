@@ -2,7 +2,7 @@
 
 Inventory of this repository: **90 curated files** across **8 categories**, plus **16 raw originals**.
 
-Generated `2026-10-15` by [`tools/gen_manifest.py`](tools/gen_manifest.py). Do not edit the tables by hand -- edit [`manifest.json`](manifest.json) and re-run the script.
+Generated `2026-11-29` by [`tools/gen_manifest.py`](tools/gen_manifest.py). Do not edit the tables by hand -- edit [`manifest.json`](manifest.json) and re-run the script.
 
 Curated names follow `<family>-<variant>[-<modifier>].<ext>`, lowercase kebab-case. See the [README](README.md#naming) for the rules.
 
@@ -19,6 +19,16 @@ Curated names follow `<family>-<variant>[-<modifier>].<ext>`, lowercase kebab-ca
 | [`vectors/`](vectors) | 12 files | Resolution-independent masters. Where a raster set was generated from geometry, the SVG is the shape with no size chosen yet; to get a raster at a new size, re-run the generator rather than scaling a PNG. |
 | [`windows_icons/`](windows_icons) | 7 files | Multi-resolution `.ico` files for Windows apps -- WPF/WinForms `<ApplicationIcon>`, Win32 resource scripts, shortcuts. Every icon carries 16/32/48/64/128/256 px frames at 32bpp. The neko set stores BMP below 256 and PNG at 256 (the layout legacy Win32 icon loaders can read); `pixie.ico` is PNG-compressed at every size, which anything from Vista on reads fine. Note the neko mark is drawn with hairline strokes: below ~32px it thins out badly, so prefer a solid glyph if you need a tray icon. |
 | [`raw/`](raw) | 16 files | originals, listed at the end |
+
+## Sets
+
+Files that came from one source and belong together. A set spans categories by nature -- a logic gate is a PNG and an SVG and a row in a JSON -- so the folders cannot show it and this table does. `vdr sets` prints the same thing, and `vdr info` on any member names its set.
+
+| Set | From | Members | Spread across |
+|---|---|---|---|
+| `Neko_Logo_Gray75_AA` | [`Neko_Logo_Gray75_AA.png`](raw/neko-logo/Neko_Logo_Gray75_AA.png) | 2 | `logos/` 1 · `windows_icons/` 1 |
+| `Neko_Logo_White` | [`Neko_Logo_White.png`](raw/neko-logo/Neko_Logo_White.png) | 2 | `logos/` 1 · `windows_icons/` 1 |
+| `logic-gates` | [`logic_gates.py`](scripts/logic-gates/logic_gates.py) | 73 | `data/` 1 · `sprites/` 60 · `vectors/` 12 |
 
 ## Aliases
 

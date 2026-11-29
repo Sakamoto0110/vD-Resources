@@ -314,6 +314,53 @@ def validate_aliases(doc):
     return errors
 
 
+def sets_index(doc):
+    """source -> the curated files that came from it, where more than one did.
+
+    A set spans categories by nature: a logic gate is a PNG and an SVG and a
+    row in a JSON, so no folder tree can group it without splitting it on some
+    other axis. The manifest can, because every member already names the same
+    source -- this just reads that back out.
+    """
+    by_src = {}
+    for cat in doc["categories"].values():
+        for item in cat["items"]:
+            src = item.get("source")
+            if src:
+                by_src.setdefault(src, []).append(item["path"])
+    return {s: sorted(v) for s, v in sorted(by_src.items()) if len(v) > 1}
+
+
+def set_name(doc, source):
+    """What to call a set: its generator's short alias, else the filename."""
+    for cat in doc["categories"].values():
+        for item in cat["items"]:
+            if item["path"] == source:
+                bare = [a for a in item.get("aliases", []) if "." not in a]
+                if bare:
+                    return sorted(bare, key=len)[0]
+    return os.path.splitext(os.path.basename(source))[0]
+
+
+def validate_unique_content(doc):
+    """The same bytes must not be curated twice.
+
+    This is the duplication the store exists to end, and it is the one kind a
+    folder layout cannot prevent: nothing stops a copy landing beside the
+    original under another name. sha256 is already recorded for every file, so
+    the check is free. raw/ is exempt -- a raw original being byte-identical to
+    the curated copy it feeds is the normal case, not a mistake.
+    """
+    seen = {}
+    for cat in doc["categories"].values():
+        for item in cat["items"]:
+            seen.setdefault(item["sha256"], []).append(item["path"])
+    return ["%s and %s are byte-identical (sha256 %s) -- curate one and let "
+            "the other go, or they will drift apart under two names"
+            % (paths[0], ", ".join(paths[1:]), digest[:12])
+            for digest, paths in sorted(seen.items()) if len(paths) > 1]
+
+
 def validate_refs(doc):
     """Every store path an item points at must still be here.
 
@@ -345,7 +392,7 @@ def validate_refs(doc):
 
 def validate(doc):
     """Everything that must hold before either manifest is written."""
-    return validate_aliases(doc) + validate_refs(doc)
+    return validate_aliases(doc) + validate_refs(doc) + validate_unique_content(doc)
 
 
 # --------------------------------------------------------------------------- #
@@ -414,6 +461,26 @@ def render_md(doc):
                  "stored, listed at the end. They are not in this repo: "
                  "`vdr fetch <alias>` downloads one into a local cache git never "
                  "sees." % plural(len(source_items(doc)), "source"))
+        L.append("")
+
+    sets = sets_index(doc)
+    if sets:
+        L.append("## Sets")
+        L.append("")
+        L.append("Files that came from one source and belong together. A set spans categories "
+                 "by nature -- a logic gate is a PNG and an SVG and a row in a JSON -- so the "
+                 "folders cannot show it and this table does. `vdr sets` prints the same thing, "
+                 "and `vdr info` on any member names its set.")
+        L.append("")
+        L.append("| Set | From | Members | Spread across |")
+        L.append("|---|---|---|---|")
+        for src, members in sets.items():
+            spread = {}
+            for p in members:
+                spread[p.split("/")[0]] = spread.get(p.split("/")[0], 0) + 1
+            where = " · ".join("`%s/` %d" % (k, v) for k, v in sorted(spread.items()))
+            L.append("| `%s` | [`%s`](%s) | %d | %s |"
+                     % (set_name(doc, src), os.path.basename(src), src, len(members), where))
         L.append("")
 
     idx = alias_index(doc)

@@ -906,6 +906,24 @@ def cmd_info(args):
     width = max(len(k) for k, _ in rows)
     for k, v in rows:
         print("%-*s  %s" % (width, k, v))
+
+    # Which set this belongs to, or which it produced -- the relationship the
+    # folders cannot show, since a set spans categories.
+    sets = gen.sets_index(doc)
+    mine = sets.get(item.get("source"))
+    if mine and len(mine) > 1:
+        print("%-*s  %s, %s"
+              % (width, "set", gen.set_name(doc, item["source"]),
+                 gen.plural(len(mine), "member")))
+    made = sets.get(item["path"])
+    if made:
+        spread = {}
+        for p in made:
+            spread[p.split("/")[0]] = spread.get(p.split("/")[0], 0) + 1
+        print("%-*s  %s across %s"
+              % (width, "produced", gen.plural(len(made), "file"),
+                 "  ".join("%s/ %d" % (k, v) for k, v in sorted(spread.items()))))
+
     print()
     print(item.get("description", ""))
     if item.get("notes"):
@@ -971,6 +989,27 @@ def cmd_list(args):
             mark = "cached" if os.path.exists(cache_path(item)) else "-"
             print("  %-28s %-22s %s" % (name, mark,
                                         " ".join(item.get("tags", []))))
+        print()
+    return 0
+
+
+def cmd_sets(args):
+    doc = load()
+    sets = gen.sets_index(doc)
+    if not sets:
+        print("no sets -- nothing here shares a source with anything else")
+        return 0
+    for src, members in sets.items():
+        spread = {}
+        for p in members:
+            spread[p.split("/")[0]] = spread.get(p.split("/")[0], 0) + 1
+        print("%s  (%s)" % (gen.set_name(doc, src), gen.plural(len(members), "member")))
+        print("  from    %s" % src)
+        print("  across  %s" % "  ".join("%s/ %d" % (k, v)
+                                         for k, v in sorted(spread.items())))
+        if args.members:
+            for p in members:
+                print("    " + p)
         print()
     return 0
 
@@ -1687,6 +1726,10 @@ def build_parser():
 
     p = sub.add_parser("tags", help="every tag, with counts")
     p.set_defaults(fn=cmd_tags)
+
+    p = sub.add_parser("sets", help="files that came from one source and belong together")
+    p.add_argument("--members", action="store_true", help="list every file")
+    p.set_defaults(fn=cmd_sets)
 
     p = sub.add_parser("reg", help="attach an alias to a file")
     p.add_argument("file", help="filename, path, or an alias it already has")

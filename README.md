@@ -59,6 +59,7 @@ folder on `PATH`; `vdr.cmd` (Windows) and `vdr` (sh) both forward to
 | `vdr info <alias>` | everything known about one file |
 | `vdr list [category]` | what is in the store |
 | `vdr tags` | every tag, with counts |
+| `vdr sets [--members]` | files that came from one source and belong together |
 | `vdr add <file> [type] [tags]` | copy in, curate, tag, register |
 | `vdr addset <folder> <type> [tags]` | register a whole generated set at once |
 | `vdr reg <file> <alias>` | attach another alias |
@@ -131,6 +132,37 @@ says so. `vdr status --check` is the one to hang off a shell prompt or a
 pre-flight check — note it answers a different question from `vdr sync --check`,
 which compares the manifests against the files on disk and says nothing about
 git.
+
+### Sets — what the folders cannot show
+
+A set is the files that came from one source: a script's output, or a raw
+original feeding several curated files. It **spans categories by nature** — one
+logic gate is a PNG and an SVG and a row in a JSON — so a folder tree has to
+pick one axis and lose the other. The manifest holds both at once, because
+every member already names the same `source`:
+
+```bash
+vdr sets
+#   logic-gates  (73 members)
+#     from    scripts/logic-gates/logic_gates.py
+#     across  data/ 1  sprites/ 60  vectors/ 12
+```
+
+`vdr info` names the set on any member and lists the outputs on a generator,
+and `MANIFEST.md` carries a Sets table. Nothing moved on disk to make this
+visible; the relationship was already declared and validated, it just was not
+being read back out.
+
+### One file, one copy
+
+Two curated files with the same sha256 are a validation error, whatever they
+are named and wherever they sit. This is the duplication the store exists to
+end, and the one kind no folder layout can prevent: nothing stops a copy
+landing beside the original under another name, and from then on the two drift.
+The hash is recorded for every file anyway, so the check costs nothing.
+
+`raw/` is exempt — a raw original being byte-identical to the curated file it
+feeds is the normal case, not a mistake.
 
 ### Licences that have to travel
 
