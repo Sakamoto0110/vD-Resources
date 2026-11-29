@@ -1874,7 +1874,7 @@ def cmd_questions(args):
     groups = (
         ("vocabulary", "Words", "answer in packs/vocabulary.json"),
         ("unknown", "Words with no decision yet", "add them to packs/vocabulary.json"),
-        ("strip", "Strips with no motion word", "set \"strips\" on the folder in that pack's tags.json"),
+        ("layout", "Sheets whose cut the dimensions do not settle", "set \"layout\" on the folder in that pack's tags.json"),
         ("decided", "Folders", "answer in that pack's tags.json"),
     )
     for key, title, how in groups:
@@ -1915,11 +1915,11 @@ def cmd_packs(args):
         print("  at       %s" % p["path"])
         print("  formats  %s" % "  ".join("%s %d" % kv for kv in
                                           sorted((p.get("by_format") or {}).items())))
-        gif, strip = p.get("animated") or 0, p.get("strips") or 0
-        if gif or strip:
-            print("  animated %d of %s -- %d GIF or .aseprite, %d strips%s"
-                  % (gif + strip, p.get("sprites", "?"), gif, strip,
-                     ", %d more undecided" % p["strip_doubts"] if p.get("strip_doubts") else ""))
+        moving = p.get("animated_total")
+        if moving:
+            print("  animated %d of %s -- %d with a checked cut%s"
+                  % (moving, p.get("sprites", "?"), p.get("cuts_checked") or 0,
+                     ", %d more undecided" % p["sheet_doubts"] if p.get("sheet_doubts") else ""))
         else:
             print("  animated none")
         if p.get("leaf_folders"):
@@ -2058,12 +2058,17 @@ def cmd_ls(args):
             print("%s  (%s)" % (pk, gen.plural(n, "match", "matches")))
             last = pk
         s_ = r["sprite"]
-        if r["strip"]:
-            motion = "strip, %d frames of %dx%d" % (r["strip"]["frames"], *r["strip"]["frame"])
+        lay = r["layout"]
+        if lay and lay["kind"] == "grid":
+            motion = "grid %dx%d, %d frames of %dx%d" % (*lay["grid"], lay["frames"], *lay["frame"])
+        elif lay:
+            motion = "strip, %d frames of %dx%d" % (lay["frames"], *lay["frame"])
         elif (s_.get("frames") or 1) > 1:
             motion = "%d frames" % s_["frames"]
-        elif r["strip_doubt"]:
-            motion = "strip?  (undecided)"
+        elif "spritesheet" in r["tags"]:
+            motion = "sheet, cut not verified"
+        elif r["layout_doubt"]:
+            motion = "animation?  (undecided)"
         else:
             motion = ""
         print("  %-58s %-9s %s" % (r["rel"], "%sx%s" % (s_.get("width"), s_.get("height")),
@@ -2368,7 +2373,7 @@ def build_parser():
     p.set_defaults(fn=cmd_pack)
 
     p = sub.add_parser("questions", help="every open tagging question, for the owner to decide")
-    p.add_argument("--kind", choices=["vocabulary", "unknown", "strip", "decided"])
+    p.add_argument("--kind", choices=["vocabulary", "unknown", "layout", "decided"])
     p.add_argument("--check", action="store_true", help="exit 1 while any are open")
     p.set_defaults(fn=cmd_questions)
 

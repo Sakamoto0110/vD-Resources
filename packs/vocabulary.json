@@ -1486,11 +1486,18 @@
       "ui",
       "icon",
       "effect",
-      "scene"
+      "scene",
+      "background",
+      "preview"
     ],
     "view": [
       "top-down",
       "side-view"
-    ]
+    ],
+    "kind_notes": {
+      "background": "Parallax or backdrop layers meant to sit behind a scene, not a composed scene itself.",
+      "preview": "A vendor's showcase -- thumbnail, cover, demo GIF. Usually not game art; tagged so it can be left out.",
+      "scene": "A composed arrangement of the pack's own pieces: an example room, a level map."
+    }
   }
 }

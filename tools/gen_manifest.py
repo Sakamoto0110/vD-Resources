@@ -283,8 +283,12 @@ def _pack_tag_summary(info):
     recs = packtags.records(info)
     covered, leaves, _ = packtags.coverage(info, recs)
     return {
-        "strips": sum(1 for r in recs if r["strip"]),
-        "strip_doubts": sum(1 for r in recs if r["strip_doubt"]),
+        # Moving, by tag -- GIF frames, or a sheet named for a motion. Cut, only
+        # where a `layout` was checked against the picture: a cut guessed from
+        # dimensions was wrong for 29 of 51 plain-looking strips.
+        "animated_total": sum(1 for r in recs if "animated" in r["tags"]),
+        "cuts_checked": sum(1 for r in recs if r["layout"]),
+        "sheet_doubts": sum(1 for r in recs if r["layout_doubt"]),
         "tagged_folders": covered,
         "leaf_folders": leaves,
     }
@@ -709,10 +713,10 @@ def render_md(doc):
             lic = p_.get("license") or "**not recorded**"
             if p_.get("license_file"):
                 lic += " ([text](%s))" % p_["license_file"]
-            gif, strip = p_.get("animated") or 0, p_.get("strips") or 0
-            cell = "—" if not (gif or strip) else "%d (%d GIF, %d strips%s)" % (
-                gif + strip, gif, strip,
-                ", %d undecided" % p_["strip_doubts"] if p_.get("strip_doubts") else "")
+            moving = p_.get("animated_total") or 0
+            cell = "—" if not moving else "%d (%d with a checked cut%s)" % (
+                moving, p_.get("cuts_checked") or 0,
+                ", %d undecided" % p_["sheet_doubts"] if p_.get("sheet_doubts") else "")
             tagged = ("%d of %d folders" % (p_["tagged_folders"], p_["leaf_folders"])
                       if p_.get("leaf_folders") else "—")
             L.append("| [`%s`](%s) | %s | %s | %s | %s | %s | %s | %s |"

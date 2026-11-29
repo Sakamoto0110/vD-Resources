@@ -243,20 +243,29 @@ vdr ls "[bear,idle]" --copy-to ./assets/      # copy exactly what was listed
 vdr cp megapack:AnimalPack/Bear/Polar ./assets/   # any folder or file, not only a section
 ```
 
-A listed animation strip says how to slice it: `strip, 6 frames of 32x32`.
+A sheet whose cut was checked says how to slice it — `strip, 6 frames of
+384x128`, `grid 4x2, 8 frames of 64x64`. One that was not says **`sheet, cut not
+verified`**, and means it: do not slice it by assuming square frames. That
+assumption was tested and was wrong for 29 of 51 plain-looking strips — a
+192x32 sheet of wolves is four frames of 48, and cutting it into six squares of
+32 slices every wolf in half. Check the picture, then record a `layout`.
 
 Tags come in three layers, and only the last is stored:
 
 - **path** — the words in folders and filename, through `packs/vocabulary.json`.
   Every word must have a decision there; one without is a question.
-- **measured** — `animated`, `strip` (a row of equal squares named with a motion
-  word), `size-16` … `size-large`. Recomputed from the inventory every time.
+- **measured** — `animated`, `spritesheet`, `size-16` … `size-large`, from
+  dimensions and frame count. It says *whether* a sheet moves, never how to cut
+  it. Recomputed from the inventory every time.
 - **decided** — what a person added or removed, per folder, in
-  `packs/<pack>/tags.json`. A folder's entry applies to everything beneath it.
+  `packs/<pack>/tags.json`. A folder's entry applies to everything beneath it,
+  and the nearest one wins. This is also the only source of a cut:
+  `"layout": "strip"`, `"strip:384"`, `"grid:64"`, `"grid:48x32"`, or `"single"`
+  (not an animation).
 
 **Ambiguity is never resolved by guessing.** A word whose meaning is unclear
 is left off; a word that might merge with another is kept as the vendor wrote
-it; a strip with no motion word is not called an animation. All of them are
+it; a row of squares with no motion word is not called an animation. All of them are
 listed by `vdr questions`, for the owner to decide:
 
 ```bash

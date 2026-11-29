@@ -3881,9 +3881,10 @@
           "UI Bundle": 18
         },
         "loose": 0,
-        "strips": 579,
-        "strip_doubts": 60,
-        "tagged_folders": 1,
+        "animated_total": 602,
+        "cuts_checked": 0,
+        "sheet_doubts": 60,
+        "tagged_folders": 3,
         "leaf_folders": 160
       },
       {
@@ -3943,9 +3944,10 @@
           "UI Packs": 20
         },
         "loose": 23,
-        "strips": 118,
-        "strip_doubts": 6,
-        "tagged_folders": 0,
+        "animated_total": 292,
+        "cuts_checked": 246,
+        "sheet_doubts": 0,
+        "tagged_folders": 53,
         "leaf_folders": 58
       },
       {
@@ -3978,8 +3980,9 @@
           "Texture": 11
         },
         "loose": 1,
-        "strips": 0,
-        "strip_doubts": 0,
+        "animated_total": 0,
+        "cuts_checked": 0,
+        "sheet_doubts": 0,
         "tagged_folders": 2,
         "leaf_folders": 3
       }

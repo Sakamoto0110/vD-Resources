@@ -120,10 +120,24 @@ and future. The same question is never asked twice.
   *decided* layer. Path and measured tags are recomputed from the inventory and
   the vocabulary on every read, so they cannot go stale and a vocabulary answer
   reaches every pack at once without rewriting a file.
-- **Strip rule relaxed:** a strip is an animation when a motion word is in its
-  path, at any height. The `height ≤ 64` guard was there against tilesets, and a
-  motion word already rules those out; requiring both would have demoted the
-  128-pixel monster strips in sprites-free to questions for no reason.
+- **Correction to part 1 -- cutting by dimensions does not work.** Part 1
+  relaxed the strip rule and claimed it was safe; the contact sheets showed it
+  was not (Bat_Attack, 256x128, is a 4x2 grid of 64, not two frames of 128).
+  Restoring `height <= 64` was not enough either: cross-checked against the
+  picture, **29 of 51** plain-looking square-frame strips in sprites-free were
+  cut wrong -- wolves of 48, old boars of 96, Dino Tri of 384x128. The measured
+  layer now says only *whether* a sheet moves; a cut comes only from a `layout`
+  checked against the picture.
+- **The slicer** (review aid, not stored): proposes a cut as the smallest cell
+  whose every cut line crosses only transparency, every row of cells holding
+  something, and no empty frame before a full one in a row. It matched every
+  body animation checked by eye, and was wrong on overlays -- effects start
+  after a wind-up, a beard is invisible from behind -- so an `_FX` sheet takes
+  its body's cell instead of its own guess.
+- **Kinds added:** `background` and `preview`. The data held parallax layers and
+  vendor thumbnails that fit no kind; not ambiguous, just missing from the list.
+- topdown-basic: 2 of 3 folders, 1 question. sprites-free: 53 of 58, 5
+  questions, 246 sheets with a checked cut. megapack: not yet reviewed.
 - Phase 3 (semantic) and the owner's answers are what remain.
 
 ## Phases

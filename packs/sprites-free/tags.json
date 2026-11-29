@@ -1,0 +1,1175 @@
+{
+  "schema": "pack-tags/1",
+  "about": "Decided tags for sprites-free, from a contact-sheet review on 2026-11-29: kind and view per folder, and a cut for each sheet checked against the picture. Path and measured tags are computed, not stored here.",
+  "folders": {
+    "4": {
+      "questions": [
+        {
+          "kind": "semantic",
+          "ask": "Two tall sheets of small blocks in rows. Terrain tiles, or item icons?",
+          "candidates": [
+            "terrain",
+            "icon"
+          ],
+          "evidence": "MCBlocksBlackOutline.png and MCBlocksColorOutline.png, 576x1728. Tied to the open question on what `mc` means."
+        }
+      ]
+    },
+    "Animated Chests": {
+      "add": [
+        "prop"
+      ]
+    },
+    "Badger": {
+      "add": [
+        "creature",
+        "side-view"
+      ]
+    },
+    "Bat": {
+      "add": [
+        "creature",
+        "side-view"
+      ]
+    },
+    "Canines": {
+      "add": [
+        "creature",
+        "side-view"
+      ]
+    },
+    "Crab": {
+      "add": [
+        "creature",
+        "side-view"
+      ]
+    },
+    "Dino Rex": {
+      "add": [
+        "creature",
+        "side-view"
+      ]
+    },
+    "Dino Tri": {
+      "add": [
+        "creature",
+        "side-view"
+      ]
+    },
+    "Dock": {
+      "add": [
+        "background",
+        "side-view"
+      ]
+    },
+    "Frogger": {
+      "add": [
+        "creature",
+        "side-view"
+      ]
+    },
+    "Golem": {
+      "add": [
+        "creature",
+        "side-view"
+      ]
+    },
+    "Golem/No Armor": {
+      "remove": [
+        "armor"
+      ]
+    },
+    "Gollux": {
+      "add": [
+        "creature",
+        "side-view"
+      ]
+    },
+    "Monster Pack (Free)": {
+      "add": [
+        "creature",
+        "top-down"
+      ]
+    },
+    "Monster Pack 21 (Bovine)": {
+      "add": [
+        "creature"
+      ]
+    },
+    "Monster Pack 21 (Bovine)/Spritesheets/Old Versions": {
+      "add": [
+        "side-view"
+      ]
+    },
+    "Monster Pack 21 (Bovine)/Spritesheets/Updated Boar": {
+      "add": [
+        "top-down"
+      ]
+    },
+    "Monster Pack 21 (Bovine)/Spritesheets/Updated Pig": {
+      "add": [
+        "top-down"
+      ]
+    },
+    "Monster Pack 21 (Bovine)/Spritesheets/Updated Piggy": {
+      "add": [
+        "top-down"
+      ]
+    },
+    "Monster Pack 40 (Skeletons)": {
+      "add": [
+        "creature",
+        "top-down"
+      ]
+    },
+    "Monster Pack 82 (Event)": {
+      "add": [
+        "creature",
+        "top-down"
+      ]
+    },
+    "Monster Pack 83 (Event 2)": {
+      "add": [
+        "creature",
+        "top-down"
+      ]
+    },
+    "Monster Pack Character (Free)": {
+      "add": [
+        "creature",
+        "top-down"
+      ],
+      "layout": "grid:128"
+    },
+    "Monster Pack Character (Free)/Attack/Equipment": {
+      "remove": [
+        "creature"
+      ],
+      "questions": [
+        {
+          "kind": "semantic",
+          "ask": "A layer drawn on top of another sprite fits none of the kinds. Which kind, or should the vocabulary grow one? The same question as topdown-basic's shadow sheets.",
+          "candidates": [
+            "creature (part of what it sits on)",
+            "prop",
+            "new kind: overlay",
+            "no kind -- leave it to its own tags"
+          ],
+          "evidence": "Paper-doll layers -- beard, boots, chestplate, gloves, hair, leggings, sword -- drawn over the character frame by frame, on its 128 grid."
+        }
+      ]
+    },
+    "Monster Pack Character (Free)/Idle/Equipment": {
+      "remove": [
+        "creature"
+      ],
+      "questions": [
+        {
+          "kind": "semantic",
+          "ask": "A layer drawn on top of another sprite fits none of the kinds. Which kind, or should the vocabulary grow one? The same question as topdown-basic's shadow sheets.",
+          "candidates": [
+            "creature (part of what it sits on)",
+            "prop",
+            "new kind: overlay",
+            "no kind -- leave it to its own tags"
+          ],
+          "evidence": "The same paper-doll layers, for the idle sheet."
+        }
+      ]
+    },
+    "Monster Pack Character (Free)/Move/Equipment": {
+      "remove": [
+        "creature"
+      ],
+      "questions": [
+        {
+          "kind": "semantic",
+          "ask": "A layer drawn on top of another sprite fits none of the kinds. Which kind, or should the vocabulary grow one? The same question as topdown-basic's shadow sheets.",
+          "candidates": [
+            "creature (part of what it sits on)",
+            "prop",
+            "new kind: overlay",
+            "no kind -- leave it to its own tags"
+          ],
+          "evidence": "The same paper-doll layers, for the move sheet."
+        }
+      ]
+    },
+    "Pebble": {
+      "add": [
+        "creature",
+        "side-view"
+      ]
+    },
+    "Pengu": {
+      "add": [
+        "creature",
+        "side-view"
+      ]
+    },
+    "PixelHorse_V1.0": {
+      "add": [
+        "creature",
+        "side-view"
+      ]
+    },
+    "PixelHorse_V1.0/Leash": {
+      "remove": [
+        "creature"
+      ],
+      "questions": [
+        {
+          "kind": "semantic",
+          "ask": "A layer drawn on top of another sprite fits none of the kinds. Which kind, or should the vocabulary grow one? The same question as topdown-basic's shadow sheets.",
+          "candidates": [
+            "creature (part of what it sits on)",
+            "prop",
+            "new kind: overlay",
+            "no kind -- leave it to its own tags"
+          ],
+          "evidence": "A leash drawn over the horse atlases, frame for frame, on the 64 grid."
+        }
+      ]
+    },
+    "Rat": {
+      "add": [
+        "creature",
+        "side-view"
+      ]
+    },
+    "Skull": {
+      "add": [
+        "creature",
+        "side-view"
+      ]
+    },
+    "Slime": {
+      "add": [
+        "creature",
+        "side-view"
+      ]
+    },
+    "Tileset Scroller - Summer": {
+      "add": [
+        "side-view"
+      ]
+    },
+    "UI Packs": {
+      "add": [
+        "ui"
+      ],
+      "layout": "single"
+    }
+  },
+  "files": {
+    "0.png": {
+      "add": [
+        "background",
+        "side-view"
+      ]
+    },
+    "1.png": {
+      "add": [
+        "background",
+        "side-view"
+      ]
+    },
+    "2.png": {
+      "add": [
+        "background",
+        "side-view"
+      ]
+    },
+    "3.png": {
+      "add": [
+        "background",
+        "side-view"
+      ]
+    },
+    "32x32_Freebies_Icons.aseprite": {
+      "add": [
+        "icon"
+      ],
+      "remove": [
+        "animated"
+      ]
+    },
+    "4.png": {
+      "add": [
+        "background",
+        "side-view"
+      ]
+    },
+    "5.png": {
+      "add": [
+        "background",
+        "side-view"
+      ]
+    },
+    "6.png": {
+      "add": [
+        "background",
+        "side-view"
+      ]
+    },
+    "7.png": {
+      "add": [
+        "background",
+        "side-view"
+      ]
+    },
+    "8.png": {
+      "add": [
+        "background",
+        "side-view"
+      ]
+    },
+    "Animated Chests/Chests.png": {
+      "layout": "grid:48x32"
+    },
+    "Animated Chests/Chests_Snow.png": {
+      "layout": "grid:48x32"
+    },
+    "Badger/_Preview.gif": {
+      "remove": [
+        "background",
+        "creature"
+      ]
+    },
+    "Badger/_Thumbnail.gif": {
+      "remove": [
+        "background",
+        "creature"
+      ]
+    },
+    "Badger/badger_ability.png": {
+      "layout": "strip:384"
+    },
+    "Badger/badger_attack_A.png": {
+      "layout": "strip:384"
+    },
+    "Badger/badger_attack_B.png": {
+      "layout": "strip:384"
+    },
+    "Badger/badger_hurt.png": {
+      "layout": "strip:384"
+    },
+    "Badger/badger_idle.png": {
+      "layout": "strip"
+    },
+    "Badger/badger_move.png": {
+      "layout": "strip:384"
+    },
+    "Bat/Bat_Attack.png": {
+      "layout": "grid:64"
+    },
+    "Bat/Bat_Attack_FX.png": {
+      "layout": "grid:64"
+    },
+    "Bat/Bat_Death.png": {
+      "layout": "grid:64"
+    },
+    "Bat/Bat_Death_FX.png": {
+      "layout": "grid:64"
+    },
+    "Bat/Bat_Fly.png": {
+      "layout": "strip"
+    },
+    "Bat/Bat_Hit.png": {
+      "layout": "grid:64"
+    },
+    "Canines/Canine_Attack_FX.png": {
+      "layout": "grid:48x32"
+    },
+    "Canines/Canine_Black_Attack.png": {
+      "layout": "grid:48x32"
+    },
+    "Canines/Canine_Black_Death.png": {
+      "layout": "grid:48x32"
+    },
+    "Canines/Canine_Black_Hit.png": {
+      "layout": "strip:48"
+    },
+    "Canines/Canine_Black_Idle.png": {
+      "layout": "strip:48"
+    },
+    "Canines/Canine_Black_Run.png": {
+      "layout": "grid:48x32"
+    },
+    "Canines/Canine_Brown_Attack.png": {
+      "layout": "grid:48x32"
+    },
+    "Canines/Canine_Brown_Death.png": {
+      "layout": "grid:48x32"
+    },
+    "Canines/Canine_Brown_Hit.png": {
+      "layout": "strip:48"
+    },
+    "Canines/Canine_Brown_Idle.png": {
+      "layout": "strip:48"
+    },
+    "Canines/Canine_Brown_Run.png": {
+      "layout": "grid:48x32"
+    },
+    "Canines/Canine_Gray_Attack.png": {
+      "layout": "grid:48x32"
+    },
+    "Canines/Canine_Gray_Death.png": {
+      "layout": "grid:48x32"
+    },
+    "Canines/Canine_Gray_Hit.png": {
+      "layout": "strip:48"
+    },
+    "Canines/Canine_Gray_Idle.png": {
+      "layout": "strip:48"
+    },
+    "Canines/Canine_Gray_Run.png": {
+      "layout": "grid:48x32"
+    },
+    "Canines/Canine_White_Attack.png": {
+      "layout": "grid:48x32"
+    },
+    "Canines/Canine_White_Death.png": {
+      "layout": "grid:48x32"
+    },
+    "Canines/Canine_White_Hit.png": {
+      "layout": "strip:48"
+    },
+    "Canines/Canine_White_Idle.png": {
+      "layout": "strip:48"
+    },
+    "Canines/Canine_White_Run.png": {
+      "layout": "grid:48x32"
+    },
+    "Crab/Crab_Ability.png": {
+      "layout": "grid:64"
+    },
+    "Crab/Crab_AttackA.png": {
+      "layout": "grid:64"
+    },
+    "Crab/Crab_AttackA_FX.png": {
+      "layout": "grid:64"
+    },
+    "Crab/Crab_AttackB.png": {
+      "layout": "grid:64"
+    },
+    "Crab/Crab_AttackB_FX.png": {
+      "layout": "grid:64"
+    },
+    "Crab/Crab_AttackC.png": {
+      "layout": "grid:64"
+    },
+    "Crab/Crab_AttackC_FX.png": {
+      "layout": "grid:64"
+    },
+    "Crab/Crab_Death.png": {
+      "layout": "grid:64"
+    },
+    "Crab/Crab_Hit.png": {
+      "layout": "strip"
+    },
+    "Crab/Crab_Idle.png": {
+      "layout": "strip"
+    },
+    "Crab/Crab_Run.png": {
+      "layout": "grid:64"
+    },
+    "Dino Rex/_Preview.gif": {
+      "remove": [
+        "background",
+        "creature"
+      ]
+    },
+    "Dino Rex/_Thumbnail.gif": {
+      "remove": [
+        "background",
+        "creature"
+      ]
+    },
+    "Dino Rex/dino_rex_ability_black.png": {
+      "layout": "strip:384"
+    },
+    "Dino Rex/dino_rex_ability_red.png": {
+      "layout": "strip:384"
+    },
+    "Dino Rex/dino_rex_ability_yellow.png": {
+      "layout": "strip:384"
+    },
+    "Dino Rex/dino_rex_attack_A.png": {
+      "layout": "strip:384"
+    },
+    "Dino Rex/dino_rex_attack_B_1_start.png": {
+      "layout": "strip:384"
+    },
+    "Dino Rex/dino_rex_attack_B_2_loop.png": {
+      "layout": "strip:384"
+    },
+    "Dino Rex/dino_rex_attack_B_3_end.png": {
+      "layout": "strip:384"
+    },
+    "Dino Rex/dino_rex_hurt.png": {
+      "layout": "strip:384"
+    },
+    "Dino Rex/dino_rex_idle.png": {
+      "layout": "strip"
+    },
+    "Dino Rex/dino_rex_move.png": {
+      "layout": "strip:384"
+    },
+    "Dino Rex/dino_rex_stomp.png": {
+      "layout": "strip:384"
+    },
+    "Dino Tri/_Preview.gif": {
+      "remove": [
+        "background",
+        "creature"
+      ]
+    },
+    "Dino Tri/_Thumbnail.gif": {
+      "remove": [
+        "background",
+        "creature"
+      ]
+    },
+    "Dino Tri/dino_tri_attack_A.png": {
+      "layout": "strip:384"
+    },
+    "Dino Tri/dino_tri_attack_B.png": {
+      "layout": "strip:384"
+    },
+    "Dino Tri/dino_tri_idle.png": {
+      "layout": "strip:384"
+    },
+    "Dino Tri/dino_tri_move.png": {
+      "layout": "strip:384"
+    },
+    "Dino Tri/dino_tri_sit_1_start.png": {
+      "layout": "strip:384"
+    },
+    "Dino Tri/dino_tri_sit_2_loop.png": {
+      "layout": "strip:384"
+    },
+    "Dino Tri/dino_tri_sit_3_end.png": {
+      "layout": "strip:384"
+    },
+    "Dino Tri/dino_tri_thought.png": {
+      "layout": "strip:384"
+    },
+    "Freebies_Full_Icons.png": {
+      "add": [
+        "icon"
+      ]
+    },
+    "Freebies_Icons_Armory.png": {
+      "add": [
+        "icon"
+      ]
+    },
+    "Freebies_Icons_Botany.png": {
+      "add": [
+        "icon"
+      ]
+    },
+    "Freebies_Icons_Emoticons.png": {
+      "add": [
+        "icon"
+      ]
+    },
+    "Freebies_Icons_Fishing.png": {
+      "add": [
+        "icon"
+      ]
+    },
+    "Freebies_Icons_General.png": {
+      "add": [
+        "icon"
+      ]
+    },
+    "Freebies_Icons_Halloween.png": {
+      "add": [
+        "icon"
+      ]
+    },
+    "Freebies_Icons_Insects.png": {
+      "add": [
+        "icon"
+      ]
+    },
+    "Freebies_Icons_Miscellaneous.png": {
+      "add": [
+        "icon"
+      ]
+    },
+    "Freebies_Icons_Potions.png": {
+      "add": [
+        "icon"
+      ]
+    },
+    "Freebies_Icons_Skills.png": {
+      "layout": "single",
+      "add": [
+        "icon"
+      ]
+    },
+    "Freebies_Icons_Steampunk.png": {
+      "add": [
+        "icon"
+      ]
+    },
+    "Frogger/_Preview.gif": {
+      "remove": [
+        "background",
+        "creature"
+      ]
+    },
+    "Frogger/_Thumbnail.gif": {
+      "remove": [
+        "background",
+        "creature"
+      ]
+    },
+    "Frogger/frogger_heal.png": {
+      "layout": "strip:384"
+    },
+    "Frogger/frogger_hurt.png": {
+      "layout": "strip:384"
+    },
+    "Frogger/frogger_idle.png": {
+      "layout": "strip"
+    },
+    "Frogger/frogger_move.png": {
+      "layout": "strip:384"
+    },
+    "Frogger/frogger_spit.png": {
+      "layout": "strip:384"
+    },
+    "Frogger/frogger_tongue.png": {
+      "layout": "strip:384"
+    },
+    "Golem/Armored/Golem_Armor_Ability.png": {
+      "layout": "grid:64"
+    },
+    "Golem/Armored/Golem_Armor_ArmorBreak.png": {
+      "layout": "grid:64"
+    },
+    "Golem/Armored/Golem_Armor_AttackA.png": {
+      "layout": "grid:64"
+    },
+    "Golem/Armored/Golem_Armor_AttackA_FX.png": {
+      "layout": "grid:64"
+    },
+    "Golem/Armored/Golem_Armor_AttackB.png": {
+      "layout": "grid:64"
+    },
+    "Golem/Armored/Golem_Armor_AttackB_FX.png": {
+      "layout": "grid:64"
+    },
+    "Golem/Armored/Golem_Armor_AttackC.png": {
+      "layout": "grid:64"
+    },
+    "Golem/Armored/Golem_Armor_AttackC_FX.png": {
+      "layout": "grid:64"
+    },
+    "Golem/Armored/Golem_Armor_Hit.png": {
+      "layout": "grid:64"
+    },
+    "Golem/Armored/Golem_Armor_Idle.png": {
+      "layout": "strip"
+    },
+    "Golem/Armored/Golem_Armor_Run.png": {
+      "layout": "strip"
+    },
+    "Golem/GolemComplete.gif": {
+      "add": [
+        "preview"
+      ],
+      "remove": [
+        "creature"
+      ]
+    },
+    "Golem/No Armor/Golem_AttackA.png": {
+      "layout": "grid:64"
+    },
+    "Golem/No Armor/Golem_AttackA_FX.png": {
+      "layout": "grid:64"
+    },
+    "Golem/No Armor/Golem_AttackB.png": {
+      "layout": "grid:64"
+    },
+    "Golem/No Armor/Golem_AttackB_FX.png": {
+      "layout": "grid:64"
+    },
+    "Golem/No Armor/Golem_AttackC.png": {
+      "layout": "grid:64"
+    },
+    "Golem/No Armor/Golem_AttackC_FX.png": {
+      "layout": "grid:64"
+    },
+    "Golem/No Armor/Golem_DeathA.png": {
+      "layout": "grid:64"
+    },
+    "Golem/No Armor/Golem_DeathB.png": {
+      "layout": "grid:64"
+    },
+    "Golem/No Armor/Golem_Death_FX.png": {
+      "layout": "grid:64"
+    },
+    "Golem/No Armor/Golem_HitB.png": {
+      "layout": "grid:64"
+    },
+    "Golem/No Armor/Golem_IdleA.png": {
+      "layout": "strip"
+    },
+    "Golem/No Armor/Golem_IdleB.png": {
+      "layout": "strip"
+    },
+    "Golem/No Armor/Golem_Reset.png": {
+      "layout": "grid:64"
+    },
+    "Golem/No Armor/Golem_Run.png": {
+      "layout": "strip"
+    },
+    "Golem/No Armor/Golem_Upgrade.png": {
+      "layout": "grid:64"
+    },
+    "Gollux/_Preview.gif": {
+      "remove": [
+        "background",
+        "creature"
+      ]
+    },
+    "Gollux/gollux_attack_A.png": {
+      "layout": "strip:384"
+    },
+    "Gollux/gollux_attack_B.png": {
+      "layout": "strip:384"
+    },
+    "Gollux/gollux_healing.png": {
+      "layout": "strip:384"
+    },
+    "Gollux/gollux_hit.png": {
+      "layout": "strip:384"
+    },
+    "Gollux/gollux_idle.png": {
+      "layout": "strip"
+    },
+    "Gollux/gollux_move.png": {
+      "layout": "strip:384"
+    },
+    "Monster Pack (Free)/Spritesheets/Updated Rabbit Horned/Rabbit_Horned_Attack.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack (Free)/Spritesheets/Updated Rabbit Horned/Rabbit_Horned_Idle.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack (Free)/Spritesheets/Updated Rabbit Horned/Rabbit_Horned_Move.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack (Free)/Spritesheets/Updated Rabbit/Rabbit_Brown_Idle.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack (Free)/Spritesheets/Updated Rabbit/Rabbit_Brown_Move.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack (Free)/_Thumbnail.gif": {
+      "remove": [
+        "background",
+        "creature"
+      ]
+    },
+    "Monster Pack 21 (Bovine)/Spritesheets/Old Versions/Boar/Boar_Attack_End.png": {
+      "layout": "strip:96"
+    },
+    "Monster Pack 21 (Bovine)/Spritesheets/Old Versions/Boar/Boar_Attack_Loop.png": {
+      "layout": "strip:96"
+    },
+    "Monster Pack 21 (Bovine)/Spritesheets/Old Versions/Boar/Boar_Attack_Start.png": {
+      "layout": "single"
+    },
+    "Monster Pack 21 (Bovine)/Spritesheets/Old Versions/Boar/Boar_Idle.png": {
+      "layout": "strip:96"
+    },
+    "Monster Pack 21 (Bovine)/Spritesheets/Old Versions/Boar/Boar_Move.png": {
+      "layout": "strip:96"
+    },
+    "Monster Pack 21 (Bovine)/Spritesheets/Old Versions/Pig/Pig_Idle.png": {
+      "layout": "strip:96"
+    },
+    "Monster Pack 21 (Bovine)/Spritesheets/Old Versions/Pig/Pig_Move.png": {
+      "layout": "strip:96"
+    },
+    "Monster Pack 21 (Bovine)/Spritesheets/Old Versions/Piggy/Piggy_Idle.png": {
+      "layout": "strip:96"
+    },
+    "Monster Pack 21 (Bovine)/Spritesheets/Old Versions/Piggy/Piggy_Move.png": {
+      "layout": "strip:96"
+    },
+    "Monster Pack 21 (Bovine)/Spritesheets/Updated Boar/Boar_Attack.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack 21 (Bovine)/Spritesheets/Updated Boar/Boar_Idle.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack 21 (Bovine)/Spritesheets/Updated Boar/Boar_Move.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack 21 (Bovine)/Spritesheets/Updated Pig/Pig_Idle.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack 21 (Bovine)/Spritesheets/Updated Pig/Pig_Move.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack 21 (Bovine)/Spritesheets/Updated Piggy/Piggy_Idle.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack 21 (Bovine)/Spritesheets/Updated Piggy/Piggy_Move.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack 21 (Bovine)/_Thumbnail.gif": {
+      "remove": [
+        "background",
+        "creature"
+      ]
+    },
+    "Monster Pack 40 (Skeletons)/Spritesheets/Skeleton/Skeleton_Idle.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack 40 (Skeletons)/Spritesheets/Skeleton/Skeleton_Move.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack 40 (Skeletons)/Spritesheets/Witch Doctor/Witch_Doctor_Idle.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack 40 (Skeletons)/Spritesheets/Witch Doctor/Witch_Doctor_Move.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack 40 (Skeletons)/Spritesheets/Witch Doctor/Witch_Doctor_Skill.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack 40 (Skeletons)/_Thumbnail.gif": {
+      "remove": [
+        "background",
+        "creature"
+      ]
+    },
+    "Monster Pack 82 (Event)/Snowmen/Christmas_Snowman_A_Idle.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack 82 (Event)/Snowmen/Christmas_Snowman_A_Move.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack 82 (Event)/Snowmen/Christmas_Snowman_B_Idle.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack 82 (Event)/Snowmen/Christmas_Snowman_B_Move.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack 82 (Event)/Snowmen/Christmas_Snowman_C_Idle.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack 82 (Event)/Snowmen/Christmas_Snowman_C_Move.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack 82 (Event)/Snowmen/Christmas_Snowman_D_Idle.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack 82 (Event)/Snowmen/Christmas_Snowman_D_Move.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack 82 (Event)/Snowmen/Christmas_Snowman_E_Idle.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack 82 (Event)/Snowmen/Christmas_Snowman_E_Move.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack 82 (Event)/Snowmen/Christmas_Snowman_F_Idle.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack 82 (Event)/Snowmen/Christmas_Snowman_F_Move.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack 82 (Event)/Snowmen/Christmas_Snowman_G_Idle.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack 82 (Event)/Snowmen/Christmas_Snowman_G_Move.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack 82 (Event)/_Thumbnail.gif": {
+      "remove": [
+        "background",
+        "creature"
+      ]
+    },
+    "Monster Pack 83 (Event 2)/Humans/Christmas_Kid_Ghost_Idle.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack 83 (Event 2)/Humans/Christmas_Kid_Ghost_Move.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack 83 (Event 2)/Humans/Christmas_Nasta_Idle.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack 83 (Event 2)/Humans/Christmas_Nasta_Move.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack 83 (Event 2)/Reindeer/Christmas_Reindeer_Idle.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack 83 (Event 2)/Reindeer/Christmas_Reindeer_Move.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack 83 (Event 2)/Reindeer/Christmas_Reindeer_Phurold_Idle.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack 83 (Event 2)/Reindeer/Christmas_Reindeer_Phurold_Move.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack 83 (Event 2)/Reindeer/Christmas_Reindeer_Rudolph_Idle.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack 83 (Event 2)/Reindeer/Christmas_Reindeer_Rudolph_Move.png": {
+      "layout": "grid:128"
+    },
+    "Monster Pack 83 (Event 2)/_Thumbnail.gif": {
+      "remove": [
+        "background",
+        "creature"
+      ]
+    },
+    "Monster Pack Character (Free)/_Preview.gif": {
+      "remove": [
+        "background",
+        "creature"
+      ]
+    },
+    "Monster Pack Character (Free)/_PreviewA.gif": {
+      "remove": [
+        "background",
+        "creature"
+      ]
+    },
+    "Monster Pack Character (Free)/_PreviewB.gif": {
+      "remove": [
+        "background",
+        "creature"
+      ]
+    },
+    "Pebble/Pebble_Death.png": {
+      "layout": "grid:64"
+    },
+    "Pebble/Pebble_Hit.png": {
+      "layout": "grid:64"
+    },
+    "Pebble/Pebble_Idle.png": {
+      "layout": "strip"
+    },
+    "Pebble/Pebble_Run.png": {
+      "layout": "grid:64"
+    },
+    "Pengu/_Preview.gif": {
+      "remove": [
+        "background",
+        "creature"
+      ]
+    },
+    "Pengu/_Thumbnail.gif": {
+      "remove": [
+        "background",
+        "creature"
+      ]
+    },
+    "Pengu/pengu_attack_ice.png": {
+      "layout": "strip:384"
+    },
+    "Pengu/pengu_attack_peck.png": {
+      "layout": "strip:384"
+    },
+    "Pengu/pengu_attack_ray.png": {
+      "layout": "strip:384"
+    },
+    "Pengu/pengu_fx_freeze.png": {
+      "layout": "strip:48"
+    },
+    "Pengu/pengu_hurt.png": {
+      "layout": "strip:384"
+    },
+    "Pengu/pengu_idle.png": {
+      "layout": "strip"
+    },
+    "Pengu/pengu_move.png": {
+      "layout": "strip:384"
+    },
+    "PixelHorse_V1.0/64x64_Atlas_HorseRider_II_Complete.png": {
+      "layout": "grid:64"
+    },
+    "PixelHorse_V1.0/64x64_Atlas_HorseRider_I_Complete.png": {
+      "layout": "grid:64"
+    },
+    "PixelHorse_V1.0/Horse I/Horse Black/64x64_Atlas_Horse_Base.png": {
+      "layout": "grid:64"
+    },
+    "PixelHorse_V1.0/Horse I/Horse Black/64x64_Atlas_Horse_Idle.png": {
+      "layout": "grid:64"
+    },
+    "PixelHorse_V1.0/Horse I/Horse Black/64x64_Atlas_Horse_MountOff.png": {
+      "layout": "grid:64"
+    },
+    "PixelHorse_V1.0/Horse I/Horse Black/64x64_Atlas_Horse_MountOn.png": {
+      "layout": "grid:64"
+    },
+    "PixelHorse_V1.0/Horse I/Horse Black/64x64_Atlas_Horse_Raise.png": {
+      "layout": "grid:64"
+    },
+    "PixelHorse_V1.0/Horse I/Horse Black/64x64_Atlas_Horse_Run.png": {
+      "layout": "grid:64"
+    },
+    "PixelHorse_V1.0/Horse I/Horse Black/64x64_Atlas_Horse_Stop.png": {
+      "layout": "grid:64"
+    },
+    "PixelHorse_V1.0/Horse II/Horse Black/64x64_Atlas_Horse_II_Base.png": {
+      "layout": "grid:64"
+    },
+    "PixelHorse_V1.0/Horse II/Horse Black/64x64_Atlas_Horse_II_Idle.png": {
+      "layout": "grid:64"
+    },
+    "PixelHorse_V1.0/Horse II/Horse Black/64x64_Atlas_Horse_II_MountOff.png": {
+      "layout": "grid:64"
+    },
+    "PixelHorse_V1.0/Horse II/Horse Black/64x64_Atlas_Horse_II_MountOn.png": {
+      "layout": "grid:64"
+    },
+    "PixelHorse_V1.0/Horse II/Horse Black/64x64_Atlas_Horse_II_Raise.png": {
+      "layout": "grid:64"
+    },
+    "PixelHorse_V1.0/Horse II/Horse Black/64x64_Atlas_Horse_II_Run.png": {
+      "layout": "grid:64"
+    },
+    "PixelHorse_V1.0/Horse II/Horse Black/64x64_Atlas_Horse_II_Stop.png": {
+      "layout": "grid:64"
+    },
+    "PixelHorse_V1.0/Leash/64x64_Atlas_Horse_Leash_Base.png": {
+      "layout": "grid:64"
+    },
+    "PixelHorse_V1.0/Leash/64x64_Atlas_Horse_Leash_Idle.png": {
+      "layout": "grid:64"
+    },
+    "PixelHorse_V1.0/Leash/64x64_Atlas_Horse_Leash_MountOff.png": {
+      "layout": "grid:64"
+    },
+    "PixelHorse_V1.0/Leash/64x64_Atlas_Horse_Leash_MountOn.png": {
+      "layout": "grid:64"
+    },
+    "PixelHorse_V1.0/Leash/64x64_Atlas_Horse_Leash_Raise.png": {
+      "layout": "grid:64"
+    },
+    "PixelHorse_V1.0/Leash/64x64_Atlas_Horse_Leash_Run.png": {
+      "layout": "grid:64"
+    },
+    "PixelHorse_V1.0/Leash/64x64_Atlas_Horse_Leash_Stop.png": {
+      "layout": "grid:64"
+    },
+    "PixelHorse_V1.0/Rider/Rider Complete/64x64_Atlas_HorseRider_Base.png": {
+      "layout": "grid:64"
+    },
+    "PixelHorse_V1.0/Rider/Rider Complete/64x64_Atlas_HorseRider_MountIdle.png": {
+      "layout": "grid:64"
+    },
+    "PixelHorse_V1.0/Rider/Rider Complete/64x64_Atlas_HorseRider_MountOff.png": {
+      "layout": "grid:64"
+    },
+    "PixelHorse_V1.0/Rider/Rider Complete/64x64_Atlas_HorseRider_MountOn.png": {
+      "layout": "grid:64"
+    },
+    "PixelHorse_V1.0/Rider/Rider Complete/64x64_Atlas_HorseRider_MountRaise.png": {
+      "layout": "grid:64"
+    },
+    "PixelHorse_V1.0/Rider/Rider Complete/64x64_Atlas_HorseRider_MountRun.png": {
+      "layout": "grid:64"
+    },
+    "PixelHorse_V1.0/Rider/Rider Complete/64x64_Atlas_HorseRider_MountStop.png": {
+      "layout": "grid:64"
+    },
+    "Preview.png": {
+      "add": [
+        "side-view"
+      ],
+      "remove": [
+        "background",
+        "creature"
+      ]
+    },
+    "Rat/Rat_Ability.png": {
+      "layout": "grid:64"
+    },
+    "Rat/Rat_Attack.png": {
+      "layout": "grid:64"
+    },
+    "Rat/Rat_Attack_FX.png": {
+      "layout": "grid:64"
+    },
+    "Rat/Rat_Death.png": {
+      "layout": "grid:64"
+    },
+    "Rat/Rat_Death_FX.png": {
+      "layout": "grid:64"
+    },
+    "Rat/Rat_Hit.png": {
+      "layout": "strip"
+    },
+    "Rat/Rat_Idle.png": {
+      "layout": "strip"
+    },
+    "Rat/Rat_Run.png": {
+      "layout": "grid:64"
+    },
+    "Skull/Bones_SingleSkull_Death.png": {
+      "layout": "grid:64"
+    },
+    "Skull/Bones_SingleSkull_Death_FX.png": {
+      "layout": "grid:64"
+    },
+    "Skull/Bones_SingleSkull_Fly.png": {
+      "layout": "grid:64"
+    },
+    "Skull/Bones_SingleSkull_Hit.png": {
+      "layout": "strip"
+    },
+    "Skull/Bones_SingleSkull_Idle.png": {
+      "layout": "strip"
+    },
+    "Slime/Slime_Spiked_Ability.png": {
+      "layout": "strip"
+    },
+    "Slime/Slime_Spiked_Ability_FX.png": {
+      "layout": "grid:64"
+    },
+    "Slime/Slime_Spiked_Death.png": {
+      "layout": "grid:64"
+    },
+    "Slime/Slime_Spiked_Hit.png": {
+      "layout": "strip"
+    },
+    "Slime/Slime_Spiked_Idle.png": {
+      "layout": "strip"
+    },
+    "Slime/Slime_Spiked_Jump.png": {
+      "layout": "grid:64"
+    },
+    "Slime/Slime_Spiked_Jump_FX.png": {
+      "layout": "grid:64"
+    },
+    "Slime/Slime_Spiked_Run.png": {
+      "layout": "strip"
+    },
+    "Tileset Scroller - Summer/Summer Map.png": {
+      "add": [
+        "scene"
+      ]
+    },
+    "Tileset Scroller - Summer/Tiles_Summer.png": {
+      "add": [
+        "terrain"
+      ]
+    }
+  }
+}
