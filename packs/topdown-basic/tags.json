@@ -1,0 +1,61 @@
+{
+  "schema": "pack-tags/1",
+  "about": "Decided tags for topdown-basic, from a contact-sheet review on 2026-11-29. Path and measured tags are computed, not stored here.",
+  "folders": {
+    "": {
+      "add": ["top-down"]
+    }
+  },
+  "files": {
+    "Scene Overview.png": {
+      "add": ["scene"]
+    },
+    "Texture/Extra/TX Plant with Shadow.png": {
+      "add": ["plant"]
+    },
+    "Texture/Extra/TX Props with Shadow.png": {
+      "add": ["prop"]
+    },
+    "Texture/TX Plant.png": {
+      "add": ["plant"]
+    },
+    "Texture/TX Player.png": {
+      "add": ["creature"]
+    },
+    "Texture/TX Props.png": {
+      "add": ["prop"]
+    },
+    "Texture/TX Shadow Plant.png": {
+      "questions": [
+        {
+          "kind": "semantic",
+          "ask": "Shadow overlays fit none of the kinds. Which is it, or should the vocabulary grow one?",
+          "candidates": ["effect", "terrain", "new kind: overlay", "no kind -- leave it to the `shadow` tag"],
+          "evidence": "512x512 sheet of dark blobs matching the outlines of the trees in TX Plant. Cainos also ships 'TX Plant with Shadow', with these baked in."
+        }
+      ]
+    },
+    "Texture/TX Shadow.png": {
+      "questions": [
+        {
+          "kind": "semantic",
+          "ask": "Shadow overlays fit none of the kinds. Which is it, or should the vocabulary grow one?",
+          "candidates": ["effect", "terrain", "new kind: overlay", "no kind -- leave it to the `shadow` tag"],
+          "evidence": "512x512 sheet of dark shapes matching the props in TX Props, and the player's dark block. Same question as TX Shadow Plant.png."
+        }
+      ]
+    },
+    "Texture/TX Struct.png": {
+      "add": ["terrain"]
+    },
+    "Texture/TX Tileset Grass.png": {
+      "add": ["terrain"]
+    },
+    "Texture/TX Tileset Stone Ground.png": {
+      "add": ["terrain"]
+    },
+    "Texture/TX Tileset Wall.png": {
+      "add": ["terrain"]
+    }
+  }
+}

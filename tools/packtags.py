@@ -188,9 +188,11 @@ def coverage(pack, recs=None):
     kinds = set(vocab()["semantic"]["kind"])
     leaves = {}
     for r in recs:
-        d = leaves.setdefault(parent(r["rel"]), {"kind": False, "why": set()})
-        if r["tags"] & kinds:
-            d["kind"] = True
+        # Every sprite needs a kind, not just one: with decisions made per file,
+        # a folder of twelve where one is tagged is not a tagged folder.
+        d = leaves.setdefault(parent(r["rel"]), {"kind": True, "why": set()})
+        if not r["tags"] & kinds:
+            d["kind"] = False
         if r["strip_doubt"]:
             d["why"].add("strip")
         if r["unknown"]:
