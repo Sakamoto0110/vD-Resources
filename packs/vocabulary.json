@@ -303,6 +303,9 @@
     "collar": [
       "collar"
     ],
+    "collor": [
+      "collar"
+    ],
     "color": [],
     "colors": [],
     "complete": [],
@@ -346,6 +349,9 @@
     ],
     "dark": [
       "dark"
+    ],
+    "dasb": [
+      "dash"
     ],
     "dash": [
       "dash"
@@ -728,6 +734,12 @@
     ],
     "lighter": [
       "light"
+    ],
+    "lightning": [
+      "lights"
+    ],
+    "liking": [
+      "lick"
     ],
     "little": [],
     "livingroom": [
@@ -1352,50 +1364,6 @@
       "meanwhile": "tagged as `rabbit`, the vendor's own word"
     },
     {
-      "token": "collor",
-      "kind": "meaning",
-      "ask": "Is `collor` a typo of *collar* or of *color*?",
-      "candidates": [
-        "collar",
-        "color"
-      ],
-      "evidence": "CatClassical/BlackCollor, GreenCollor, OrangeCollor... -- with a sibling folder spelled BlueCollar, while the same vendor spells ThreeColorPaid correctly. One edit from either word. The contact sheet should show whether these cats wear coloured collars.",
-      "meanwhile": "left off -- not tagged until decided"
-    },
-    {
-      "token": "dasb",
-      "kind": "meaning",
-      "ask": "Is `dasb` a typo of `dash`?",
-      "candidates": [
-        "dash",
-        "something else"
-      ],
-      "evidence": "BirdDasb.png, 64x16 (4 frames of 16x16), in every Birds colour folder. Parrots in the same pack name the move `Dash`.",
-      "meanwhile": "left off -- not tagged until decided"
-    },
-    {
-      "token": "liking",
-      "kind": "meaning",
-      "ask": "Is `liking` *licking* (grooming) or *liking* (affection)?",
-      "candidates": [
-        "lick",
-        "like"
-      ],
-      "evidence": "Liking.png in Bunny and Cat folders: 160x32 and 576x32 strips.",
-      "meanwhile": "left off -- not tagged until decided"
-    },
-    {
-      "token": "lightning",
-      "kind": "meaning",
-      "ask": "`ChristmasTree/Lightning` -- Christmas *lights*, or lightning?",
-      "candidates": [
-        "lights",
-        "lightning"
-      ],
-      "evidence": "Two files, inside the Christmas tree folder next to Balls and Tree. As a tag, `lightning` would answer a search for lightning-bolt effects with tree lights.",
-      "meanwhile": "left off -- not tagged until decided"
-    },
-    {
       "token": "mc",
       "kind": "meaning",
       "ask": "Is `MC` *Minecraft* (as in Minecraft-style blocks)?",
@@ -1475,7 +1443,8 @@
     "end",
     "born",
     "sick",
-    "animated"
+    "animated",
+    "lick"
   ],
   "semantic": {
     "kind": [
@@ -1492,12 +1461,55 @@
     ],
     "view": [
       "top-down",
-      "side-view"
+      "side-view",
+      "isometric"
     ],
     "kind_notes": {
       "background": "Parallax or backdrop layers meant to sit behind a scene, not a composed scene itself.",
       "preview": "A vendor's showcase -- thumbnail, cover, demo GIF. Usually not game art; tagged so it can be left out.",
       "scene": "A composed arrangement of the pack's own pieces: an example room, a level map."
+    },
+    "view_notes": {
+      "isometric": "A diamond floor and two visible walls -- the Mochi and CatItems rooms. Neither top-down nor side-view.",
+      "unset": "Left off where the art does not show it: a tree or a crate in three-quarter view looks the same in a top-down RPG and a side-scroller, and a chess set is a board seen from above with pieces in profile."
     }
-  }
+  },
+  "decided": [
+    {
+      "token": "collor",
+      "as": [
+        "collar"
+      ],
+      "how": "settled by looking, 2026-11-29",
+      "evidence": "CatClassical/BlackCollor and BlueCollar are the same tan cat frame for frame; only the collar's colour changes, with a gold bell tag. Not the cat's colour.",
+      "overrule": "change tokens['collor'] in this file"
+    },
+    {
+      "token": "dasb",
+      "as": [
+        "dash"
+      ],
+      "how": "settled by looking, 2026-11-29",
+      "evidence": "BirdDasb.png at 10x: the bird held flat and streamlined across all four frames -- a dash, as the parrots in the same pack name theirs.",
+      "overrule": "change tokens['dasb'] in this file"
+    },
+    {
+      "token": "liking",
+      "as": [
+        "lick"
+      ],
+      "how": "settled by looking, 2026-11-29",
+      "evidence": "Liking.png at 5x: the bunny lowers its head and a pink tongue shows in frames 3 to 5. Licking -- grooming.",
+      "overrule": "change tokens['liking'] in this file"
+    },
+    {
+      "token": "lightning",
+      "as": [
+        "lights"
+      ],
+      "how": "settled by looking, 2026-11-29",
+      "evidence": "Lightning-sheet.png: strings of small light points in the outline of the Christmas tree. The tree's lights, not a lightning effect.",
+      "overrule": "change tokens['lightning'] in this file"
+    }
+  ]
 }

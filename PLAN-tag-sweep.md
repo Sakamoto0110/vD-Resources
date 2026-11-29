@@ -136,8 +136,28 @@ and future. The same question is never asked twice.
   its body's cell instead of its own guess.
 - **Kinds added:** `background` and `preview`. The data held parallax layers and
   vendor thumbnails that fit no kind; not ambiguous, just missing from the list.
-- topdown-basic: 2 of 3 folders, 1 question. sprites-free: 53 of 58, 5
-  questions, 246 sheets with a checked cut. megapack: not yet reviewed.
+- **Phase 3 done for all three packs: 214 of 221 folders fully tagged.**
+  topdown-basic 2/3, sprites-free 53/58, megapack 159/160. Every uncovered
+  folder is uncovered because of an open question, not missing work.
+- **Four vocabulary questions settled by looking**, not guessed, and recorded
+  under `decided` in vocabulary.json with the evidence: `collor` is *collar*
+  (the BlackCollor and BlueCollar cats are the same cat, only the collar
+  changes), `dasb` is *dash*, `liking` is *licking* (a tongue in frames 3-5),
+  `lightning` is the tree's *lights*. Answering those resolved 21 open
+  animation questions at once -- the never-ask-twice property doing its job.
+- **Views added:** `isometric` (the Mochi and CatItems rooms). View is left off
+  wherever the art does not show it -- trees, crates, front-facing chibi cats,
+  chess sets.
+- **Left for the owner -- five decisions:** `dead` vs `die`; `rabbit` vs
+  `bunny`; what `mc` means and what kind the MC blocks are; and one question
+  asked in seven places -- what kind a layer drawn over another sprite is
+  (shadow sheets, paper-doll equipment, a horse's leash, Christmas lights).
+- **Left as work:** cuts for megapack. 677 animated sheets, 25 with a checked
+  cut; the slicer finds no clean gutter in 181 because ToffeeCraft draws to the
+  cell edge, and the 205 (folder, cut) groups it does propose each need a look.
+  Until then they read `sheet, cut not verified`, which is true. A frame-
+  similarity cut (consecutive frames of one animation look alike) would cover
+  the edge-to-edge sheets the gutter test cannot.
 - Phase 3 (semantic) and the owner's answers are what remain.
 
 ## Phases
@@ -169,11 +189,11 @@ What paths do not say: **what the thing is** — character, enemy, NPC, animal,
 tile, prop, UI, icon, effect, background — and **perspective**, top-down or
 side-view.
 
-- [ ] One contact sheet per section: one representative frame per leaf folder,
+- [x] One contact sheet per section: one representative frame per leaf folder,
       labelled with the folder path. A single vision call judges 20–40 folders.
       Roughly 10–15 calls for all three packs, not 1410.
-- [ ] Output is a *proposed* `tags.json` diff, never written straight in.
-- Done when: every leaf folder has a semantic tag proposed and reviewed.
+- [x] Output is a *proposed* `tags.json` diff, never written straight in.
+- [x] Done when: every leaf folder has a semantic tag proposed and reviewed.
 
 ### Phase 4 — Controlled vocabulary and review
 

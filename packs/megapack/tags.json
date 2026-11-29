@@ -1,0 +1,853 @@
+{
+  "schema": "pack-tags/1",
+  "about": "Decided tags for megapack, from a contact-sheet review on 2026-11-29: kind and view per folder, and the animation question answered for every row-of-squares sheet. Most cuts are unverified on purpose -- see vdr ls, `sheet, cut not verified`.",
+  "folders": {
+    "AnimalPack/BONUS/ChristmasTree": {
+      "add": [
+        "prop"
+      ]
+    },
+    "AnimalPack/BONUS/ChristmasTree/Lightning": {
+      "remove": [
+        "prop"
+      ],
+      "questions": [
+        {
+          "kind": "semantic",
+          "ask": "A layer drawn on top of another sprite fits none of the kinds. Which kind, or should the vocabulary grow one? The same question as topdown-basic's shadow sheets.",
+          "candidates": [
+            "part of what it sits on",
+            "prop",
+            "effect",
+            "new kind: overlay",
+            "no kind -- leave it to its own tags"
+          ],
+          "evidence": "Lightning-sheet.png: strings of light points in the outline of the Christmas tree, made to be drawn over Tree.png."
+        }
+      ]
+    },
+    "AnimalPack/BONUS/FallingLeaves": {
+      "add": [
+        "plant"
+      ]
+    },
+    "AnimalPack/BONUS/FallingLeaves/Decorations": {
+      "add": [
+        "prop"
+      ],
+      "remove": [
+        "plant"
+      ]
+    },
+    "AnimalPack/Bear": {
+      "add": [
+        "creature",
+        "side-view"
+      ]
+    },
+    "AnimalPack/Birds": {
+      "add": [
+        "creature",
+        "side-view"
+      ]
+    },
+    "AnimalPack/Bunny": {
+      "add": [
+        "creature",
+        "side-view"
+      ]
+    },
+    "AnimalPack/Bunny/BunnyStuffs": {
+      "add": [
+        "prop"
+      ],
+      "remove": [
+        "creature",
+        "side-view"
+      ]
+    },
+    "AnimalPack/Cats": {
+      "add": [
+        "creature",
+        "side-view"
+      ]
+    },
+    "AnimalPack/Cats/CatMaterialsPaid": {
+      "add": [
+        "prop"
+      ],
+      "remove": [
+        "creature",
+        "side-view"
+      ]
+    },
+    "AnimalPack/Chicken": {
+      "add": [
+        "creature",
+        "side-view"
+      ]
+    },
+    "AnimalPack/Dogs": {
+      "add": [
+        "creature",
+        "side-view"
+      ]
+    },
+    "AnimalPack/Dogs/DogStuffs": {
+      "add": [
+        "prop"
+      ],
+      "remove": [
+        "creature",
+        "side-view"
+      ]
+    },
+    "AnimalPack/Fox": {
+      "add": [
+        "creature",
+        "side-view"
+      ]
+    },
+    "AnimalPack/Horse": {
+      "add": [
+        "creature",
+        "side-view"
+      ]
+    },
+    "AnimalPack/IdleAnimals": {
+      "add": [
+        "creature",
+        "side-view"
+      ]
+    },
+    "AnimalPack/IdleAnimals/Penguin": {
+      "add": [
+        "top-down"
+      ],
+      "remove": [
+        "side-view"
+      ]
+    },
+    "AnimalPack/Panda": {
+      "add": [
+        "creature"
+      ]
+    },
+    "AnimalPack/Parrot": {
+      "add": [
+        "creature",
+        "side-view"
+      ]
+    },
+    "AnimalPack/Turtle": {
+      "add": [
+        "creature",
+        "side-view"
+      ]
+    },
+    "AnimalPack/Wolf": {
+      "add": [
+        "creature",
+        "side-view"
+      ]
+    },
+    "BONUS/GhostWitch": {
+      "add": [
+        "creature",
+        "side-view"
+      ]
+    },
+    "BONUS/IceChess": {
+      "add": [
+        "prop"
+      ]
+    },
+    "BONUS/IceChess/Directions": {
+      "add": [
+        "ui"
+      ],
+      "remove": [
+        "prop"
+      ]
+    },
+    "BONUS/PixelChess": {
+      "add": [
+        "prop"
+      ]
+    },
+    "BONUS/PixelRoomsPaid": {
+      "add": [
+        "prop"
+      ]
+    },
+    "BONUS/PixelRoomsPaid/RoomGenerator": {
+      "add": [
+        "terrain"
+      ],
+      "remove": [
+        "prop"
+      ]
+    },
+    "BONUS/SushiPack": {
+      "add": [
+        "prop"
+      ]
+    },
+    "BONUS/WoodChess": {
+      "add": [
+        "prop"
+      ]
+    },
+    "CatMegaBundle/BONUS": {
+      "add": [
+        "creature",
+        "side-view"
+      ]
+    },
+    "CatMegaBundle/CatItems": {
+      "add": [
+        "prop"
+      ]
+    },
+    "CatMegaBundle/CatItems/Decorations": {
+      "add": [
+        "isometric"
+      ]
+    },
+    "CatMegaBundle/CatItems/Rooms": {
+      "add": [
+        "terrain",
+        "isometric"
+      ],
+      "remove": [
+        "prop"
+      ]
+    },
+    "CatMegaBundle/CatUserInterface": {
+      "add": [
+        "ui"
+      ]
+    },
+    "CatMegaBundle/Catroom": {
+      "add": [
+        "scene"
+      ]
+    },
+    "CatMegaBundle/LittleKitties": {
+      "add": [
+        "creature",
+        "side-view"
+      ]
+    },
+    "CatMegaBundle/Mochi": {
+      "add": [
+        "creature"
+      ]
+    },
+    "CatMegaBundle/Mochi/ExampleRooms": {
+      "add": [
+        "scene",
+        "isometric"
+      ],
+      "remove": [
+        "creature"
+      ]
+    },
+    "CatMegaBundle/Pochi": {
+      "add": [
+        "creature"
+      ]
+    },
+    "EnvironmentPack/AnimatedTrees": {
+      "add": [
+        "plant"
+      ]
+    },
+    "EnvironmentPack/Decorations": {
+      "add": [
+        "prop",
+        "plant"
+      ]
+    },
+    "EnvironmentPack/Desert": {
+      "add": [
+        "plant"
+      ]
+    },
+    "EnvironmentPack/ForestAnimals": {
+      "add": [
+        "creature",
+        "side-view"
+      ]
+    },
+    "EnvironmentPack/FruitsVegetables": {
+      "add": [
+        "prop"
+      ]
+    },
+    "EnvironmentPack/Ocean": {
+      "add": [
+        "plant"
+      ]
+    },
+    "EnvironmentPack/Ocean/AllTogether": {
+      "add": [
+        "prop",
+        "plant"
+      ]
+    },
+    "EnvironmentPack/Ocean/SheShells": {
+      "add": [
+        "prop"
+      ],
+      "remove": [
+        "plant"
+      ]
+    },
+    "EnvironmentPack/Rocks": {
+      "add": [
+        "prop"
+      ]
+    },
+    "EnvironmentPack/Rocks/IceRocksSprites": {
+      "layout": "strip"
+    },
+    "EnvironmentPack/Trees": {
+      "add": [
+        "plant"
+      ]
+    },
+    "UI Bundle": {
+      "add": [
+        "ui"
+      ]
+    }
+  },
+  "files": {
+    "AnimalPack/BONUS/FallingLeaves/Decorations/Decorationss.png": {
+      "layout": "single"
+    },
+    "AnimalPack/BONUS/FallingLeaves/ExampleGif.gif": {
+      "add": [
+        "scene"
+      ],
+      "remove": [
+        "background",
+        "creature",
+        "effect",
+        "icon",
+        "plant",
+        "prop",
+        "terrain",
+        "ui"
+      ]
+    },
+    "AnimalPack/Bunny/BunnyStuffs/BunnyBeds.png": {
+      "layout": "single"
+    },
+    "AnimalPack/Bunny/BunnyStuffs/BunnyHomeCages.png": {
+      "layout": "single"
+    },
+    "AnimalPack/Bunny/BunnyStuffs/FoodBowl.png": {
+      "layout": "single"
+    },
+    "AnimalPack/Bunny/BunnyStuffs/FoodBowlEmpty.png": {
+      "layout": "single"
+    },
+    "AnimalPack/Cats/CatMaterialsPaid/Beds/CatBoxes.png": {
+      "layout": "single"
+    },
+    "AnimalPack/Dogs/DogStuffs/DogToys3.png": {
+      "layout": "single"
+    },
+    "AnimalPack/Fox/Cover.gif": {
+      "remove": [
+        "background",
+        "creature",
+        "effect",
+        "icon",
+        "plant",
+        "prop",
+        "scene",
+        "terrain",
+        "ui"
+      ]
+    },
+    "AnimalPack/Fox/preview.png": {
+      "remove": [
+        "background",
+        "creature",
+        "effect",
+        "icon",
+        "plant",
+        "prop",
+        "scene",
+        "terrain",
+        "ui"
+      ]
+    },
+    "AnimalPack/Fox/whatsinside.gif": {
+      "remove": [
+        "background",
+        "creature",
+        "effect",
+        "icon",
+        "plant",
+        "prop",
+        "scene",
+        "terrain",
+        "ui"
+      ]
+    },
+    "AnimalPack/Panda/PandaSoFull.png": {
+      "layout": "strip"
+    },
+    "AnimalPack/Parrot/Parrot1/ParrotBird.png": {
+      "layout": "strip"
+    },
+    "AnimalPack/Wolf/Cover.gif": {
+      "remove": [
+        "background",
+        "creature",
+        "effect",
+        "icon",
+        "plant",
+        "prop",
+        "scene",
+        "terrain",
+        "ui"
+      ]
+    },
+    "AnimalPack/Wolf/preview.png": {
+      "remove": [
+        "background",
+        "creature",
+        "effect",
+        "icon",
+        "plant",
+        "prop",
+        "scene",
+        "terrain",
+        "ui"
+      ]
+    },
+    "AnimalPack/Wolf/whatsinside.gif": {
+      "remove": [
+        "background",
+        "creature",
+        "effect",
+        "icon",
+        "plant",
+        "prop",
+        "scene",
+        "terrain",
+        "ui"
+      ]
+    },
+    "BONUS/GhostWitch/Bonus/Candle.png": {
+      "layout": "strip",
+      "add": [
+        "prop"
+      ],
+      "remove": [
+        "creature",
+        "side-view",
+        "ghost",
+        "witch"
+      ]
+    },
+    "BONUS/IceChess/Examples/Example.png": {
+      "add": [
+        "scene"
+      ],
+      "remove": [
+        "background",
+        "creature",
+        "effect",
+        "icon",
+        "plant",
+        "prop",
+        "terrain",
+        "ui"
+      ]
+    },
+    "BONUS/IceChess/Examples/example2.png": {
+      "add": [
+        "scene"
+      ],
+      "remove": [
+        "background",
+        "creature",
+        "effect",
+        "icon",
+        "plant",
+        "prop",
+        "terrain",
+        "ui"
+      ]
+    },
+    "BONUS/IceChess/Examplssde2.gif": {
+      "add": [
+        "scene"
+      ],
+      "remove": [
+        "background",
+        "creature",
+        "effect",
+        "icon",
+        "plant",
+        "prop",
+        "terrain",
+        "ui"
+      ]
+    },
+    "BONUS/IceChess/Examplssde3.gif": {
+      "add": [
+        "scene"
+      ],
+      "remove": [
+        "background",
+        "creature",
+        "effect",
+        "icon",
+        "plant",
+        "prop",
+        "terrain",
+        "ui"
+      ]
+    },
+    "BONUS/IceChess/Examplssdje3.gif": {
+      "add": [
+        "scene"
+      ],
+      "remove": [
+        "background",
+        "creature",
+        "effect",
+        "icon",
+        "plant",
+        "prop",
+        "terrain",
+        "ui"
+      ]
+    },
+    "BONUS/IceChess/Examplssdje3.png": {
+      "add": [
+        "preview"
+      ],
+      "remove": [
+        "background",
+        "creature",
+        "effect",
+        "icon",
+        "plant",
+        "prop",
+        "scene",
+        "side-view",
+        "terrain",
+        "ui"
+      ]
+    },
+    "BONUS/IceChess/Pieces/DarkIcePieces.png": {
+      "layout": "single"
+    },
+    "BONUS/IceChess/Pieces/LightIcePieces.png": {
+      "layout": "single"
+    },
+    "BONUS/IceChess/Sprite-0037.png": {
+      "add": [
+        "preview"
+      ],
+      "remove": [
+        "background",
+        "creature",
+        "effect",
+        "icon",
+        "plant",
+        "prop",
+        "scene",
+        "side-view",
+        "terrain",
+        "ui"
+      ]
+    },
+    "BONUS/IceChess/Sprite-0038.png": {
+      "layout": "single",
+      "add": [
+        "preview"
+      ],
+      "remove": [
+        "background",
+        "creature",
+        "effect",
+        "icon",
+        "plant",
+        "prop",
+        "scene",
+        "side-view",
+        "terrain",
+        "ui"
+      ]
+    },
+    "BONUS/PixelChess/chessss.png": {
+      "add": [
+        "preview"
+      ],
+      "remove": [
+        "background",
+        "creature",
+        "effect",
+        "icon",
+        "plant",
+        "prop",
+        "scene",
+        "side-view",
+        "terrain",
+        "ui"
+      ]
+    },
+    "BONUS/PixelRoomsPaid/Decorations/Books.png": {
+      "layout": "single"
+    },
+    "BONUS/PixelRoomsPaid/Decorations/Plants.png": {
+      "layout": "single"
+    },
+    "BONUS/PixelRoomsPaid/ExampleRooms/ExampleRoom.png": {
+      "add": [
+        "scene"
+      ],
+      "remove": [
+        "background",
+        "creature",
+        "effect",
+        "icon",
+        "plant",
+        "prop",
+        "terrain",
+        "ui"
+      ]
+    },
+    "BONUS/PixelRoomsPaid/ExampleRooms/bathroom.png": {
+      "add": [
+        "scene"
+      ],
+      "remove": [
+        "background",
+        "creature",
+        "effect",
+        "icon",
+        "plant",
+        "prop",
+        "terrain",
+        "ui"
+      ]
+    },
+    "BONUS/PixelRoomsPaid/ExampleRooms/bedroompng.png": {
+      "add": [
+        "scene"
+      ],
+      "remove": [
+        "background",
+        "creature",
+        "effect",
+        "icon",
+        "plant",
+        "prop",
+        "terrain",
+        "ui"
+      ]
+    },
+    "BONUS/PixelRoomsPaid/ExampleRooms/kitchen.png": {
+      "add": [
+        "scene"
+      ],
+      "remove": [
+        "background",
+        "creature",
+        "effect",
+        "icon",
+        "plant",
+        "prop",
+        "terrain",
+        "ui"
+      ]
+    },
+    "BONUS/PixelRoomsPaid/ExampleRooms/livingroom.png": {
+      "add": [
+        "scene"
+      ],
+      "remove": [
+        "background",
+        "creature",
+        "effect",
+        "icon",
+        "plant",
+        "prop",
+        "terrain",
+        "ui"
+      ]
+    },
+    "BONUS/PixelRoomsPaid/Kitchen/Kitchen.png": {
+      "layout": "single"
+    },
+    "BONUS/SushiPack/examplesushiset.aseprite": {
+      "add": [
+        "scene"
+      ],
+      "remove": [
+        "background",
+        "creature",
+        "effect",
+        "icon",
+        "plant",
+        "prop",
+        "terrain",
+        "ui"
+      ]
+    },
+    "BONUS/WoodChess/ExampleGifs/Examplssdje3.gif": {
+      "add": [
+        "scene"
+      ],
+      "remove": [
+        "background",
+        "creature",
+        "effect",
+        "icon",
+        "plant",
+        "prop",
+        "terrain",
+        "ui"
+      ]
+    },
+    "BONUS/WoodChess/ExampleGifs/Examplssdje4.gif": {
+      "add": [
+        "scene"
+      ],
+      "remove": [
+        "background",
+        "creature",
+        "effect",
+        "icon",
+        "plant",
+        "prop",
+        "terrain",
+        "ui"
+      ]
+    },
+    "BONUS/WoodChess/Pieces/DarkWoodPieces.png": {
+      "layout": "single"
+    },
+    "BONUS/WoodChess/Pieces/LightWoodPieces.png": {
+      "layout": "single"
+    },
+    "CatMegaBundle/CatItems/CatToys/CatToy.png": {
+      "layout": "strip"
+    },
+    "CatMegaBundle/Catroom/ExampleRooms/ExampleRoom.aseprite": {
+      "add": [
+        "scene"
+      ],
+      "remove": [
+        "background",
+        "creature",
+        "effect",
+        "icon",
+        "plant",
+        "prop",
+        "terrain",
+        "ui"
+      ]
+    },
+    "CatMegaBundle/Mochi/ExampleRooms/ExampleRoom 2.png": {
+      "add": [
+        "scene"
+      ],
+      "remove": [
+        "background",
+        "creature",
+        "effect",
+        "icon",
+        "plant",
+        "prop",
+        "terrain",
+        "ui"
+      ]
+    },
+    "CatMegaBundle/Mochi/ExampleRooms/ExampleRoom.png": {
+      "add": [
+        "scene"
+      ],
+      "remove": [
+        "background",
+        "creature",
+        "effect",
+        "icon",
+        "plant",
+        "prop",
+        "terrain",
+        "ui"
+      ]
+    },
+    "CatMegaBundle/Mochi/Sprites/Classical/Individual/Box1.png": {
+      "layout": "strip"
+    },
+    "CatMegaBundle/Mochi/Sprites/Classical/Individual/Box2.png": {
+      "layout": "strip"
+    },
+    "CatMegaBundle/Mochi/Sprites/Classical/Individual/Box3.png": {
+      "layout": "strip"
+    },
+    "CatMegaBundle/Pochi/Sprites/Box1.png": {
+      "layout": "strip"
+    },
+    "CatMegaBundle/Pochi/Sprites/Box2.png": {
+      "layout": "strip"
+    },
+    "CatMegaBundle/Pochi/Sprites/Box3.png": {
+      "layout": "strip"
+    },
+    "EnvironmentPack/Decorations/TileSet.png": {
+      "layout": "single"
+    },
+    "EnvironmentPack/ForestAnimals/Bunny/LightBrown/BunnyBannerrr.png": {
+      "layout": "single",
+      "add": [
+        "preview"
+      ],
+      "remove": [
+        "background",
+        "creature",
+        "effect",
+        "icon",
+        "plant",
+        "prop",
+        "scene",
+        "side-view",
+        "terrain",
+        "ui"
+      ]
+    },
+    "EnvironmentPack/Ocean/AllTogether/AllTogether.png": {
+      "layout": "single"
+    },
+    "EnvironmentPack/Rocks/BrownRocks/brownrocks.png": {
+      "layout": "single"
+    },
+    "EnvironmentPack/Trees/sakuratree.png": {
+      "layout": "single"
+    },
+    "UI Bundle/DragonHpBar2.png": {
+      "layout": "strip:112"
+    },
+    "UI Bundle/DragonHpBar3.png": {
+      "layout": "strip:112"
+    },
+    "UI Bundle/Dragonhpbar.png": {
+      "layout": "strip:112"
+    },
+    "UI Bundle/ForestUI.png": {
+      "layout": "single"
+    }
+  }
+}

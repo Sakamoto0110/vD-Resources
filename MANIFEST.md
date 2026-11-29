@@ -36,7 +36,7 @@ Third-party bundles, held whole. Nobody curated these file by file -- one librar
 
 | Pack | Sprites | Animated | Tagged | Formats | Sections | Size | Licence |
 |---|---|---|---|---|---|---|---|
-| [`megapack`](packs/megapack) | 1031 | 602 (0 with a checked cut, 60 undecided) | 3 of 160 folders | aseprite 14 · gif 20 · png 997 | 5 | 7.9 MB | Commercial — 'MEGA BUNDLE Forest, Cat, Ui user interface, Animals' by ToffeeCraft, purchased 2026-11-13. Vendor terms not captured: check the product page before redistributing this folder or shipping the art. |
+| [`megapack`](packs/megapack) | 1031 | 641 (18 with a checked cut) | 159 of 160 folders | aseprite 14 · gif 20 · png 997 | 5 | 7.9 MB | Commercial — 'MEGA BUNDLE Forest, Cat, Ui user interface, Animals' by ToffeeCraft, purchased 2026-11-13. Vendor terms not captured: check the product page before redistributing this folder or shipping the art. |
 | [`sprites-free`](packs/sprites-free) | 367 | 292 (246 with a checked cut) | 53 of 58 folders | aseprite 3 · gif 44 · png 320 | 26 | 13.5 MB | Mixed and unrecorded — separately authored free packs (Monster Pack series, PixelHorse, Canines, and others), each under its own terms, none of which shipped a licence file. Treat per subfolder; this is not one grant. |
 | [`topdown-basic`](packs/topdown-basic) | 12 | — | 2 of 3 folders | png 12 | 1 | 2.5 MB | Unknown — Cainos 'Pixel Art Top Down - Basic' v1.2.3, obtained free; vendor terms not captured (docs.cainos.net/pixel-art-top-down-basic) |
 
