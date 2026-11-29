@@ -212,7 +212,10 @@ side-view.
 - [x] `vdr cp` by tag (`vdr ls … --copy-to`), and **by path inside a pack** —
       `vdr cp megapack:AnimalPack/Bear/Polar ./assets/`. Today `cp` takes only
       a whole section; `vdr ls` shows folders that cannot be copied alone.
-- [ ] `vdr tags` includes pack tags, marked as such.
+- [x] Pack tags are listable -- as `vdr ls --tags` rather than in `vdr tags`,
+      which stays the curated files' as `vdr list` is their listing, and says
+      where the pack tags are. Done late: part 1 called phase 5 complete with
+      this item still open.
 - [x] Validation: every path in a `tags.json` exists in that pack's inventory;
       every tag is in the vocabulary.
 - [x] Coverage report: leaf folders with no semantic tag yet, or with an open

@@ -153,6 +153,7 @@ vdr pack ./SomeBundle somepack "[sprite,pack]" --license "..."
 vdr packs --sections
 vdr ls "megapack:AnimalPack/Bear/**/*.png"   # look before copying
 vdr ls "**/idle.png" --dirs                   # every idle.png, counted per folder
+vdr ls "[cat]" --tags                         # the tags in a selection, counted
 vdr cp megapack:AnimalPack ./assets/     # a section, 461 sprites, tree intact
 vdr cp "megapack:UI Bundle" ./assets/    # quote a vendor name with spaces
 ```

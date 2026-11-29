@@ -1099,10 +1099,18 @@ def cmd_tags(args):
     counts = all_tags(doc)
     if not counts:
         print("no tags yet")
-        return 0
-    width = max(len(t) for t in counts)
-    for tag in sorted(counts, key=lambda t: (-counts[t], t)):
-        print("%-*s  %d" % (width, tag, counts[tag]))
+    else:
+        width = max(len(t) for t in counts)
+        for tag in sorted(counts, key=lambda t: (-counts[t], t)):
+            print("%-*s  %d" % (width, tag, counts[tag]))
+    # These are the curated files' tags, as `vdr list` is their listing. The
+    # sprites inside packs carry their own, and `vdr ls` is theirs.
+    packs = gen.pack_items_of(doc)
+    if packs:
+        n = sum(p.get("sprites") or 0 for p in packs)
+        print()
+        print("%s inside packs carry their own tags: `vdr ls --tags`, or scoped,"
+              " `vdr ls megapack:AnimalPack --tags`" % gen.plural(n, "sprite"))
     return 0
 
 
@@ -2030,6 +2038,9 @@ def cmd_ls(args):
               file=sys.stderr)
         return 1
 
+    if args.tags:
+        return _tag_summary(picked)
+
     if args.copy_to:
         return _copy_picked(picked, args.copy_to, args.yes, args.force)
 
@@ -2077,6 +2088,58 @@ def cmd_ls(args):
             print("      %s" % " ".join(sorted(r["tags"])))
     print()
     print("%s in total" % gen.plural(len(picked), "sprite"))
+    return 0
+
+
+def _tag_summary(picked):
+    """The tags present in a selection, counted and grouped.
+
+    Filtering by tag is only useful if you can see which tags exist, and in
+    what proportion -- `[cat]` narrows 1031 sprites to 313, and the summary of
+    those 313 says which further tags would narrow them again. Grouped by what
+    a tag says, so the kinds and views are not lost among three hundred words.
+    """
+    import packtags
+    v = packtags.vocab()
+    groups = (
+        ("kind", set(v["semantic"]["kind"])),
+        ("view", set(v["semantic"]["view"])),
+        ("motion", set(v["motion"]) - {"animated"}),
+        ("shape", {"animated", "strip", "spritesheet"}
+         | {t for t in v.get("measured", []) if t.startswith("size-")}),
+    )
+    counts = {}
+    for _, r in picked:
+        for t in r["tags"]:
+            counts[t] = counts.get(t, 0) + 1
+
+    def row(name, items):
+        if not items:
+            return
+        cells = ["%s %d" % (t, n) for t, n in items]
+        line, out = "", []
+        for c in cells:
+            if line and len(line) + len(c) + 2 > 92:
+                out.append(line)
+                line = c
+            else:
+                line = c if not line else line + "  " + c
+        out.append(line)
+        print("%-8s %s" % (name, out[0]))
+        for more in out[1:]:
+            print("%-8s %s" % ("", more))
+
+    shown = set()
+    for name, members in groups:
+        items = sorted(((t, n) for t, n in counts.items() if t in members),
+                       key=lambda tn: (-tn[1], tn[0]))
+        shown |= {t for t, _ in items}
+        row(name, items)
+    rest = sorted(((t, n) for t, n in counts.items() if t not in shown),
+                  key=lambda tn: (-tn[1], tn[0]))
+    row("subject", rest)
+    print()
+    print("%s across %s" % (gen.plural(len(counts), "tag"), gen.plural(len(picked), "sprite")))
     return 0
 
 
@@ -2386,6 +2449,8 @@ def build_parser():
     p.add_argument("--show-tags", action="store_true", help="print each sprite's tags")
     p.add_argument("--abs", action="store_true", help="absolute paths only, for piping")
     p.add_argument("--dirs", action="store_true", help="count matches per folder instead")
+    p.add_argument("--tags", action="store_true",
+                   help="list the tags in the selection, counted, instead of the sprites")
     p.add_argument("--copy-to", metavar="DIR", help="copy the selection, folders kept")
     p.add_argument("--force", action="store_true", help="overwrite files in --copy-to")
     p.add_argument("--yes", action="store_true", help="do not ask before --copy-to")

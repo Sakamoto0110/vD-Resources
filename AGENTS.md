@@ -239,9 +239,17 @@ folder; typing the wrapper in works too.
 vdr ls "[bear,idle]"                          # by tag, across every pack
 vdr ls megapack:AnimalPack "[attack]"         # a folder, filtered by tag
 vdr ls "[cat,die]" --show-tags                # see each sprite's tags
+vdr ls --tags                                 # every tag in the packs, counted
+vdr ls "[cat]" --tags                         # what else would narrow 323 cats
 vdr ls "[bear,idle]" --copy-to ./assets/      # copy exactly what was listed
 vdr cp megapack:AnimalPack/Bear/Polar ./assets/   # any folder or file, not only a section
 ```
+
+**Look at the tags before filtering by them.** `--tags` counts the tags in any
+selection, grouped into kind, view, motion, shape and subject. It is also how
+to catch a word that means more than you think: `[cat]` holds cat beds and
+cat rooms as well as cats -- `prop 28, terrain 15` in its summary -- so the
+cats alone are `[cat,creature]`.
 
 A sheet whose cut was checked says how to slice it — `strip, 6 frames of
 384x128`, `grid 4x2, 8 frames of 64x64`. One that was not says **`sheet, cut not
