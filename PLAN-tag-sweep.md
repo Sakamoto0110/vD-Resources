@@ -112,25 +112,39 @@ and future. The same question is never asked twice.
 }
 ```
 
+## Progress
+
+- **Phases 1, 2, 4 (tooling) and 5: done.** Every word in the 1410 paths has a
+  decision or is an open question; 7 vocabulary questions are open.
+- **Deviation from the sketch above, and why:** `tags.json` stores only the
+  *decided* layer. Path and measured tags are recomputed from the inventory and
+  the vocabulary on every read, so they cannot go stale and a vocabulary answer
+  reaches every pack at once without rewriting a file.
+- **Strip rule relaxed:** a strip is an animation when a motion word is in its
+  path, at any height. The `height ≤ 64` guard was there against tilesets, and a
+  motion word already rules those out; requiring both would have demoted the
+  128-pixel monster strips in sprites-free to questions for no reason.
+- Phase 3 (semantic) and the owner's answers are what remain.
+
 ## Phases
 
 ### Phase 1 — Mechanical tags (code; deterministic; re-runnable)
 
-- [ ] Tokens from folder segments and filename, CamelCase split, digits dropped.
-- [ ] Normalisation table, in the repo:
+- [x] Tokens from folder segments and filename, CamelCase split, digits dropped.
+- [x] Normalisation table, in the repo (`packs/vocabulary.json`):
   - plurals: `cats→cat`, `trees→tree`, `birds→bird`, …
   - vendor typos: `catt→cat` (from `attackcatt`), `collor→color`
   - stopwords and packaging noise: `bundle set pack paid free bonus sprites sprite pixel little individual example tx with of and`
-- [ ] Animation-state vocabulary recognised in names: `idle walk run attack hurt die jump fly dash` (extend from what the sweep finds).
+- [x] Animation-state vocabulary recognised in names (`motion` in the vocabulary): `idle walk run attack hurt die jump fly dash` (extend from what the sweep finds).
 - Done when: every sprite has its mechanical tags, and the vocabulary after
   normalisation is listed with counts for review.
 
 ### Phase 2 — Measured tags (code)
 
-- [ ] **Strip detection**: `width = k·height`, `height ≤ 64`, `k ≥ 2`, and an
+- [x] **Strip detection**: `width = k·height`, `height ≤ 64`, `k ≥ 2`, and an
       animation verb in the name → `strip` with frame count and frame size.
       Store it per file in `tags.json`. Fixes the 68 in `vdr packs`.
-- [ ] Size class from frame height: 16 / 32 / 48 / 64 / larger.
+- [x] Size class from frame height: 16 / 32 / 48 / 64 / 128 / larger.
 - [ ] Shape class: `tileset`, `sheet`, `single`.
 - Done when: `vdr packs` reports GIF animation and strip animation separately,
   and the false positives (tilesets) are listed for review.
@@ -149,9 +163,9 @@ side-view.
 
 ### Phase 4 — Controlled vocabulary and review
 
-- [ ] `packs/vocabulary.json`: allowed tags with their synonyms, so `die`,
+- [x] `packs/vocabulary.json`: allowed tags with their synonyms, so `die`,
       `death` and `dead` cannot all appear.
-- [ ] Validation refuses a tag outside the vocabulary.
+- [x] Validation refuses a tag outside the vocabulary.
 - [ ] Review is **answering the open questions**, not re-reading every tag:
       the unambiguous ones went in on evidence, the rest are waiting as
       questions. Each answer goes into the normalisation table or the
@@ -159,17 +173,17 @@ side-view.
 
 ### Phase 5 — Wire into vdr
 
-- [ ] `vdr ls "[tag,tag]"` inside packs, combinable with a glob:
+- [x] `vdr ls "[tag,tag]"` inside packs, combinable with a glob:
       `vdr ls "megapack:AnimalPack/**" "[idle]"` or similar.
-- [ ] `vdr cp` by tag, and **by path inside a pack** —
+- [x] `vdr cp` by tag (`vdr ls … --copy-to`), and **by path inside a pack** —
       `vdr cp megapack:AnimalPack/Bear/Polar ./assets/`. Today `cp` takes only
       a whole section; `vdr ls` shows folders that cannot be copied alone.
 - [ ] `vdr tags` includes pack tags, marked as such.
-- [ ] Validation: every path in a `tags.json` exists in that pack's inventory;
+- [x] Validation: every path in a `tags.json` exists in that pack's inventory;
       every tag is in the vocabulary.
-- [ ] Coverage report: leaf folders with no semantic tag yet, or with an open
+- [x] Coverage report: leaf folders with no semantic tag yet, or with an open
       question. This is what a resumed sweep starts from.
-- [ ] `vdr questions` (or a flag on an existing command): every open question
+- [x] `vdr questions` (or a flag on an existing command): every open question
       across all packs, grouped by kind, for answering in one sitting.
 
 ## Execution

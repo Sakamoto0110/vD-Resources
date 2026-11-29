@@ -1752,28 +1752,36 @@ def cmd_pack(args):
 
 
 def pack_ref(doc, ref):
-    """`pack` or `pack:section` -> (pack, section) -- (None, None) if not a pack.
+    """`pack`, `pack:section` or `pack:path` -> (pack, path) -- (None, None) if not a pack.
 
-    A section is addressed by name rather than by alias: inside a bundle the
-    names are the vendor's, with spaces and brackets, and there are hundreds.
+    The part after the colon is a section, or any folder or file below the
+    section root -- `vdr ls` shows folders like AnimalPack/Bear/Polar, and a
+    folder you can see is one you should be able to copy. Matched without
+    regard to case, since the names are a vendor's on a case-insensitive disk,
+    and returned in the vendor's own spelling.
     """
-    name, sep, section = ref.partition(":")
-    pack = None
-    for p in gen.pack_items_of(doc):
-        if name in (p.get("aliases") or []) or name == os.path.basename(p["path"]):
-            pack = p
-            break
+    name, sep, inside = ref.partition(":")
+    pack = resolve_pack(doc, name)
     if pack is None:
         return None, None
-    if not sep or not section.strip():
+    inside = inside.strip().replace("\\", "/").strip("/")
+    if not sep or not inside:
         return pack, None
-    want = section.strip().lower()
+    want = inside.lower()
     for s in (pack.get("sections") or {}):
         if s.lower() == want:
             return pack, s
-    die("%s has no section %r. It has: %s"
-        % (gen.alias_or_name(pack), section.strip(),
-           ", ".join(sorted(pack.get("sections") or {}))))
+    import packtags
+    known = {}
+    for r in packtags.records(pack):
+        known.setdefault(r["rel"].lower(), r["rel"])
+        for f in packtags.chain(r["rel"])[1:]:
+            known.setdefault(f.lower(), f)
+    if want in known:
+        return pack, known[want]
+    die("%s has no section, folder or file %r. Sections: %s -- `vdr ls %s` shows the rest"
+        % (gen.alias_or_name(pack), inside,
+           ", ".join(sorted(pack.get("sections") or {})), gen.alias_or_name(pack)))
 
 
 def copy_pack(doc, pack, section, dest, yes, force, exclude=None):
@@ -1785,20 +1793,34 @@ def copy_pack(doc, pack, section, dest, yes, force, exclude=None):
     parts = [pack["path"]]
     if section:
         parts += [p for p in (pack.get("section_root") or "", section) if p]
-    src = os.path.join(ROOT, *[p.replace("/", os.sep) for p in parts])
-    if not os.path.isdir(src):
+    src = os.path.join(ROOT, *[seg for p in parts for seg in p.split("/") if seg])
+    if not os.path.exists(src):
         die("not in the store: " + "/".join(parts))
 
     label = "%s:%s" % (gen.alias_or_name(pack), section) if section \
         else gen.alias_or_name(pack)
-    n = (pack.get("sections") or {}).get(section) if section \
-        else pack.get("sprites")
+    if section is None:
+        n = pack.get("sprites")
+    else:
+        # A section's count is in the manifest; a deeper folder's is not.
+        import packtags
+        n = sum(1 for r in packtags.records(pack)
+                if r["rel"] == section or r["rel"].startswith(section + "/"))
 
     if not os.path.isdir(dest):
         die("the destination has to be a folder that exists: " + dest)
     dst = os.path.join(dest, os.path.basename(src))
     if os.path.exists(dst) and not force:
         die("%s already exists -- pass --force to replace it" % dst)
+
+    if os.path.isfile(src):
+        print("%s  ->  %s" % (label, dst))
+        if not confirm("copy?", yes):
+            print("cancelled")
+            return 1
+        shutil.copy2(src, dst)
+        print("copied 1 file into %s" % dest)
+        return 0
 
     print("%s  ->  %s" % (label, dst))
     print("  %s, keeping the folders inside" % gen.plural(n or 0, "sprite"))
@@ -1835,6 +1857,51 @@ def copy_pack(doc, pack, section, dest, yes, force, exclude=None):
     return 0
 
 
+def cmd_questions(args):
+    """Every open question, grouped, for answering in one sitting.
+
+    Nothing ambiguous was resolved by guessing: each of these is a tag left off
+    or a word kept as the vendor wrote it, until the owner decides. An answer
+    goes where it applies everywhere -- vocabulary.json for a word, the pack's
+    tags.json for a folder -- so the same question is never asked twice.
+    """
+    import packtags
+    doc = load()
+    q = packtags.questions(doc)
+    total = sum(len(v) for v in q.values())
+    if not total:
+        print("no open questions")
+    groups = (
+        ("vocabulary", "Words", "answer in packs/vocabulary.json"),
+        ("unknown", "Words with no decision yet", "add them to packs/vocabulary.json"),
+        ("strip", "Strips with no motion word", "set \"strips\" on the folder in that pack's tags.json"),
+        ("decided", "Folders", "answer in that pack's tags.json"),
+    )
+    for key, title, how in groups:
+        items = q[key]
+        if not items:
+            continue
+        if args.kind and args.kind != key:
+            continue
+        print("%s  (%d)  -- %s" % (title, len(items), how))
+        for it in items:
+            where = it.get("token") or "%s:%s" % (it.get("pack", "?"), it.get("folder") or it.get("at", "?"))
+            print("  %s" % where)
+            print("      %s" % it["ask"])
+            if it.get("candidates"):
+                print("      options:  %s" % " | ".join(it["candidates"]))
+            if it.get("evidence"):
+                print("      evidence: %s" % it["evidence"])
+            if it.get("meanwhile"):
+                print("      meanwhile %s" % it["meanwhile"])
+        print()
+    for pack in gen.pack_items_of(doc):
+        if pack.get("leaf_folders"):
+            print("%-14s %d of %d folders fully tagged"
+                  % (gen.alias_or_name(pack), pack["tagged_folders"], pack["leaf_folders"]))
+    return 1 if (total and args.check) else 0
+
+
 def cmd_packs(args):
     doc = load()
     packs = gen.pack_items_of(doc)
@@ -1848,13 +1915,15 @@ def cmd_packs(args):
         print("  at       %s" % p["path"])
         print("  formats  %s" % "  ".join("%s %d" % kv for kv in
                                           sorted((p.get("by_format") or {}).items())))
-        anim = p.get("animated") or 0
-        if anim:
-            print("  animated %d of %s, %s frames in total, longest %d"
-                  % (anim, p.get("sprites", "?"), p.get("frames", "?"),
-                     p.get("max_frames", 0)))
+        gif, strip = p.get("animated") or 0, p.get("strips") or 0
+        if gif or strip:
+            print("  animated %d of %s -- %d GIF or .aseprite, %d strips%s"
+                  % (gif + strip, p.get("sprites", "?"), gif, strip,
+                     ", %d more undecided" % p["strip_doubts"] if p.get("strip_doubts") else ""))
         else:
             print("  animated none")
+        if p.get("leaf_folders"):
+            print("  tagged   %d of %d folders" % (p["tagged_folders"], p["leaf_folders"]))
         print("  licence  %s" % (p.get("license") or "NOT RECORDED"))
         secs = p.get("sections") or []
         if secs:
@@ -1911,8 +1980,18 @@ def glob_re(pattern):
 
 
 def cmd_ls(args):
+    """What is inside the packs, by folder, glob, and tag -- and copy what you see.
+
+    One selection language for looking and for pulling: whatever `vdr ls` lists,
+    `--copy-to` copies, tree intact. The filter runs on the full tag set --
+    path words, measured animation and size, and what tags.json decided.
+    """
+    import packtags
     doc = load()
-    name, sep, pattern = args.target.partition(":")
+    target, selector = args.target or "", args.selector
+    if looks_like_tags(target) and selector is None:
+        target, selector = "", target
+    name, sep, pattern = target.partition(":")
     pack = resolve_pack(doc, name) if name else None
     if pack is not None:
         packs = [pack]
@@ -1921,11 +2000,12 @@ def cmd_ls(args):
             % (name, ", ".join(gen.alias_or_name(p) for p in gen.pack_items_of(doc))))
     else:
         # No pack named: the whole target is a pattern, searched in every pack.
-        packs, pattern = gen.pack_items_of(doc), args.target
+        packs, pattern = gen.pack_items_of(doc), target
     pattern = pattern.strip().replace("\\", "/").strip("/")
     wild = any(c in pattern for c in "*?")
+    want = set(parse_tag_list(selector)) if selector else set()
 
-    total, by_dir = 0, {}
+    picked = []
     for p in packs:
         root = p.get("section_root") or ""
         pat = pattern
@@ -1933,48 +2013,96 @@ def cmd_ls(args):
         if root and pat.lower().startswith(root.lower() + "/"):
             pat = pat[len(root) + 1:]
         rx = glob_re(pat) if wild else None
-        cut = len(root) + 1 if root else 0
-        hits = []
-        for s in pack_inventory(p).get("sprites", []):
-            full = s.get("path", "").replace("\\", "/")
-            rel_ = full[cut:] if cut and full.startswith(root + "/") else full
+        for r in packtags.records(p):
+            rel_ = r["rel"]
             if wild:
-                ok = rx.match(rel_)
-            else:
-                # A plain path is a folder to list beneath, or one file.
-                low, want = rel_.lower(), pat.lower()
-                ok = not want or low == want or low.startswith(want + "/")
-            if ok:
-                hits.append((rel_, full, s))
-        if not hits:
-            continue
-        total += len(hits)
-        if args.abs:
-            for _, full, _ in hits:
-                print(os.path.join(ROOT, p["path"].replace("/", os.sep),
-                                   full.replace("/", os.sep)))
-            continue
-        if args.dirs:
-            for rel_, _, _ in hits:
-                d = rel_.rsplit("/", 1)[0] if "/" in rel_ else "."
-                key = (gen.alias_or_name(p), d)
-                by_dir[key] = by_dir.get(key, 0) + 1
-            continue
-        print("%s  (%s)" % (gen.alias_or_name(p), gen.plural(len(hits), "match", "matches")))
-        for rel_, _, s in sorted(hits, key=lambda h: h[0].lower()):
-            shape = "%sx%s" % (s.get("width", "?"), s.get("height", "?"))
-            fr = s.get("frames") or 1
-            print("  %-60s %-9s %s" % (rel_, shape, "%d frames" % fr if fr > 1 else ""))
-        print()
+                if not rx.match(rel_):
+                    continue
+            elif pat and not (rel_.lower() == pat.lower()
+                              or rel_.lower().startswith(pat.lower() + "/")):
+                continue
+            if want and not ((want & r["tags"]) if args.any else want <= r["tags"]):
+                continue
+            picked.append((p, r))
 
-    if args.dirs and by_dir:
-        for (pk, d), n in sorted(by_dir.items(), key=lambda kv: (kv[0][0], kv[0][1].lower())):
-            print("  %-14s %-56s %d" % (pk, d, n))
-    if not total:
-        print("nothing matches %r" % args.target, file=sys.stderr)
+    if not picked:
+        print("nothing matches %r%s" % (target or "*", " with %s" % selector if selector else ""),
+              file=sys.stderr)
         return 1
-    if not args.abs:
-        print("%s in total" % gen.plural(total, "sprite"))
+
+    if args.copy_to:
+        return _copy_picked(picked, args.copy_to, args.yes, args.force)
+
+    if args.abs:
+        for p, r in picked:
+            print(os.path.join(ROOT, *p["path"].split("/"), *r["full"].split("/")))
+        return 0
+
+    if args.dirs:
+        counts = {}
+        for p, r in picked:
+            key = (gen.alias_or_name(p), packtags.parent(r["rel"]) or ".")
+            counts[key] = counts.get(key, 0) + 1
+        for (pk, d), n in sorted(counts.items(), key=lambda kv: (kv[0][0], kv[0][1].lower())):
+            print("  %-14s %-56s %d" % (pk, d, n))
+        print("%s in total" % gen.plural(len(picked), "sprite"))
+        return 0
+
+    last = None
+    for p, r in sorted(picked, key=lambda pr: (gen.alias_or_name(pr[0]), pr[1]["rel"].lower())):
+        pk = gen.alias_or_name(p)
+        if pk != last:
+            if last is not None:
+                print()
+            n = sum(1 for q, _ in picked if q is p)
+            print("%s  (%s)" % (pk, gen.plural(n, "match", "matches")))
+            last = pk
+        s_ = r["sprite"]
+        if r["strip"]:
+            motion = "strip, %d frames of %dx%d" % (r["strip"]["frames"], *r["strip"]["frame"])
+        elif (s_.get("frames") or 1) > 1:
+            motion = "%d frames" % s_["frames"]
+        elif r["strip_doubt"]:
+            motion = "strip?  (undecided)"
+        else:
+            motion = ""
+        print("  %-58s %-9s %s" % (r["rel"], "%sx%s" % (s_.get("width"), s_.get("height")),
+                                   motion))
+        if args.show_tags:
+            print("      %s" % " ".join(sorted(r["tags"])))
+    print()
+    print("%s in total" % gen.plural(len(picked), "sprite"))
+    return 0
+
+
+def _copy_picked(picked, dest, yes, force):
+    """Copy a selection out, keeping each file's path below its section root.
+
+    The folders are what keep nineteen `idle.png` apart, so they come along. A
+    selection that spans packs lands one folder per pack.
+    """
+    if not os.path.isdir(dest):
+        die("the destination has to be a folder that exists: " + dest)
+    packs_ = {id(p) for p, _ in picked}
+    plan = []
+    for p, r in picked:
+        src = os.path.join(ROOT, *p["path"].split("/"), *r["full"].split("/"))
+        sub = [gen.alias_or_name(p)] if len(packs_) > 1 else []
+        dst = os.path.join(dest, *sub, *r["rel"].split("/"))
+        plan.append((src, dst))
+    clash = [d for _, d in plan if os.path.exists(d)]
+    if clash and not force:
+        die("%s already exist in %s, e.g. %s -- pass --force to overwrite"
+            % (gen.plural(len(clash), "file"), dest, clash[0]))
+    print("about to copy %s into %s, keeping their folders"
+          % (gen.plural(len(plan), "sprite"), dest))
+    if not confirm("copy?", yes):
+        print("cancelled")
+        return 1
+    for src, dst in plan:
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copy2(src, dst)
+    print("copied %s" % gen.plural(len(plan), "file"))
     return 0
 
 
@@ -2239,12 +2367,23 @@ def build_parser():
     p.add_argument("--yes", action="store_true")
     p.set_defaults(fn=cmd_pack)
 
-    p = sub.add_parser("ls", help="what is inside a pack, by folder or glob")
-    p.add_argument("target",
-                   help="pack, pack:folder, pack:glob, or a glob across every pack. "
-                        "`*` stays in one folder, `**` crosses any number")
+    p = sub.add_parser("questions", help="every open tagging question, for the owner to decide")
+    p.add_argument("--kind", choices=["vocabulary", "unknown", "strip", "decided"])
+    p.add_argument("--check", action="store_true", help="exit 1 while any are open")
+    p.set_defaults(fn=cmd_questions)
+
+    p = sub.add_parser("ls", help="what is inside the packs, by folder, glob or tag")
+    p.add_argument("target", nargs="?",
+                   help="pack, pack:folder, pack:glob, a glob across every pack, or "
+                        "[tag,tag]. `*` stays in one folder, `**` crosses any number")
+    p.add_argument("selector", nargs="?", help="[tag,tag] to filter the target by")
+    p.add_argument("--any", action="store_true", help="match any tag, not all")
+    p.add_argument("--show-tags", action="store_true", help="print each sprite's tags")
     p.add_argument("--abs", action="store_true", help="absolute paths only, for piping")
     p.add_argument("--dirs", action="store_true", help="count matches per folder instead")
+    p.add_argument("--copy-to", metavar="DIR", help="copy the selection, folders kept")
+    p.add_argument("--force", action="store_true", help="overwrite files in --copy-to")
+    p.add_argument("--yes", action="store_true", help="do not ask before --copy-to")
     p.set_defaults(fn=cmd_ls)
 
     p = sub.add_parser("packs", help="the third-party bundles held whole")

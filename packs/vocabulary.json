@@ -1,0 +1,1496 @@
+{
+  "schema": "pack-vocabulary/1",
+  "about": "How raw words from pack paths become tags. Every token a path yields must have a decision here: a list of canonical tags, or [] for packaging noise. A token with no decision is an open question, never a guess -- see `questions`. An answer is written back into `tokens`, so it holds for every pack and is never asked twice.",
+  "tokens": {
+    "a": [],
+    "ability": [
+      "ability"
+    ],
+    "agave": [
+      "agave"
+    ],
+    "algea": [
+      "algae"
+    ],
+    "all": [],
+    "aloe": [
+      "aloe"
+    ],
+    "and": [],
+    "animal": [
+      "animal"
+    ],
+    "animals": [
+      "animal"
+    ],
+    "animated": [
+      "animated"
+    ],
+    "armor": [
+      "armor"
+    ],
+    "armored": [
+      "armor"
+    ],
+    "armory": [
+      "armory"
+    ],
+    "atlas": [
+      "spritesheet"
+    ],
+    "attack": [
+      "attack"
+    ],
+    "aug": [],
+    "autum": [
+      "autumn"
+    ],
+    "autumn": [
+      "autumn"
+    ],
+    "b": [],
+    "back": [
+      "back"
+    ],
+    "badger": [
+      "badger"
+    ],
+    "ball": [
+      "ball"
+    ],
+    "balls": [
+      "ball"
+    ],
+    "bambu": [
+      "bamboo"
+    ],
+    "bannerrr": [
+      "banner"
+    ],
+    "bar": [],
+    "bark": [
+      "bark"
+    ],
+    "barking": [
+      "bark"
+    ],
+    "base": [],
+    "bat": [
+      "bat"
+    ],
+    "bathroom": [
+      "bathroom"
+    ],
+    "bathtab": [
+      "bathtub"
+    ],
+    "batman": [
+      "batman"
+    ],
+    "bear": [
+      "bear"
+    ],
+    "beard": [
+      "beard"
+    ],
+    "bears": [],
+    "bed": [
+      "bed"
+    ],
+    "bedroompng": [
+      "bedroom"
+    ],
+    "beds": [
+      "bed"
+    ],
+    "big": [
+      "big"
+    ],
+    "birch": [
+      "birch"
+    ],
+    "bird": [
+      "bird"
+    ],
+    "birds": [
+      "bird"
+    ],
+    "bishop": [
+      "bishop"
+    ],
+    "black": [
+      "black"
+    ],
+    "blackand": [
+      "black"
+    ],
+    "blink": [
+      "blink"
+    ],
+    "blinking": [
+      "blink"
+    ],
+    "blocks": [
+      "block"
+    ],
+    "blue": [
+      "blue"
+    ],
+    "boar": [
+      "boar"
+    ],
+    "board": [
+      "board"
+    ],
+    "boardd": [
+      "board"
+    ],
+    "boardoutside": [
+      "board"
+    ],
+    "boards": [
+      "board"
+    ],
+    "bones": [
+      "bone"
+    ],
+    "bonu": [],
+    "bonus": [],
+    "bookcases": [
+      "bookcase"
+    ],
+    "books": [
+      "book"
+    ],
+    "boots": [
+      "boot"
+    ],
+    "born": [
+      "born"
+    ],
+    "botany": [
+      "botany"
+    ],
+    "bovine": [
+      "bovine"
+    ],
+    "bowl": [
+      "bowl"
+    ],
+    "bowls": [
+      "bowl"
+    ],
+    "box": [
+      "box"
+    ],
+    "boxes": [
+      "box"
+    ],
+    "break": [
+      "break"
+    ],
+    "brown": [
+      "brown"
+    ],
+    "brownrocks": [
+      "brown",
+      "rock"
+    ],
+    "brush": [
+      "brush"
+    ],
+    "bundle": [],
+    "bunny": [
+      "bunny"
+    ],
+    "c": [],
+    "cabt": [
+      "cat"
+    ],
+    "cactus": [
+      "cactus"
+    ],
+    "cactust": [
+      "cactus"
+    ],
+    "cages": [
+      "cage"
+    ],
+    "candle": [
+      "candle"
+    ],
+    "canine": [
+      "canine"
+    ],
+    "canines": [
+      "canine"
+    ],
+    "carpets": [
+      "carpet"
+    ],
+    "cat": [
+      "cat"
+    ],
+    "catb": [
+      "cat"
+    ],
+    "catd": [
+      "cat"
+    ],
+    "catfood": [
+      "food"
+    ],
+    "catroom": [
+      "cat",
+      "room"
+    ],
+    "cats": [
+      "cat"
+    ],
+    "catsick": [
+      "cat",
+      "sick"
+    ],
+    "catt": [
+      "cat"
+    ],
+    "cattt": [
+      "cat"
+    ],
+    "catttt": [
+      "cat"
+    ],
+    "cattttt": [
+      "cat"
+    ],
+    "catwith": [
+      "cat"
+    ],
+    "character": [
+      "character"
+    ],
+    "chess": [
+      "chess"
+    ],
+    "chessss": [
+      "chess"
+    ],
+    "chestplate": [
+      "chestplate"
+    ],
+    "chests": [
+      "chest"
+    ],
+    "chick": [
+      "chick"
+    ],
+    "chicken": [
+      "chicken"
+    ],
+    "chiken": [
+      "chicken"
+    ],
+    "chilling": [
+      "chill"
+    ],
+    "christmas": [
+      "christmas"
+    ],
+    "classical": [],
+    "coffee": [
+      "coffee"
+    ],
+    "collar": [
+      "collar"
+    ],
+    "color": [],
+    "colors": [],
+    "complete": [],
+    "cool": [
+      "cool"
+    ],
+    "copy": [],
+    "corals": [
+      "coral"
+    ],
+    "cover": [
+      "preview"
+    ],
+    "cozy": [
+      "cozy"
+    ],
+    "crab": [
+      "crab"
+    ],
+    "cry": [
+      "cry"
+    ],
+    "crying": [
+      "cry"
+    ],
+    "cups": [
+      "cup"
+    ],
+    "cute": [
+      "cute"
+    ],
+    "cyber": [
+      "cyber"
+    ],
+    "d": [],
+    "dalmatian": [
+      "dalmatian"
+    ],
+    "dance": [
+      "dance"
+    ],
+    "dark": [
+      "dark"
+    ],
+    "dash": [
+      "dash"
+    ],
+    "dead": [
+      "dead"
+    ],
+    "death": [
+      "die"
+    ],
+    "decoration": [
+      "decoration"
+    ],
+    "decorations": [
+      "decoration"
+    ],
+    "decorationss": [
+      "decoration"
+    ],
+    "decorative": [
+      "decoration"
+    ],
+    "demonic": [
+      "demonic"
+    ],
+    "desert": [
+      "desert"
+    ],
+    "desertpack": [
+      "desert"
+    ],
+    "desks": [
+      "desk"
+    ],
+    "die": [
+      "die"
+    ],
+    "different": [],
+    "dino": [
+      "dino"
+    ],
+    "direction": [
+      "direction"
+    ],
+    "directions": [
+      "direction"
+    ],
+    "dock": [
+      "dock"
+    ],
+    "doctor": [
+      "witch-doctor"
+    ],
+    "dog": [
+      "dog"
+    ],
+    "dogs": [
+      "dog"
+    ],
+    "doors": [
+      "door"
+    ],
+    "down": [],
+    "dragon": [
+      "dragon"
+    ],
+    "dragonhpbar": [
+      "dragon",
+      "hp-bar"
+    ],
+    "drawers": [
+      "drawer"
+    ],
+    "dying": [
+      "die"
+    ],
+    "e": [],
+    "eating": [
+      "eat"
+    ],
+    "egypt": [
+      "egypt"
+    ],
+    "elegant": [
+      "elegant"
+    ],
+    "emoticons": [
+      "emoticon"
+    ],
+    "empty": [
+      "empty"
+    ],
+    "end": [
+      "end"
+    ],
+    "environment": [
+      "environment"
+    ],
+    "equipment": [
+      "equipment"
+    ],
+    "event": [],
+    "example": [
+      "example"
+    ],
+    "examples": [
+      "example"
+    ],
+    "examplesushiset": [
+      "example",
+      "sushi"
+    ],
+    "examplssde": [
+      "example"
+    ],
+    "examplssdje": [
+      "example"
+    ],
+    "excited": [
+      "excited"
+    ],
+    "extra": [],
+    "eye": [
+      "eye"
+    ],
+    "eyes": [
+      "eye"
+    ],
+    "eyesight": [],
+    "f": [],
+    "fairytale": [
+      "fairytale"
+    ],
+    "falling": [],
+    "fantasy": [
+      "fantasy"
+    ],
+    "fish": [
+      "fish"
+    ],
+    "fishing": [
+      "fishing"
+    ],
+    "flowerfood": [
+      "food"
+    ],
+    "flowers": [
+      "flower"
+    ],
+    "fly": [
+      "fly"
+    ],
+    "font": [
+      "font"
+    ],
+    "food": [
+      "food"
+    ],
+    "foods": [
+      "food"
+    ],
+    "forest": [
+      "forest"
+    ],
+    "fox": [
+      "fox"
+    ],
+    "frames": [
+      "frame"
+    ],
+    "free": [],
+    "freebies": [],
+    "freeze": [
+      "freeze"
+    ],
+    "freshand": [
+      "fresh"
+    ],
+    "frogger": [
+      "frogger"
+    ],
+    "front": [
+      "front"
+    ],
+    "fruits": [
+      "fruit"
+    ],
+    "full": [],
+    "furnitures": [
+      "furniture"
+    ],
+    "fx": [
+      "effect"
+    ],
+    "g": [],
+    "general": [],
+    "generator": [],
+    "gfcnfg": [],
+    "ghost": [
+      "ghost"
+    ],
+    "gif": [],
+    "gifffe": [],
+    "gifs": [],
+    "gloves": [
+      "glove"
+    ],
+    "gold": [
+      "gold"
+    ],
+    "golden": [
+      "golden"
+    ],
+    "goldpng": [
+      "gold"
+    ],
+    "golem": [
+      "golem"
+    ],
+    "gollux": [
+      "gollux"
+    ],
+    "grass": [
+      "grass"
+    ],
+    "grassand": [
+      "grass"
+    ],
+    "gray": [
+      "gray"
+    ],
+    "green": [
+      "green"
+    ],
+    "grey": [
+      "gray"
+    ],
+    "grizzly": [
+      "grizzly"
+    ],
+    "ground": [
+      "ground"
+    ],
+    "grounds": [],
+    "hair": [
+      "hair"
+    ],
+    "halloween": [
+      "halloween"
+    ],
+    "happy": [
+      "happy"
+    ],
+    "hat": [
+      "hat"
+    ],
+    "hause": [
+      "house"
+    ],
+    "heal": [
+      "heal"
+    ],
+    "healing": [
+      "heal"
+    ],
+    "hide": [
+      "hide"
+    ],
+    "hit": [
+      "hurt"
+    ],
+    "home": [
+      "house"
+    ],
+    "homes": [
+      "house"
+    ],
+    "horned": [
+      "horned"
+    ],
+    "horror": [
+      "horror"
+    ],
+    "horse": [
+      "horse"
+    ],
+    "hp": [
+      "hp-bar"
+    ],
+    "humans": [
+      "human"
+    ],
+    "hurt": [
+      "hurt"
+    ],
+    "husky": [
+      "husky"
+    ],
+    "huskybark": [
+      "husky",
+      "bark"
+    ],
+    "i": [],
+    "ice": [
+      "ice"
+    ],
+    "icons": [
+      "icon"
+    ],
+    "idle": [
+      "idle"
+    ],
+    "ii": [],
+    "individual": [],
+    "insects": [
+      "insect"
+    ],
+    "interface": [
+      "ui"
+    ],
+    "iron": [
+      "iron"
+    ],
+    "items": [],
+    "joshua": [
+      "joshua-tree"
+    ],
+    "jul": [],
+    "july": [],
+    "jump": [
+      "jump"
+    ],
+    "jumping": [
+      "jump"
+    ],
+    "kid": [
+      "kid"
+    ],
+    "king": [
+      "king"
+    ],
+    "kitchen": [
+      "kitchen"
+    ],
+    "kitties": [
+      "kitten"
+    ],
+    "lamp": [
+      "lamp"
+    ],
+    "lamps": [
+      "lamp"
+    ],
+    "lay": [
+      "lie-down"
+    ],
+    "layer": [
+      "layer"
+    ],
+    "layers": [
+      "layer"
+    ],
+    "leash": [
+      "leash"
+    ],
+    "leaves": [
+      "leaf"
+    ],
+    "left": [
+      "left"
+    ],
+    "leggings": [
+      "leggings"
+    ],
+    "lie": [
+      "lie-down"
+    ],
+    "light": [
+      "light"
+    ],
+    "lighter": [
+      "light"
+    ],
+    "little": [],
+    "livingroom": [
+      "living-room"
+    ],
+    "logos": [
+      "logo"
+    ],
+    "loop": [
+      "loop"
+    ],
+    "magic": [
+      "magic"
+    ],
+    "maker": [],
+    "map": [
+      "tileset"
+    ],
+    "maple": [
+      "maple"
+    ],
+    "mask": [
+      "mask"
+    ],
+    "materials": [],
+    "may": [],
+    "meat": [
+      "meat"
+    ],
+    "mediavel": [
+      "medieval"
+    ],
+    "medieval": [
+      "medieval"
+    ],
+    "mega": [],
+    "miscellaneous": [],
+    "mochi": [
+      "mochi"
+    ],
+    "modern": [
+      "modern"
+    ],
+    "monster": [
+      "monster"
+    ],
+    "mount": [
+      "mount"
+    ],
+    "mouse": [
+      "mouse"
+    ],
+    "move": [
+      "move"
+    ],
+    "nasta": [
+      "nasta"
+    ],
+    "night": [
+      "knight"
+    ],
+    "no": [],
+    "november": [],
+    "ocean": [
+      "ocean"
+    ],
+    "of": [],
+    "off": [
+      "dismount"
+    ],
+    "old": [
+      "old-version"
+    ],
+    "on": [],
+    "orange": [
+      "orange"
+    ],
+    "outline": [
+      "outline"
+    ],
+    "outside": [],
+    "overview": [
+      "preview"
+    ],
+    "pack": [],
+    "packs": [],
+    "paid": [],
+    "paintings": [
+      "painting"
+    ],
+    "palm": [
+      "palm"
+    ],
+    "palmtrees": [
+      "palm",
+      "tree"
+    ],
+    "panda": [
+      "panda"
+    ],
+    "paper": [
+      "paper"
+    ],
+    "parrot": [
+      "parrot"
+    ],
+    "paste": [
+      "paste"
+    ],
+    "pastel": [
+      "pastel"
+    ],
+    "pawn": [
+      "pawn"
+    ],
+    "pearls": [
+      "pearl"
+    ],
+    "pebble": [
+      "pebble"
+    ],
+    "peck": [
+      "peck"
+    ],
+    "pengu": [
+      "pengu"
+    ],
+    "penguin": [
+      "penguin"
+    ],
+    "phurold": [
+      "phurold"
+    ],
+    "pieces": [
+      "piece"
+    ],
+    "pig": [
+      "pig"
+    ],
+    "piggy": [
+      "pig"
+    ],
+    "pine": [
+      "pine"
+    ],
+    "pink": [
+      "pink"
+    ],
+    "pixel": [],
+    "plant": [
+      "plant"
+    ],
+    "plants": [
+      "plant"
+    ],
+    "platinum": [
+      "platinum"
+    ],
+    "play": [
+      "playground"
+    ],
+    "player": [
+      "player"
+    ],
+    "plus": [],
+    "png": [],
+    "pochi": [
+      "pochi"
+    ],
+    "polar": [
+      "polar"
+    ],
+    "poplar": [
+      "poplar"
+    ],
+    "potions": [
+      "potion"
+    ],
+    "pre": [],
+    "preview": [
+      "preview"
+    ],
+    "props": [
+      "prop"
+    ],
+    "purple": [
+      "purple"
+    ],
+    "queen": [
+      "queen"
+    ],
+    "rabbit": [
+      "rabbit"
+    ],
+    "raise": [
+      "raise"
+    ],
+    "rat": [
+      "rat"
+    ],
+    "ray": [
+      "ray"
+    ],
+    "red": [
+      "red"
+    ],
+    "reindeer": [
+      "reindeer"
+    ],
+    "reset": [
+      "reset"
+    ],
+    "resting": [
+      "rest"
+    ],
+    "retro": [
+      "retro"
+    ],
+    "rex": [
+      "t-rex"
+    ],
+    "ribbon": [
+      "ribbon"
+    ],
+    "rider": [
+      "rider"
+    ],
+    "right": [
+      "right"
+    ],
+    "rock": [
+      "rock"
+    ],
+    "rocks": [
+      "rock"
+    ],
+    "rook": [
+      "rook"
+    ],
+    "room": [
+      "room"
+    ],
+    "rooms": [
+      "room"
+    ],
+    "rotate": [
+      "rotate"
+    ],
+    "rudolph": [
+      "rudolph"
+    ],
+    "run": [
+      "run"
+    ],
+    "running": [
+      "run"
+    ],
+    "sad": [
+      "sad"
+    ],
+    "sakura": [
+      "sakura"
+    ],
+    "sakuratree": [
+      "sakura",
+      "tree"
+    ],
+    "scene": [],
+    "scratch": [
+      "scratch"
+    ],
+    "scroller": [
+      "tileset"
+    ],
+    "sea": [
+      "ocean"
+    ],
+    "seasons": [],
+    "set": [],
+    "sgift": [],
+    "shadow": [
+      "shadow"
+    ],
+    "shampoo": [
+      "shampoo"
+    ],
+    "she": [],
+    "sheet": [
+      "spritesheet"
+    ],
+    "shells": [
+      "shell"
+    ],
+    "siamese": [
+      "siamese"
+    ],
+    "sick": [
+      "sick"
+    ],
+    "side": [
+      "side"
+    ],
+    "single": [],
+    "sit": [
+      "sit"
+    ],
+    "sitting": [
+      "sit"
+    ],
+    "sittingb": [
+      "sit"
+    ],
+    "sittingd": [
+      "sit"
+    ],
+    "sittingg": [
+      "sit"
+    ],
+    "sittinggg": [
+      "sit"
+    ],
+    "sittingggg": [
+      "sit"
+    ],
+    "skeleton": [
+      "skeleton"
+    ],
+    "skeletons": [
+      "skeleton"
+    ],
+    "skill": [
+      "skill"
+    ],
+    "skills": [
+      "skill"
+    ],
+    "skins": [
+      "skin"
+    ],
+    "skull": [
+      "skull"
+    ],
+    "sleep": [
+      "sleep"
+    ],
+    "sleeping": [
+      "sleep"
+    ],
+    "sleepy": [
+      "sleepy"
+    ],
+    "slime": [
+      "slime"
+    ],
+    "small": [
+      "small"
+    ],
+    "snacks": [
+      "snack"
+    ],
+    "sniff": [
+      "sniff"
+    ],
+    "snow": [
+      "snow"
+    ],
+    "snowman": [
+      "snowman"
+    ],
+    "snowmen": [
+      "snowman"
+    ],
+    "so": [],
+    "sofa": [
+      "sofa"
+    ],
+    "sofas": [
+      "sofa"
+    ],
+    "soft": [],
+    "spiked": [
+      "spiked"
+    ],
+    "spit": [
+      "spit"
+    ],
+    "spring": [
+      "spring"
+    ],
+    "sprite": [],
+    "sprites": [],
+    "spritesheets": [
+      "spritesheet"
+    ],
+    "start": [
+      "start"
+    ],
+    "steampunk": [
+      "steampunk"
+    ],
+    "steel": [
+      "steel"
+    ],
+    "stomp": [
+      "stomp"
+    ],
+    "stone": [
+      "stone"
+    ],
+    "stop": [
+      "stop"
+    ],
+    "struct": [
+      "structure"
+    ],
+    "stuffs": [],
+    "summer": [
+      "summer"
+    ],
+    "surprised": [
+      "surprised"
+    ],
+    "sushi": [
+      "sushi"
+    ],
+    "sushiiiiset": [
+      "sushi"
+    ],
+    "sushipack": [
+      "sushi"
+    ],
+    "sword": [
+      "sword"
+    ],
+    "tables": [
+      "table"
+    ],
+    "talking": [
+      "talk"
+    ],
+    "teddy": [
+      "teddy-bear"
+    ],
+    "texture": [
+      "texture"
+    ],
+    "the": [],
+    "theme": [],
+    "thinking": [
+      "think"
+    ],
+    "thought": [
+      "think"
+    ],
+    "three": [],
+    "thumbnail": [
+      "preview"
+    ],
+    "tickle": [
+      "tickle"
+    ],
+    "tiger": [
+      "tiger"
+    ],
+    "tile": [
+      "tile"
+    ],
+    "tiles": [
+      "tileset"
+    ],
+    "tileset": [
+      "tileset"
+    ],
+    "together": [],
+    "tongue": [
+      "tongue"
+    ],
+    "toy": [
+      "toy"
+    ],
+    "toys": [
+      "toy"
+    ],
+    "toyss": [
+      "toy"
+    ],
+    "tree": [
+      "tree"
+    ],
+    "trees": [
+      "tree"
+    ],
+    "tri": [
+      "triceratops"
+    ],
+    "tumbleweeds": [
+      "tumbleweed"
+    ],
+    "tundra": [
+      "tundra"
+    ],
+    "turtle": [
+      "turtle"
+    ],
+    "tx": [],
+    "type": [],
+    "ui": [
+      "ui"
+    ],
+    "update": [],
+    "updated": [],
+    "upgrade": [
+      "upgrade"
+    ],
+    "user": [
+      "ui"
+    ],
+    "v": [],
+    "vegetables": [
+      "vegetable"
+    ],
+    "versions": [],
+    "vitamin": [
+      "vitamin"
+    ],
+    "vitamins": [
+      "vitamin"
+    ],
+    "waiting": [
+      "wait"
+    ],
+    "walk": [
+      "walk"
+    ],
+    "walking": [
+      "walk"
+    ],
+    "wall": [
+      "wall"
+    ],
+    "walland": [
+      "wall"
+    ],
+    "walll": [
+      "wall"
+    ],
+    "wallwatches": [
+      "wall",
+      "clock"
+    ],
+    "warm": [
+      "warm"
+    ],
+    "water": [
+      "water"
+    ],
+    "wave": [
+      "wave"
+    ],
+    "whatsinside": [
+      "preview"
+    ],
+    "white": [
+      "white"
+    ],
+    "willow": [
+      "willow"
+    ],
+    "windows": [
+      "window"
+    ],
+    "winter": [
+      "winter"
+    ],
+    "witch": [
+      "witch"
+    ],
+    "with": [],
+    "wolf": [
+      "wolf"
+    ],
+    "wood": [
+      "wood"
+    ],
+    "woods": [
+      "forest"
+    ],
+    "x": [],
+    "yellow": [
+      "yellow"
+    ],
+    "yelloww": [
+      "yellow"
+    ],
+    "yoga": [
+      "yoga"
+    ],
+    "zip": []
+  },
+  "questions": [
+    {
+      "token": "dead",
+      "kind": "merge",
+      "ask": "Merge `dead` into `die`?",
+      "candidates": [
+        "merge into die",
+        "keep dead separate"
+      ],
+      "evidence": "Dead.png is 64x64, one frame -- a static dead pose. Death.png is 384x32, a 12-frame strip -- the act of dying. Dead1.png and Dead2.png are strips, so the vendor uses `dead` for both.",
+      "meanwhile": "tagged as `dead`, the vendor's own word"
+    },
+    {
+      "token": "rabbit",
+      "kind": "merge",
+      "ask": "`rabbit` and `bunny` are the same animal. Merge, and if so which word wins?",
+      "candidates": [
+        "bunny",
+        "rabbit",
+        "keep both"
+      ],
+      "evidence": "`Bunny` is AnimalPack's word (69 sprites, cute style); `Rabbit` is Monster Pack's (Updated Rabbit, Rabbit Horned -- a monster).",
+      "meanwhile": "tagged as `rabbit`, the vendor's own word"
+    },
+    {
+      "token": "collor",
+      "kind": "meaning",
+      "ask": "Is `collor` a typo of *collar* or of *color*?",
+      "candidates": [
+        "collar",
+        "color"
+      ],
+      "evidence": "CatClassical/BlackCollor, GreenCollor, OrangeCollor... -- with a sibling folder spelled BlueCollar, while the same vendor spells ThreeColorPaid correctly. One edit from either word. The contact sheet should show whether these cats wear coloured collars.",
+      "meanwhile": "left off -- not tagged until decided"
+    },
+    {
+      "token": "dasb",
+      "kind": "meaning",
+      "ask": "Is `dasb` a typo of `dash`?",
+      "candidates": [
+        "dash",
+        "something else"
+      ],
+      "evidence": "BirdDasb.png, 64x16 (4 frames of 16x16), in every Birds colour folder. Parrots in the same pack name the move `Dash`.",
+      "meanwhile": "left off -- not tagged until decided"
+    },
+    {
+      "token": "liking",
+      "kind": "meaning",
+      "ask": "Is `liking` *licking* (grooming) or *liking* (affection)?",
+      "candidates": [
+        "lick",
+        "like"
+      ],
+      "evidence": "Liking.png in Bunny and Cat folders: 160x32 and 576x32 strips.",
+      "meanwhile": "left off -- not tagged until decided"
+    },
+    {
+      "token": "lightning",
+      "kind": "meaning",
+      "ask": "`ChristmasTree/Lightning` -- Christmas *lights*, or lightning?",
+      "candidates": [
+        "lights",
+        "lightning"
+      ],
+      "evidence": "Two files, inside the Christmas tree folder next to Balls and Tree. As a tag, `lightning` would answer a search for lightning-bolt effects with tree lights.",
+      "meanwhile": "left off -- not tagged until decided"
+    },
+    {
+      "token": "mc",
+      "kind": "meaning",
+      "ask": "Is `MC` *Minecraft* (as in Minecraft-style blocks)?",
+      "candidates": [
+        "minecraft",
+        "something else"
+      ],
+      "evidence": "sprites-free section `4`: MCBlocksBlackOutline.png and MCBlocksColorOutline.png, 576x1728.",
+      "meanwhile": "left off -- not tagged until decided"
+    }
+  ],
+  "measured": [
+    "animated",
+    "strip",
+    "size-16",
+    "size-32",
+    "size-48",
+    "size-64",
+    "size-128",
+    "size-large"
+  ],
+  "motion": [
+    "idle",
+    "attack",
+    "die",
+    "dead",
+    "hurt",
+    "run",
+    "walk",
+    "jump",
+    "fly",
+    "sleep",
+    "sleepy",
+    "sit",
+    "eat",
+    "dash",
+    "sniff",
+    "bark",
+    "blink",
+    "lie-down",
+    "scratch",
+    "rotate",
+    "dance",
+    "cry",
+    "happy",
+    "sad",
+    "excited",
+    "surprised",
+    "wait",
+    "chill",
+    "tickle",
+    "talk",
+    "think",
+    "wave",
+    "rest",
+    "yoga",
+    "hide",
+    "peck",
+    "freeze",
+    "ray",
+    "spit",
+    "tongue",
+    "heal",
+    "stomp",
+    "break",
+    "reset",
+    "upgrade",
+    "ability",
+    "skill",
+    "move",
+    "mount",
+    "dismount",
+    "raise",
+    "stop",
+    "start",
+    "loop",
+    "end",
+    "born",
+    "sick",
+    "animated"
+  ],
+  "semantic": {
+    "kind": [
+      "creature",
+      "prop",
+      "plant",
+      "terrain",
+      "ui",
+      "icon",
+      "effect",
+      "scene"
+    ],
+    "view": [
+      "top-down",
+      "side-view"
+    ]
+  }
+}

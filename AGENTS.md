@@ -233,6 +233,42 @@ vdr ls "megapack:**/*.gif" --abs             # absolute paths, for piping
 Paths are shown relative to the pack's sections, without the vendor's wrapper
 folder; typing the wrapper in works too.
 
+**Every sprite in a pack is tagged**, and `vdr ls` filters on the tags:
+
+```bash
+vdr ls "[bear,idle]"                          # by tag, across every pack
+vdr ls megapack:AnimalPack "[attack]"         # a folder, filtered by tag
+vdr ls "[cat,die]" --show-tags                # see each sprite's tags
+vdr ls "[bear,idle]" --copy-to ./assets/      # copy exactly what was listed
+vdr cp megapack:AnimalPack/Bear/Polar ./assets/   # any folder or file, not only a section
+```
+
+A listed animation strip says how to slice it: `strip, 6 frames of 32x32`.
+
+Tags come in three layers, and only the last is stored:
+
+- **path** — the words in folders and filename, through `packs/vocabulary.json`.
+  Every word must have a decision there; one without is a question.
+- **measured** — `animated`, `strip` (a row of equal squares named with a motion
+  word), `size-16` … `size-large`. Recomputed from the inventory every time.
+- **decided** — what a person added or removed, per folder, in
+  `packs/<pack>/tags.json`. A folder's entry applies to everything beneath it.
+
+**Ambiguity is never resolved by guessing.** A word whose meaning is unclear
+is left off; a word that might merge with another is kept as the vendor wrote
+it; a strip with no motion word is not called an animation. All of them are
+listed by `vdr questions`, for the owner to decide:
+
+```bash
+vdr questions                 # every open question, grouped, with evidence
+vdr questions --kind strip    # just one group
+```
+
+Answers go where they apply everywhere — a word into `vocabulary.json`, a
+folder into its pack's `tags.json` — so nothing is asked twice. **Do not answer
+a question yourself to make it go away**: it is open because the evidence did
+not settle it.
+
 Pull a section out with `pack:section` — the folders inside it come along,
 which is not cosmetic: `idle.png` occurs nine times inside one section alone,
 and those folders are the only thing keeping them apart.

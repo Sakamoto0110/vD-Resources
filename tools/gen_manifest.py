@@ -264,8 +264,30 @@ def scan_packs():
                 loose += 1
         info["sections"] = dict(sorted(sections.items()))
         info["loose"] = loose
+        info.update(_pack_tag_summary(info))
         out.append(info)
     return out
+
+
+def _pack_tag_summary(info):
+    """Animation and tagging progress, from the tags engine rather than the inventory.
+
+    The inventory counts only GIF and .aseprite frames, which made 579 animation
+    strips in one pack invisible: it said 21 sprites move when 600 do. The count
+    depends on packs/vocabulary.json -- a motion word is what turns a row of
+    squares into an animation -- so it is recomputed on every scan.
+    """
+    import packtags                         # late: packtags imports this module
+    if not os.path.exists(packtags.VOCAB_PATH) or not info.get("inventory"):
+        return {}
+    recs = packtags.records(info)
+    covered, leaves, _ = packtags.coverage(info, recs)
+    return {
+        "strips": sum(1 for r in recs if r["strip"]),
+        "strip_doubts": sum(1 for r in recs if r["strip_doubt"]),
+        "tagged_folders": covered,
+        "leaf_folders": leaves,
+    }
 
 
 def common_dir(paths):
@@ -575,8 +597,10 @@ def validate_refs(doc):
 
 def validate(doc):
     """Everything that must hold before either manifest is written."""
+    import packtags                         # late: packtags imports this module
     return (validate_aliases(doc) + validate_refs(doc)
-            + validate_unique_content(doc) + validate_packs(doc))
+            + validate_unique_content(doc) + validate_packs(doc)
+            + packtags.validate(doc))
 
 
 # --------------------------------------------------------------------------- #
@@ -676,8 +700,8 @@ def render_md(doc):
                  "and its own `inventory.json` carries the per-sprite detail. Inside, a sprite "
                  "is addressed by section and path, not by a global alias.")
         L.append("")
-        L.append("| Pack | Sprites | Animated | Formats | Sections | Size | Licence |")
-        L.append("|---|---|---|---|---|---|---|")
+        L.append("| Pack | Sprites | Animated | Tagged | Formats | Sections | Size | Licence |")
+        L.append("|---|---|---|---|---|---|---|---|")
         for p_ in packs:
             fmt = " · ".join("%s %d" % (k, v)
                              for k, v in sorted((p_.get("by_format") or {}).items()))
@@ -685,12 +709,14 @@ def render_md(doc):
             lic = p_.get("license") or "**not recorded**"
             if p_.get("license_file"):
                 lic += " ([text](%s))" % p_["license_file"]
-            anim = p_.get("animated") or 0
-            cell = "—" if not anim else ("%d, %s frames (longest %d)"
-                                         % (anim, p_.get("frames", "?"),
-                                            p_.get("max_frames", 0)))
-            L.append("| [`%s`](%s) | %s | %s | %s | %s | %s | %s |"
-                     % (alias_or_name(p_), p_["path"], p_.get("sprites", "?"), cell,
+            gif, strip = p_.get("animated") or 0, p_.get("strips") or 0
+            cell = "—" if not (gif or strip) else "%d (%d GIF, %d strips%s)" % (
+                gif + strip, gif, strip,
+                ", %d undecided" % p_["strip_doubts"] if p_.get("strip_doubts") else "")
+            tagged = ("%d of %d folders" % (p_["tagged_folders"], p_["leaf_folders"])
+                      if p_.get("leaf_folders") else "—")
+            L.append("| [`%s`](%s) | %s | %s | %s | %s | %s | %s | %s |"
+                     % (alias_or_name(p_), p_["path"], p_.get("sprites", "?"), cell, tagged,
                         fmt or "—", secs or "—", fmt_bytes(p_.get("bytes", 0)), lic))
         L.append("")
         for p_ in packs:

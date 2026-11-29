@@ -3880,7 +3880,11 @@
           "EnvironmentPack": 179,
           "UI Bundle": 18
         },
-        "loose": 0
+        "loose": 0,
+        "strips": 579,
+        "strip_doubts": 60,
+        "tagged_folders": 1,
+        "leaf_folders": 160
       },
       {
         "path": "packs/sprites-free",
@@ -3938,7 +3942,11 @@
           "Tileset Scroller - Summer": 2,
           "UI Packs": 20
         },
-        "loose": 23
+        "loose": 23,
+        "strips": 118,
+        "strip_doubts": 6,
+        "tagged_folders": 11,
+        "leaf_folders": 58
       },
       {
         "path": "packs/topdown-basic",
@@ -3969,7 +3977,11 @@
         "sections": {
           "Texture": 11
         },
-        "loose": 1
+        "loose": 1,
+        "strips": 0,
+        "strip_doubts": 0,
+        "tagged_folders": 2,
+        "leaf_folders": 3
       }
     ]
   }
