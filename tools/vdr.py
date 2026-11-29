@@ -1479,7 +1479,8 @@ def cmd_cp(args):
     # there are none, by design.
     pack, section = pack_ref(doc, args.alias)
     if pack is not None:
-        return copy_pack(doc, pack, section, args.dest, args.yes, args.force)
+        return copy_pack(doc, pack, section, args.dest, args.yes,
+                         args.force, args.exclude)
     # Tags are how the store groups things, and a set is exactly what a project
     # wants to pull: `get` took tags from the start, so `cp` taking them is the
     # half that was missing rather than a new idea.
@@ -1711,7 +1712,7 @@ def pack_ref(doc, ref):
            ", ".join(sorted(pack.get("sections") or {}))))
 
 
-def copy_pack(doc, pack, section, dest, yes, force):
+def copy_pack(doc, pack, section, dest, yes, force, exclude=None):
     """Copy a pack, or one of its sections, keeping the tree inside it.
 
     Flattening is not an option: `idle.png` occurs nineteen times across these
@@ -1737,15 +1738,36 @@ def copy_pack(doc, pack, section, dest, yes, force):
 
     print("%s  ->  %s" % (label, dst))
     print("  %s, keeping the folders inside" % gen.plural(n or 0, "sprite"))
+
+    ignore = None
+    if exclude:
+        # Matched against each entry's own name at every level, so a pattern
+        # drops a folder wherever it sits -- the parts of a bundle worth
+        # leaving behind are rarely a whole top-level section.
+        skipped = []
+
+        def ignore(dirpath, names):
+            out = {n for n in names
+                   if any(fnmatch.fnmatch(n.lower(), p.lower()) for p in exclude)}
+            for n in sorted(out):
+                skipped.append(rel(os.path.relpath(os.path.join(dirpath, n), src)))
+            return out
+
+        print("  excluding %s" % ", ".join(exclude))
+
     if not confirm("copy?", yes):
         print("cancelled")
         return 1
     sys.stdout.flush()
     if os.path.exists(dst) and force:
         shutil.rmtree(dst)
-    shutil.copytree(src, dst)
+    shutil.copytree(src, dst, ignore=ignore)
     written = sum(len(f) for _, _, f in os.walk(dst))
     print("copied %s into %s" % (gen.plural(written, "file"), dst))
+    if exclude and skipped:
+        shown = ", ".join(skipped[:8])
+        more = len(skipped) - 8
+        print("  left behind: %s%s" % (shown, ", and %d more" % more if more > 0 else ""))
     return 0
 
 
@@ -1991,6 +2013,9 @@ def build_parser():
     p.add_argument("--any", action="store_true", help="match any tag, not all")
     p.add_argument("--force", action="store_true", help="replace an existing destination folder")
     p.add_argument("--yes", action="store_true", help="do not ask before a pack copy")
+    p.add_argument("--exclude", action="append", metavar="PATTERN",
+                   help="skip any file or folder whose name matches, at any "
+                        "depth; repeatable (pack copies only)")
     p.set_defaults(fn=cmd_cp)
 
     p = sub.add_parser("sync", help="rebuild the manifests")

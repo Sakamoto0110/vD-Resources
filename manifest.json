@@ -3716,6 +3716,7 @@
           "ui",
           "environment"
         ],
+        "notes": "BONUS is not vendor demo material, despite its name and despite the chess example GIFs being the first thing that shows up when listing what moves. Of its 170 files, GhostWitch (55) is a complete character with attack, dash, die, fly, hurt, idle and jump, and PixelRoomsPaid (35) is room art; SushiPack is 3. The three chess sets -- PixelChess 42, IceChess 29, WoodChess 6 -- are the 77 that look like showcase pieces. To leave only those behind: `vdr cp megapack:BONUS <dir> --exclude PixelChess --exclude IceChess --exclude WoodChess`, which copies 93.",
         "license": "Commercial — 'MEGA BUNDLE Forest, Cat, Ui user interface, Animals' by ToffeeCraft, purchased 2026-11-13. Vendor terms not captured: check the product page before redistributing this folder or shipping the art.",
         "inventory": "packs/megapack/inventory.json",
         "inventory_sha256": "1742b1895a8d706f3f11ca70ff1166d88cf50f04188d0cdeda3ece3e237d3163",

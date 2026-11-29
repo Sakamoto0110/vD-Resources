@@ -230,6 +230,19 @@ It asks before copying and names the count; `--yes` skips that, `--force`
 replaces an existing destination folder. Naming a section that does not exist
 lists the ones that do.
 
+`--exclude PATTERN` (repeatable) drops any file or folder whose own name
+matches, at any depth — the parts of a bundle worth leaving behind are rarely a
+whole section:
+
+```bash
+vdr cp megapack:BONUS ./assets/ --exclude PixelChess --exclude IceChess --exclude WoodChess
+vdr cp megapack:BONUS ./assets/ --exclude "*.gif" --exclude "*.aseprite"
+```
+
+**Look before you exclude.** A section's name is the vendor's and says little:
+megapack's BONUS holds a complete playable character among its chess sets.
+`vdr info <pack>` carries notes on what each pack actually contains.
+
 Inside a pack, a sprite is reached **by section and path**, not by alias. The
 pack's own `inventory.json` carries the per-sprite detail — path, format,
 dimensions, frames, bytes, and both a byte hash and a pixel hash — and the
