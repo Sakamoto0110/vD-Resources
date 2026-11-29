@@ -1475,6 +1475,11 @@ def _carry_licences(doc, items, dest, already):
 
 def cmd_cp(args):
     doc = load()
+    # A pack is addressed whole or by section, never by a per-sprite alias --
+    # there are none, by design.
+    pack, section = pack_ref(doc, args.alias)
+    if pack is not None:
+        return copy_pack(doc, pack, section, args.dest, args.yes, args.force)
     # Tags are how the store groups things, and a set is exactly what a project
     # wants to pull: `get` took tags from the start, so `cp` taking them is the
     # half that was missing rather than a new idea.
@@ -1678,6 +1683,69 @@ def cmd_pack(args):
     write_manifest(mutate, quiet=True)
     print("added packs/%s" % alias)
     print("\nnow write its description in manifest.json (currently TODO)")
+    return 0
+
+
+def pack_ref(doc, ref):
+    """`pack` or `pack:section` -> (pack, section) -- (None, None) if not a pack.
+
+    A section is addressed by name rather than by alias: inside a bundle the
+    names are the vendor's, with spaces and brackets, and there are hundreds.
+    """
+    name, sep, section = ref.partition(":")
+    pack = None
+    for p in gen.pack_items_of(doc):
+        if name in (p.get("aliases") or []) or name == os.path.basename(p["path"]):
+            pack = p
+            break
+    if pack is None:
+        return None, None
+    if not sep or not section.strip():
+        return pack, None
+    want = section.strip().lower()
+    for s in (pack.get("sections") or {}):
+        if s.lower() == want:
+            return pack, s
+    die("%s has no section %r. It has: %s"
+        % (gen.alias_or_name(pack), section.strip(),
+           ", ".join(sorted(pack.get("sections") or {}))))
+
+
+def copy_pack(doc, pack, section, dest, yes, force):
+    """Copy a pack, or one of its sections, keeping the tree inside it.
+
+    Flattening is not an option: `idle.png` occurs nineteen times across these
+    bundles, so the folders inside a section are what keeps its sprites apart.
+    """
+    parts = [pack["path"]]
+    if section:
+        parts += [p for p in (pack.get("section_root") or "", section) if p]
+    src = os.path.join(ROOT, *[p.replace("/", os.sep) for p in parts])
+    if not os.path.isdir(src):
+        die("not in the store: " + "/".join(parts))
+
+    label = "%s:%s" % (gen.alias_or_name(pack), section) if section \
+        else gen.alias_or_name(pack)
+    n = (pack.get("sections") or {}).get(section) if section \
+        else pack.get("sprites")
+
+    if not os.path.isdir(dest):
+        die("the destination has to be a folder that exists: " + dest)
+    dst = os.path.join(dest, os.path.basename(src))
+    if os.path.exists(dst) and not force:
+        die("%s already exists -- pass --force to replace it" % dst)
+
+    print("%s  ->  %s" % (label, dst))
+    print("  %s, keeping the folders inside" % gen.plural(n or 0, "sprite"))
+    if not confirm("copy?", yes):
+        print("cancelled")
+        return 1
+    sys.stdout.flush()
+    if os.path.exists(dst) and force:
+        shutil.rmtree(dst)
+    shutil.copytree(src, dst)
+    written = sum(len(f) for _, _, f in os.walk(dst))
+    print("copied %s into %s" % (gen.plural(written, "file"), dst))
     return 0
 
 
@@ -1885,11 +1953,13 @@ def build_parser():
     p.add_argument("--yes", action="store_true")
     p.set_defaults(fn=cmd_purge)
 
-    p = sub.add_parser("cp", help="copy an asset, or a whole tagged set, into a project")
-    p.add_argument("alias", help="an alias, or [tag1,tag2] for the whole set")
+    p = sub.add_parser("cp", help="copy an asset, a tagged set, or a pack section into a project")
+    p.add_argument("alias", help="an alias, [tag1,tag2], or pack:section")
     p.add_argument("dest")
     p.add_argument("--src", action="store_true", help="copy the raw original instead")
     p.add_argument("--any", action="store_true", help="match any tag, not all")
+    p.add_argument("--force", action="store_true", help="replace an existing destination folder")
+    p.add_argument("--yes", action="store_true", help="do not ask before a pack copy")
     p.set_defaults(fn=cmd_cp)
 
     p = sub.add_parser("sync", help="rebuild the manifests")

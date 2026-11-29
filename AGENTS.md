@@ -215,6 +215,20 @@ vdr packs --sections            # and the section names
 vdr get megapack --abs          # the pack folder
 ```
 
+Pull a section out with `pack:section` — the folders inside it come along,
+which is not cosmetic: `idle.png` occurs nine times inside one section alone,
+and those folders are the only thing keeping them apart.
+
+```bash
+vdr cp megapack:AnimalPack ./PixieEngine/assets/     # 461 sprites, tree intact
+vdr cp "megapack:UI Bundle" ./assets/                # quote a name with spaces
+vdr cp topdown-basic ./assets/                       # the whole pack
+```
+
+It asks before copying and names the count; `--yes` skips that, `--force`
+replaces an existing destination folder. Naming a section that does not exist
+lists the ones that do.
+
 Inside a pack, a sprite is reached **by section and path**, not by alias. The
 pack's own `inventory.json` carries the per-sprite detail — path, format,
 dimensions, frames, bytes, and both a byte hash and a pixel hash — and the

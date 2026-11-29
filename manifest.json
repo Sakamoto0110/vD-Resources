@@ -3728,9 +3728,15 @@
         "animated": 21,
         "bytes": 8249212,
         "folders": 201,
-        "sections": [
-          "MegaPackPaid"
-        ]
+        "section_root": "MegaPackPaid",
+        "sections": {
+          "AnimalPack": 461,
+          "BONUS": 170,
+          "CatMegaBundle": 203,
+          "EnvironmentPack": 179,
+          "UI Bundle": 18
+        },
+        "loose": 0
       },
       {
         "path": "packs/sprites-free",
@@ -3757,9 +3763,36 @@
         "animated": 47,
         "bytes": 14176075,
         "folders": 68,
-        "sections": [
-          "Sprites"
-        ]
+        "section_root": "Sprites",
+        "sections": {
+          "4": 2,
+          "Animated Chests": 4,
+          "Badger": 8,
+          "Bat": 8,
+          "Canines": 30,
+          "Crab": 13,
+          "Dino Rex": 13,
+          "Dino Tri": 10,
+          "Dock": 9,
+          "Frogger": 8,
+          "Golem": 29,
+          "Gollux": 7,
+          "Monster Pack (Free)": 8,
+          "Monster Pack 21 (Bovine)": 20,
+          "Monster Pack 40 (Skeletons)": 8,
+          "Monster Pack 82 (Event)": 22,
+          "Monster Pack 83 (Event 2)": 16,
+          "Monster Pack Character (Free)": 35,
+          "Pebble": 5,
+          "Pengu": 10,
+          "PixelHorse_V1.0": 30,
+          "Rat": 10,
+          "Skull": 7,
+          "Slime": 10,
+          "Tileset Scroller - Summer": 2,
+          "UI Packs": 20
+        },
+        "loose": 23
       },
       {
         "path": "packs/topdown-basic",
@@ -3784,9 +3817,11 @@
         "animated": 0,
         "bytes": 2633323,
         "folders": 3,
-        "sections": [
-          "Texture"
-        ]
+        "section_root": "",
+        "sections": {
+          "Texture": 11
+        },
+        "loose": 1
       }
     ]
   }

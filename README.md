@@ -150,7 +150,16 @@ so a rescan stats one file per pack rather than walking a thousand.
 ```bash
 vdr pack ./SomeBundle somepack "[sprite,pack]" --license "..."
 vdr packs --sections
+vdr cp megapack:AnimalPack ./assets/     # a section, 461 sprites, tree intact
+vdr cp "megapack:UI Bundle" ./assets/    # quote a vendor name with spaces
 ```
+
+A section copy keeps the folders inside it. That is not tidiness: `idle.png`
+occurs nine times within one section, so those folders are the only thing
+keeping its sprites apart. The section itself is found by stripping the folder
+every sprite sits under — one bundle nests everything beneath a second copy of
+its own name, another beneath a bare `Sprites/` — which is packaging rather
+than structure.
 
 `--license` is required and `unknown` is a fine answer; silence is not, and a
 pack without it fails validation. Record the vendor, the product and the date —

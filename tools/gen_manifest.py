@@ -240,15 +240,42 @@ def scan_packs():
         info["animated"] = totals.get("animated", 0)
         info["bytes"] = totals.get("bytes", 0)
         info["folders"] = totals.get("folders", 0)
-        # Sections are the pack's own top level, the unit a project pulls.
-        seen = []
-        for s in inv.get("sprites", []):
-            head = s.get("path", "").replace("\\", "/").split("/")[0]
-            if head and "." not in head and head not in seen:
-                seen.append(head)
-        info["sections"] = sorted(seen)
+        paths = [s.get("path", "").replace("\\", "/") for s in inv.get("sprites", [])]
+        root = common_dir(paths)
+        info["section_root"] = root
+        # Sections are the pack's own top level, the unit a project pulls --
+        # but only after dropping the folder everything sits under, which is
+        # packaging rather than structure: one bundle nests the lot under a
+        # second copy of its own name, another under a bare `Sprites/`.
+        cut = len(root) + 1 if root else 0
+        sections, loose = {}, 0
+        for p in paths:
+            rest = p[cut:]
+            if "/" in rest:
+                head = rest.split("/")[0]
+                sections[head] = sections.get(head, 0) + 1
+            else:
+                loose += 1
+        info["sections"] = dict(sorted(sections.items()))
+        info["loose"] = loose
         out.append(info)
     return out
+
+
+def common_dir(paths):
+    """The directory every one of these paths sits under."""
+    if not paths:
+        return ""
+    common = paths[0].split("/")[:-1]
+    for p in paths[1:]:
+        parts = p.split("/")[:-1]
+        i = 0
+        while i < len(common) and i < len(parts) and common[i] == parts[i]:
+            i += 1
+        common = common[:i]
+        if not common:
+            break
+    return "/".join(common)
 
 
 def scan_raw():
