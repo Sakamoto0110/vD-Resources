@@ -31,6 +31,8 @@ not a git repository). On a new machine, recreate them from the copies in
 ```
 raw/            originals, exactly as they arrived — never consumed directly
 <category>/     curated, normalized, ready to use (windows_icons/, logos/, ...)
+packs/          third-party sprite bundles, held whole
+materials/      PBR materials: <collection>/<alias>/ with material.json + the repo variant
 tools/          scripts that convert assets and rebuild the manifest
 MANIFEST.md     generated index — read this first
 manifest.json   the same inventory, machine-readable
@@ -63,6 +65,8 @@ folder on `PATH`; `vdr.cmd` (Windows) and `vdr` (sh) both forward to
 | `vdr pack <folder> <alias>` | bring a third-party bundle in whole, as one entry |
 | `vdr packs [--sections]` | the bundles held whole, with their terms |
 | `vdr ls <pack[:path\|glob]>` | what is inside a pack; `*` one folder, `**` any depth |
+| `vdr material <staging> --collection <c>` | import PBR materials; one variant to git, the rest to the cache |
+| `vdr materials` | every material, its variants, and what this machine has cached |
 | `vdr add <file> [type] [tags]` | copy in, curate, tag, register |
 | `vdr addset <folder> <type> [tags]` | register a whole generated set at once |
 | `vdr reg <file> <alias>` | attach another alias |
@@ -318,6 +322,34 @@ want to hear about rather than silently inherit.
 `--no-fetch` registers a source without downloading it, for when you cannot
 afford the transfer right now. The first `vdr fetch` then *records* the hash
 instead of checking against one, and says so — that run verifies nothing.
+
+A file with no URL at all, such as a purchase or an archive whose download page
+is gone, is a **local source**: give `vdr source` a path instead of a URL. The
+bytes go into the cache and the manifest records the hash. On a machine without
+the file, `vdr fetch <alias>` says so, and `vdr fetch <alias> --from <file>`
+takes a hand-carried copy only if it matches the hash. Git keeps the hash, not
+the bytes, so a local source is not a backup.
+
+### Materials — PBR sets, one folder each
+
+A material's maps only mean something together, and what breaks one silently is
+how to read them: which map is which, its colour space, and which way the normal
+map's green channel points. So a material is one row and one folder,
+`materials/<collection>/<alias>/`, whose `material.json` records all of that
+and lists every file by sha256 with a tier. `repo` files are committed in the
+folder. `local` files (other resolutions, lossless masters, previews) sit in the
+cache under the same relative path.
+
+```bash
+vdr cp floor-tile-1 ./assets/                    # repo variant + material.json + licence
+vdr cp floor-tile-1 ./assets/ --res 4k --format png
+vdr fetch floor-tile-1                           # rebuild its cache: --from <folder|archive>,
+                                                 # or the archive it came from, if that is cached
+```
+
+The normal convention is measured at import against the height map, never read
+off a filename, and a collection can mix them. Details are in
+[AGENTS.md](AGENTS.md#materials-pbr-texture-sets).
 
 ### Search vs. get
 

@@ -37,13 +37,20 @@ PACKS_KEY = "packs"
 # hash and no file in the repo. `vdr fetch` materialises it into a cache that
 # git never sees, which is why this block has to survive a rescan untouched.
 SOURCES_KEY = "sources"
+# A PBR material is a folder of maps that only mean something together, plus
+# a record of how to read them. One row per material, like a pack, and its
+# large variants are declared by hash and held in the cache, like a source.
+# See tools/materials.py.
+MATERIALS_DIR = "materials"
+MATERIALS_KEY = "materials"
 # The categories this store means to have. The scanner treats any top-level
 # folder as one, which is how a second home for the same kind of thing appears
 # without anyone deciding to create it -- an `images/` beside an `assets/images/`.
 # Declaring them turns that from silent into noticed.
 LAYOUT_KEY = "layout"
 # Meta folders, not asset categories -- they must never reach the manifest.
-SKIP_DIRS = {".git", "tools", "templates", "__pycache__", RAW_DIR, PACKS_DIR}
+SKIP_DIRS = {".git", "tools", "templates", "__pycache__", RAW_DIR, PACKS_DIR,
+             MATERIALS_DIR}
 SKIP_FILES = {"manifest.json", "MANIFEST.md", "README.md", "AGENTS.md", "CLAUDE.md"}
 IMAGE_EXT = {".png", ".ico", ".jpg", ".jpeg", ".webp", ".gif", ".bmp"}
 
@@ -346,6 +353,9 @@ def load_previous():
     # file on disk to measure, only the declaration. Carry them verbatim.
     for item in prev.get(PACKS_KEY, {}).get("items", []):
         by_path[item["path"]] = item
+    cat_desc[MATERIALS_DIR] = prev.get(MATERIALS_KEY, {}).get("description", "")
+    for item in prev.get(MATERIALS_KEY, {}).get("items", []):
+        by_path[item["path"]] = item
     return by_path, cat_desc, prev.get(SOURCES_KEY, {}), prev.get(LAYOUT_KEY, {})
 
 
@@ -386,7 +396,7 @@ def alias_index(doc):
         for item in cat["items"]:
             for a in item.get("aliases", []):
                 idx.setdefault(a, []).append(item["path"])
-    for item in pack_items_of(doc):
+    for item in pack_items_of(doc) + material_items_of(doc):
         for a in item.get("aliases", []):
             idx.setdefault(a, []).append(item["path"])
     return idx
@@ -400,6 +410,10 @@ def alias_or_name(item):
 
 def pack_items_of(doc):
     return list(doc.get(PACKS_KEY, {}).get("items", []))
+
+
+def material_items_of(doc):
+    return list(doc.get(MATERIALS_KEY, {}).get("items", []))
 
 
 def source_items(doc):
@@ -452,8 +466,17 @@ def validate_aliases(doc):
         if not item.get("aliases"):
             errors.append("a source with url %r has no alias, so nothing can "
                           "address it" % item.get("fetch", {}).get("url", "?"))
-        if not item.get("fetch", {}).get("url"):
-            errors.append("source %r has no fetch.url" % source_name(item))
+        # A local source has no URL by definition: its bytes exist only where
+        # they were added, or wherever someone carried them with --from. Any
+        # other source without one is a recipe with no ingredients.
+        f = item.get("fetch", {})
+        if not f.get("url") and not f.get("local"):
+            errors.append("source %r has no fetch.url and is not marked local"
+                          % source_name(item))
+        if f.get("local") and not f.get("sha256"):
+            errors.append("local source %r has no sha256 -- with no URL to fetch "
+                          "from, the hash is the only thing that identifies it"
+                          % source_name(item))
     return errors
 
 
@@ -602,9 +625,10 @@ def validate_refs(doc):
 def validate(doc):
     """Everything that must hold before either manifest is written."""
     import packtags                         # late: packtags imports this module
+    import materials
     return (validate_aliases(doc) + validate_refs(doc)
             + validate_unique_content(doc) + validate_packs(doc)
-            + packtags.validate(doc))
+            + packtags.validate(doc) + materials.validate(doc))
 
 
 # --------------------------------------------------------------------------- #
@@ -728,6 +752,43 @@ def render_md(doc):
                 L.append("- **%s** -- %s" % (alias_or_name(p_), p_["description"]))
         L.append("")
 
+    mats = material_items_of(doc)
+    if mats:
+        L.append("## Materials")
+        L.append("")
+        L.append("PBR materials, one row each. A material is a folder of maps plus its own "
+                 "`material.json`, which says what each map is, its colour space, and which way "
+                 "the normal map's green channel points -- the facts that break a material "
+                 "silently when guessed. Only the variant in the *repo* column is committed; "
+                 "the rest are declared by sha256 and held in the local cache: `vdr fetch "
+                 "<alias>` fills it, `vdr cp <alias> <dir> --res 4k` copies one out.")
+        L.append("")
+        L.append("| | Material | Maps | In the repo | Local only | Normal | Licence |")
+        L.append("|---|---|---|---|---|---|---|")
+        for m in mats:
+            repo = [v for v in m.get("variants", []) if v["tier"] == "repo"]
+            local = [v for v in m.get("variants", []) if v["tier"] == "local"]
+            fmt_v = lambda vs: " · ".join("%s %s" % (v["resolution"], v["format"].upper())
+                                          for v in vs) or "—"
+            lic = m.get("license") or "**not recorded**"
+            if m.get("license_file"):
+                lic += " ([text](%s))" % m["license_file"]
+            thumb = ('<img src="%s" width="48">' % m["thumbnail"]
+                     if m.get("thumbnail") else "")
+            L.append("| %s | [`%s`](%s) | %s | %s, %s | %s, %s | %s | %s |"
+                     % (thumb, alias_or_name(m), m["path"], " ".join(m.get("maps", [])),
+                        fmt_v(repo), fmt_bytes(m.get("repo_bytes", 0)),
+                        fmt_v(local), fmt_bytes(m.get("local_bytes", 0)),
+                        m.get("normal", "—"), lic))
+        L.append("")
+        for m in mats:
+            line = m.get("description") or ""
+            if m.get("notes"):
+                line += (" " if line else "") + "_%s_" % m["notes"]
+            if line:
+                L.append("- **%s** -- %s" % (alias_or_name(m), line))
+        L.append("")
+
     idx = alias_index(doc)
     L.append("## Aliases")
     L.append("")
@@ -830,7 +891,10 @@ def render_md(doc):
                  "getting one: `vdr fetch <alias>` downloads it, checks it against "
                  "the sha256 below, and keeps it in a cache git ignores. That is "
                  "what keeps a 200 MB portable binary out of everyone's clone "
-                 "forever.")
+                 "forever. A *local only* source has no URL: its bytes exist on the "
+                 "machines it was added on, and reach another one only when someone "
+                 "carries them there -- `vdr fetch <alias> --from <file>` checks the "
+                 "copy against the hash.")
         L.append("")
         L.append("| Alias | Also known as | What it is | Version | Size | License | From |")
         L.append("|---|---|---|---|---|---|---|")
@@ -839,11 +903,15 @@ def render_md(doc):
             extra = [a for a in i.get("aliases", []) if a != name]
             f = i.get("fetch", {})
             size = fmt_bytes(f["bytes"]) if f.get("bytes") else "—"
-            host = f.get("url", "").split("/")[2] if "//" in f.get("url", "") else "?"
-            L.append("| `%s` | %s | %s | %s | %s | %s | [%s](%s) |"
+            if f.get("local"):
+                where = "local only"
+            else:
+                host = f.get("url", "").split("/")[2] if "//" in f.get("url", "") else "?"
+                where = "[%s](%s)" % (host, f.get("url", ""))
+            L.append("| `%s` | %s | %s | %s | %s | %s | %s |"
                      % (name, " ".join("`%s`" % a for a in extra) or "—",
                         i.get("description", ""), f.get("version") or "—", size,
-                        f.get("license") or "—", host, f.get("url", "")))
+                        f.get("license") or "—", where))
         L.append("")
         L.append("| Alias | sha256 | Archive layout |")
         L.append("|---|---|---|")
@@ -877,6 +945,10 @@ def build():
     # A pack answers to an alias like any addressable thing, but its alias
     # is hand-given: there is no single filename to fall back on.
     pack_items = [merge(i, prev_by_path, aliased=None) for i in scan_packs()]
+    # A material's alias is hand-given too: its folder name is one, but a
+    # human decides that when importing, and merge() must not invent another.
+    import materials as _materials          # late: materials imports this module
+    material_items = [merge(i, prev_by_path, aliased=None) for i in _materials.scan()]
 
     doc = {
         "schema_version": 1,
@@ -898,10 +970,16 @@ def build():
             "items": pack_items,
         },
     }
+    if material_items or prev_cat_desc.get(MATERIALS_DIR):
+        doc[MATERIALS_KEY] = {
+            "description": prev_cat_desc.get(MATERIALS_DIR, ""),
+            "items": material_items,
+        }
 
     seen = ({i["path"] for c in categories.values() for i in c["items"]}
             | {i["path"] for i in raw_items}
-            | {i["path"] for i in pack_items})
+            | {i["path"] for i in pack_items}
+            | {i["path"] for i in material_items})
     gone = sorted(set(prev_by_path) - seen)
     return doc, gone
 

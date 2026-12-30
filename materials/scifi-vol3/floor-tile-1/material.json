@@ -1,0 +1,747 @@
+{
+  "schema": 1,
+  "name": "Floor Tile 1",
+  "workflow": "metal-rough",
+  "color_space": {
+    "ao": "linear",
+    "basecolor": "srgb",
+    "edge": "linear",
+    "height": "linear",
+    "metallic": "linear",
+    "normal": "linear",
+    "roughness": "linear"
+  },
+  "normal": {
+    "convention": "opengl",
+    "measured": {
+      "convention": "opengl",
+      "corr_red_vs_height": 0.6,
+      "corr_green_vs_height": 0.64,
+      "median_length": 0.53,
+      "from": "PNG/2k/floor-tile-1_2k_normal.png against PNG/2k/floor-tile-1_2k_height.png"
+    },
+    "note": "OpenGL (Y+), measured: green against the height gradient +0.64, red +0.60; decoded vectors have length 0.53, not 1 -- normalise after sampling"
+  },
+  "scale_mm": null,
+  "origin": {
+    "collection": "scifi-vol3",
+    "source": "scifi-vol3-archive",
+    "title": "Free Sci-Fi Texture Pack Vol. 3",
+    "archive": "TexturesVol3.7z",
+    "archive_sha256": "82f693b43eaf6862b22484f5630cc5a65437aad17bcd535bdcbe8ada996084fb"
+  },
+  "files": [
+    {
+      "file": "previews/floor-tile-1_preview1.png",
+      "role": "preview",
+      "format": "png",
+      "tier": "local",
+      "bytes": 1125278,
+      "sha256": "69b86246fd4442c672a0a29e73ba7237d83f3e13f87aa8ae7550030e6d78be47",
+      "dimensions": [
+        899,
+        744
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/floor_tile_1_preview1.png"
+    },
+    {
+      "file": "previews/floor-tile-1_preview2.png",
+      "role": "preview",
+      "format": "png",
+      "tier": "local",
+      "bytes": 1047809,
+      "sha256": "a0718a9b3cab88821c50866078d44dfaac0f5b1c6a3dee2460443db93050dd95",
+      "dimensions": [
+        792,
+        765
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/floor_tile_1_preview2.png"
+    },
+    {
+      "file": "PNG/1k/floor-tile-1_1k_basecolor.png",
+      "role": "basecolor",
+      "format": "png",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 3158862,
+      "sha256": "ee6f6c453b2eba55777a3d862f2f50455d20a0479f3a4312731107a0817269e9",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/PNG/1k/floor_tile_1_color.png",
+      "note": "Resolution missing from the source name. Assigned from image dimensions."
+    },
+    {
+      "file": "PNG/1k/floor-tile-1_1k_normal.png",
+      "role": "normal",
+      "format": "png",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 3156178,
+      "sha256": "ea67706e4bba1cc69c3e69d4d19e4fe697e3882a5024b1fe4cc3f2e2c4b4b365",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/PNG/1k/floor_tile_1_normal.png",
+      "note": "Resolution missing from the source name. Assigned from image dimensions."
+    },
+    {
+      "file": "PNG/1k/floor-tile-1_1k_roughness.png",
+      "role": "roughness",
+      "format": "png",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 3164376,
+      "sha256": "089e7953638a70d82c4afe8538efeb6c84c6401c50fd65b6ed63fd8acdffb8d3",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/PNG/1k/floor_tile_1_roughness.png",
+      "note": "Resolution missing from the source name. Assigned from image dimensions."
+    },
+    {
+      "file": "PNG/1k/floor-tile-1_1k_metallic.png",
+      "role": "metallic",
+      "format": "png",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 4210159,
+      "sha256": "5959a5c74a6954f7b4343c5062584ab8821d0d56b82be1c3444377bf74960dab",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/PNG/1k/floor_tile_1_metallic.png",
+      "note": "Resolution missing from the source name. Assigned from image dimensions."
+    },
+    {
+      "file": "PNG/1k/floor-tile-1_1k_ao.png",
+      "role": "ao",
+      "format": "png",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 3156686,
+      "sha256": "56546330239bbdd7d349dbd539d26b36b44b23363c93a1685fce3ce96a866159",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/PNG/1k/floor_tile_1_ao.png",
+      "note": "Resolution missing from the source name. Assigned from image dimensions."
+    },
+    {
+      "file": "PNG/1k/floor-tile-1_1k_height.png",
+      "role": "height",
+      "format": "png",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 3156132,
+      "sha256": "49f86f5ed2556f4a30a21d22cd59d6ec434feeb76fc0b8794493855959377d86",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/PNG/1k/floor_tile_1_height.png",
+      "note": "Resolution missing from the source name. Assigned from image dimensions."
+    },
+    {
+      "file": "PNG/1k/floor-tile-1_1k_edge.png",
+      "role": "edge",
+      "format": "png",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 3155186,
+      "sha256": "90fc356b1a022917811afe0dbf980ea8428b9895fad766e9d517757f13421b41",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/PNG/1k/floor_tile_1_edge.png",
+      "note": "Resolution missing from the source name. Assigned from image dimensions."
+    },
+    {
+      "file": "PNG/2k/floor-tile-1_2k_basecolor.png",
+      "role": "basecolor",
+      "format": "png",
+      "resolution": "2k",
+      "tier": "local",
+      "bytes": 3264497,
+      "sha256": "db17d29d75e2a9969cb503a6828a73e07eda804e30b39db9301819f73e96e979",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/PNG/2k/floor_tile_1_color_2k.png"
+    },
+    {
+      "file": "PNG/2k/floor-tile-1_2k_normal.png",
+      "role": "normal",
+      "format": "png",
+      "resolution": "2k",
+      "tier": "local",
+      "bytes": 3283835,
+      "sha256": "25d98c9feddc287738c711fe349eac13a2ab9bc4a5bae952b0c8b5392c4ab4cd",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/PNG/2k/floor_tile_1_normal_2k.png"
+    },
+    {
+      "file": "PNG/2k/floor-tile-1_2k_roughness.png",
+      "role": "roughness",
+      "format": "png",
+      "resolution": "2k",
+      "tier": "local",
+      "bytes": 5050898,
+      "sha256": "c1aa3c1f1d790296ae1da35cd1ca0c827a2c3c9be76cf4d814733225c4ba2b69",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/PNG/2k/floor_tile_1_roughness_2k.png"
+    },
+    {
+      "file": "PNG/2k/floor-tile-1_2k_metallic.png",
+      "role": "metallic",
+      "format": "png",
+      "resolution": "2k",
+      "tier": "local",
+      "bytes": 2455903,
+      "sha256": "70d0d33edef4e8597b8546d50d837bd6a2208d073f7bcdee46787cb41732721f",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/PNG/2k/floor_tile_1_metallic_2k.png"
+    },
+    {
+      "file": "PNG/2k/floor-tile-1_2k_ao.png",
+      "role": "ao",
+      "format": "png",
+      "resolution": "2k",
+      "tier": "local",
+      "bytes": 1416985,
+      "sha256": "3a21be1b6f4b7b5598c8947b36ee1fd77d2984f8eb2643d6357d39445d9e5d7c",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/PNG/2k/floor_tile_1_ao_2k.png"
+    },
+    {
+      "file": "PNG/2k/floor-tile-1_2k_height.png",
+      "role": "height",
+      "format": "png",
+      "resolution": "2k",
+      "tier": "local",
+      "bytes": 3046779,
+      "sha256": "97c674b63f4a090761994831286f78863fea8ff1056e726ddb55f6ed60d5a8b5",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/PNG/2k/floor_tile_1_height_2k.png"
+    },
+    {
+      "file": "PNG/2k/floor-tile-1_2k_edge.png",
+      "role": "edge",
+      "format": "png",
+      "resolution": "2k",
+      "tier": "local",
+      "bytes": 3002550,
+      "sha256": "8196542ab41ed92932966c32a6b33b5ba9e8c782752f20fdfc70221020668895",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/PNG/2k/floor_tile_1_edge_2k.png"
+    },
+    {
+      "file": "PNG/4k/floor-tile-1_4k_basecolor.png",
+      "role": "basecolor",
+      "format": "png",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 11844012,
+      "sha256": "d28a7bded13f598541938e7a86a16b16d61cc9c778a4c5db34a78128500889b0",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/PNG/4k/floor_tile_1_color_4k.png"
+    },
+    {
+      "file": "PNG/4k/floor-tile-1_4k_normal.png",
+      "role": "normal",
+      "format": "png",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 12568847,
+      "sha256": "1aa08e4a252a64478e4786051afcbb42405cf0b8030177ab3d43069d42a92aa0",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/PNG/4k/floor_tile_1_normal_4k.png"
+    },
+    {
+      "file": "PNG/4k/floor-tile-1_4k_roughness.png",
+      "role": "roughness",
+      "format": "png",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 15692172,
+      "sha256": "a970765af8ade607ad49c44986c5b43a6dc51cf89bd0d41ea81f5966d1bee1e7",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/PNG/4k/floor_tile_1_roughness_4k.png"
+    },
+    {
+      "file": "PNG/4k/floor-tile-1_4k_metallic.png",
+      "role": "metallic",
+      "format": "png",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 7650207,
+      "sha256": "a64e5f9d9682b17074a6be3eb428c20be51d3ed90aa7146acfcb5c2bf60dd097",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/PNG/4k/floor_tile_1_metallic_4k.png"
+    },
+    {
+      "file": "PNG/4k/floor-tile-1_4k_ao.png",
+      "role": "ao",
+      "format": "png",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 4642750,
+      "sha256": "0a171c5d38b55041346efe5f3dce4e9730538fd9c69c24bbf21a48eee4752163",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/PNG/4k/floor_tile_1_ao_4k.png"
+    },
+    {
+      "file": "PNG/4k/floor-tile-1_4k_height.png",
+      "role": "height",
+      "format": "png",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 11339830,
+      "sha256": "dd23549f00d3423f2daf6b8a276e7b2549e21fd2b37229c77bbe155a1f443af5",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/PNG/4k/floor_tile_1_height_4k.png"
+    },
+    {
+      "file": "PNG/4k/floor-tile-1_4k_edge.png",
+      "role": "edge",
+      "format": "png",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 12236946,
+      "sha256": "6b5d8caaac4472b11982c2c410fa8e0e275dd9d51e1ee139f8b5c24304c0a878",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/PNG/4k/floor_tile_1_edge_4k.png"
+    },
+    {
+      "file": "JPG/1k/floor-tile-1_1k_basecolor.jpg",
+      "role": "basecolor",
+      "format": "jpg",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 85565,
+      "sha256": "ef2610d3b1bf4d281f2f3ec45cc0ac34e88dbe5c18893f6b10792b1b0cfb6979",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/JPG/1k/floor_tile_1_color_1k.jpg"
+    },
+    {
+      "file": "JPG/1k/floor-tile-1_1k_normal.jpg",
+      "role": "normal",
+      "format": "jpg",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 215951,
+      "sha256": "8fa64f408bbb8e65db321ff2552fd9f8d0e9b638713748fd6925d6950d471ddf",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/JPG/1k/floor_tile_1_normal_1k.jpg"
+    },
+    {
+      "file": "JPG/1k/floor-tile-1_1k_roughness.jpg",
+      "role": "roughness",
+      "format": "jpg",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 213146,
+      "sha256": "d954e13a25299a28b4a05579a15a20ebf4e26d77d10db1abe662aeec916051a3",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/JPG/1k/floor_tile_1_roughness_1k.jpg"
+    },
+    {
+      "file": "JPG/1k/floor-tile-1_1k_metallic.jpg",
+      "role": "metallic",
+      "format": "jpg",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 164809,
+      "sha256": "e5dff8529b61c095fc368094e9493ff366222b4890c3a5e6e8f96246e552b823",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/JPG/1k/floor_tile_1_metallic_1k.jpg"
+    },
+    {
+      "file": "JPG/1k/floor-tile-1_1k_ao.jpg",
+      "role": "ao",
+      "format": "jpg",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 267067,
+      "sha256": "d60a25904784cb8529e5f827d980d2d9bcb66f59a7db49eeb435a77d9a84599f",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/JPG/1k/floor_tile_1_ao_1k.jpg"
+    },
+    {
+      "file": "JPG/1k/floor-tile-1_1k_height.jpg",
+      "role": "height",
+      "format": "jpg",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 31500,
+      "sha256": "f5fd79fa11787c6bcc0ff038395a517776eeaa7e9c6f04dc0c3e766be70dca8d",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/JPG/1k/floor_tile_1_height_1k.jpg"
+    },
+    {
+      "file": "JPG/1k/floor-tile-1_1k_edge.jpg",
+      "role": "edge",
+      "format": "jpg",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 278553,
+      "sha256": "668f630018526a98ac91dd47e7ebe85c920af1960b0bd3ed75f7b8fd84c81108",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/JPG/1k/floor_tile_1_edge_1k.jpg"
+    },
+    {
+      "file": "JPG/2k/floor-tile-1_2k_basecolor.jpg",
+      "role": "basecolor",
+      "format": "jpg",
+      "resolution": "2k",
+      "tier": "repo",
+      "bytes": 2216462,
+      "sha256": "3b017f8390e3777714cc6a1045565e2f8ea01f2636f506b47b5c273c444d7edd",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/JPG/2k/floor_tile_1_color_2k.jpg"
+    },
+    {
+      "file": "JPG/2k/floor-tile-1_2k_normal.jpg",
+      "role": "normal",
+      "format": "jpg",
+      "resolution": "2k",
+      "tier": "repo",
+      "bytes": 1191924,
+      "sha256": "50e0f1e221181003ba112b3fe32bde94f1ef4724a543b3eb8e0b048233a83db2",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/JPG/2k/floor_tile_1_normal_2k.jpg"
+    },
+    {
+      "file": "JPG/2k/floor-tile-1_2k_roughness.jpg",
+      "role": "roughness",
+      "format": "jpg",
+      "resolution": "2k",
+      "tier": "repo",
+      "bytes": 2834970,
+      "sha256": "9f1e17c3841701ee2830b6c987db57efcfdbdbd168e876d0c54373d54cd5c5cd",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/JPG/2k/floor_tile_1_roughness_2k.jpg"
+    },
+    {
+      "file": "JPG/2k/floor-tile-1_2k_metallic.jpg",
+      "role": "metallic",
+      "format": "jpg",
+      "resolution": "2k",
+      "tier": "repo",
+      "bytes": 1313015,
+      "sha256": "d50b5a66d4f8c5ca51496c8ad3f2495071f8a5740787f111489c3eefc449e6d5",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/JPG/2k/floor_tile_1_metallic_2k.jpg"
+    },
+    {
+      "file": "JPG/2k/floor-tile-1_2k_ao.jpg",
+      "role": "ao",
+      "format": "jpg",
+      "resolution": "2k",
+      "tier": "repo",
+      "bytes": 748487,
+      "sha256": "0a1c7d8c921f64a213bb543d284860b599049d1bed85fcde68343d53311e821b",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/JPG/2k/floor_tile_2_ao_2k.jpg",
+      "note": "The original AO name used floor_tile_2. The folder and image content match Floor Tile 1."
+    },
+    {
+      "file": "JPG/2k/floor-tile-1_2k_height.jpg",
+      "role": "height",
+      "format": "jpg",
+      "resolution": "2k",
+      "tier": "repo",
+      "bytes": 1385838,
+      "sha256": "765fc7ca2829d52319200489644a564ad457653c7853fb614f34025dd0477b4b",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/JPG/2k/floor_tile_1_height_2k.jpg"
+    },
+    {
+      "file": "JPG/2k/floor-tile-1_2k_edge.jpg",
+      "role": "edge",
+      "format": "jpg",
+      "resolution": "2k",
+      "tier": "repo",
+      "bytes": 905958,
+      "sha256": "85f45b05d5d11e65f64d5ffeb973164cbbcd428486e8c9e9c2ab779209a8e303",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/JPG/2k/floor_tile_1_edge_2k.jpg"
+    },
+    {
+      "file": "JPG/4k/floor-tile-1_4k_basecolor.jpg",
+      "role": "basecolor",
+      "format": "jpg",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 6444252,
+      "sha256": "1ea2efa31ef6b2ea938a103b8c770a5ed58427da2f32c795ef0b00ba3ec480c4",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/JPG/4k/floor_tile_1_color_4k.jpg"
+    },
+    {
+      "file": "JPG/4k/floor-tile-1_4k_normal.jpg",
+      "role": "normal",
+      "format": "jpg",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 4376656,
+      "sha256": "29952b6bdd01482bf4e0b7f7e6c532d7134142b46b50329d6d1de0e67b58f3d8",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/JPG/4k/floor_tile_1_normal_4k.jpg"
+    },
+    {
+      "file": "JPG/4k/floor-tile-1_4k_roughness.jpg",
+      "role": "roughness",
+      "format": "jpg",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 10934250,
+      "sha256": "a5f88e65f2ae581daab854c6354ab3f50b025e72d828743de09a049af912c971",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/JPG/4k/floor_tile_1_roughness_4k.jpg"
+    },
+    {
+      "file": "JPG/4k/floor-tile-1_4k_metallic.jpg",
+      "role": "metallic",
+      "format": "jpg",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 3601410,
+      "sha256": "a5903b90bb5052282adc9c236e8bdffce4f892c0a42e2c2783cc0230f80d2a8a",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/JPG/4k/floor_tile_1_metallic_4k.jpg"
+    },
+    {
+      "file": "JPG/4k/floor-tile-1_4k_ao.jpg",
+      "role": "ao",
+      "format": "jpg",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 7538805,
+      "sha256": "6412b7a21e768c3fc74e4e312b67d2fb93bc5645271cc20ee4b18cdfab1cd292",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/JPG/4k/floor_tile_2_ao_4k.jpg",
+      "note": "The original AO name used floor_tile_2. The folder and image content match Floor Tile 1."
+    },
+    {
+      "file": "JPG/4k/floor-tile-1_4k_height.jpg",
+      "role": "height",
+      "format": "jpg",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 3217674,
+      "sha256": "7d406a5c0d9198d1fb0a1f2693910151d15b849cd94aff6b31c807ecbae6a741",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/JPG/4k/floor_tile_1_height_4k.jpg"
+    },
+    {
+      "file": "JPG/4k/floor-tile-1_4k_edge.jpg",
+      "role": "edge",
+      "format": "jpg",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 2215283,
+      "sha256": "49edd86252606fbd5f914e4208594a7b601a899c8602fee75b92c016e02a2cd1",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Floor Tile 1/JPG/4k/floor_tile_1_edge_4k.jpg"
+    }
+  ],
+  "review": "Check tangent-space Y and decoded normal lengths before runtime use. The floor differs from the other four materials. Source pixels are unchanged."
+}

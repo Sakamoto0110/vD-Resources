@@ -338,6 +338,73 @@ every clone. Keep the receipt outside the repo.
 permit. If the terms were not captured, say so in `license` rather than
 guessing a grant.
 
+## Materials: PBR texture sets
+
+A PBR material is a set of maps that only mean something together, so it is
+**one entry and one folder**: `materials/<collection>/<alias>/`, holding its
+`material.json` and the one variant committed to git. Every other variant is
+listed in that record by sha256 and held in the local cache.
+
+```bash
+vdr materials                      # every material, its variants, what is cached here
+vdr info floor-tile-1              # maps, colour spaces, normal convention, variants
+vdr cp floor-tile-1 ./assets/      # the repo variant + material.json + licence text
+vdr cp floor-tile-1 ./assets/ --res 4k --format png   # a cached variant
+vdr cp "[scifi-vol3]" ./assets/    # a whole collection, one folder per material
+vdr fetch floor-tile-1             # fill its local variants into the cache
+```
+
+`vdr cp` writes `./assets/<alias>/` with the maps at their relative paths, and
+a `material.json` listing only what it copied, so a loader never goes looking
+for a 4K map that stayed behind. **Read that record, not the filenames:**
+
+- `color_space` per role. Basecolor is sRGB; normal, roughness, metallic, ao,
+  height and edge are linear. Most of the scifi-vol3 PNGs are *tagged* sRGB
+  anyway, normals included, so a loader that trusts the file's tag decodes
+  them wrong.
+- `normal.convention` is `opengl` (Y+, what Blender and glTF use) or `directx`
+  (Y-: flip green). **One collection can mix them**: in scifi-vol3, four
+  materials are DirectX and `floor-tile-1` is OpenGL.
+- `normal.note` also flags vectors that are not unit length: `floor-tile-1`
+  decodes to 0.53, so normalise after sampling.
+
+The convention is **measured, never read off a name**: against the height map,
+the green channel correlates with the vertical gradient positively for OpenGL
+and negatively for DirectX, and red has to agree with the horizontal gradient
+or the verdict means nothing. The numbers stay in `normal.measured`. Where
+they do not settle it, the record says `unknown` and `vdr questions --kind
+material` lists it. **Do not answer that by guessing.**
+
+What goes in the repo is a size decision, made per import with `--repo`.
+scifi-vol3 commits 2K JPG (about 9.6 MB a material); its 2K PNG would be 26 MB
+and the 4K PNG 70 to 85 MB. Those JPGs are quality 100 but were exported apart
+from the PNGs and differ from them (PSNR 28 to 50 dB), so the PNGs, which are
+in the cache, are the lossless masters.
+
+A packed `arm` map, the way Poly Haven ships one, is R = ambient occlusion,
+G = roughness, B = metallic. That is glTF's order too, and was checked against
+the separate maps of Poly Haven's `brick_wall_001`.
+
+To bring materials in, register the archive they came from as a source, then
+import from a staging folder carrying an `import.json`:
+
+```bash
+vdr source ./Pack.7z pack-archive "[pack,archive]" --license "..."
+vdr material ./staging --collection pack --origin pack-archive \
+    --repo jpg:2k --terms-file README.txt --license "..."
+```
+
+`import.json` is to a material what `inventory.json` is to a pack: for each
+material, its alias, name, tags and folder, and every file by role, format,
+resolution, size, sha256 and original name. The import checks every hash
+before copying anything. Where `import.json` says `unknown` it measures the
+convention, and it refuses if the two disagree. With `--origin`, `vdr fetch`
+can rebuild the whole cache from the archive.
+
+A material folder holds exactly the files its record lists as `repo`. Anything
+else in it is a validation error, so **never write into `materials/` by
+hand**. To change what is committed, re-import with `--force`.
+
 ## Large files: sources
 
 Some things never go in the repo — a portable binary, an installer, a big
@@ -374,6 +441,23 @@ same `vdr commit --push` afterwards. `vdr untrack <alias>` drops a declaration.
 
 **Never commit a large binary into a category folder instead.** If something is
 big enough that you hesitated, it is a source.
+
+### Large files with no URL: local sources
+
+A purchase, an export of your own, an archive whose download page is gone:
+give `vdr source` a file instead of a URL and it holds the file in the cache,
+declared by sha256 and size.
+
+```bash
+vdr source ./Pack.7z pack-archive "[tags]" --license "..."   # a path, not a URL
+vdr fetch pack-archive                    # where it is missing: says so, exit 1
+vdr fetch pack-archive --from E:\Pack.7z  # carried in by hand, checked first
+```
+
+The cache is `.cache/` in the store, which git ignores. Set `VDR_CACHE` to put
+it on another drive. **A local source is not a backup**: git keeps its hash,
+not its bytes. If a carried-in copy fails the hash, it is not the same file,
+so do not work around it.
 
 ## What not to do
 

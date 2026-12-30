@@ -18,6 +18,17 @@ Large files -- declared by URL and hash, never committed:
     vdr fetch --all --verify                   provision a machine, check hashes
     vdr get vlc-portable --abs                 where the fetched copy is
     vdr untrack vlc-portable                   stop declaring it
+    vdr source ./Pack.7z pack-archive          no URL: held in the cache by hash
+    vdr fetch pack-archive --from E:/Pack.7z   carry it to another machine, checked
+
+PBR materials -- one folder each, one variant in git, the rest in the cache:
+
+    vdr materials                              every material, what is cached here
+    vdr info floor-tile-1                      maps, colour spaces, normal convention
+    vdr cp floor-tile-1 ./assets               repo variant + material.json + licence
+    vdr cp floor-tile-1 ./assets --res 4k --format png
+    vdr fetch floor-tile-1                     rebuild its cache (or --from <dir|archive>)
+    vdr material ./staging --collection x      import from an import.json
 
 Changing the store:
 
@@ -58,6 +69,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen_manifest as gen  # noqa: E402
+import materials as mats  # noqa: E402
 
 # The manifest is UTF-8 and carries "×" and friends; a legacy Windows console
 # is not, and would mangle them on the way out.
@@ -218,6 +230,8 @@ def require_any(doc, ref):
     if item is None:
         item = resolve_pack(doc, ref)
     if item is None:
+        item = resolve_material(doc, ref)
+    if item is None:
         hint = ""
         known = set(gen.alias_index(doc)) | set(gen.source_index(doc))
         near = sorted(a for a in known if ref.lower() in a.lower())
@@ -294,6 +308,14 @@ def search(doc, needle, filenames=False):
                 why.append("url:" + item["fetch"]["url"])
         if why:
             hits.append((item, why))
+    for item in material_items(doc):
+        why = []
+        why += ["alias:" + a for a in item.get("aliases", []) if matches(needle, a)]
+        why += ["tag:" + t for t in item.get("tags", []) if matches(needle, t)]
+        if filenames and matches(needle, item["path"]):
+            why.append("path:" + item["path"])
+        if why:
+            hits.append((item, why))
     if filenames:
         for item in raws(doc):
             if matches(needle, item["path"]):
@@ -304,7 +326,7 @@ def search(doc, needle, filenames=False):
 def by_tags(doc, tags, any_of=False):
     want = {t.lower() for t in tags}
     out = []
-    for item in list(curated(doc)) + sources(doc):
+    for item in list(curated(doc)) + sources(doc) + material_items(doc):
         have = {t.lower() for t in item.get("tags", [])}
         if (want & have) if any_of else want.issubset(have):
             out.append(item)
@@ -594,6 +616,15 @@ def fetch_one(item, force=False, verify=False):
         print("%-18s verified %s" % (name, dst))
         return 0
 
+    if f.get("local"):
+        # No URL to go back to: the bytes are wherever someone kept them.
+        print("%-18s missing  local only -- it has no URL, so it reaches this "
+              "machine only by hand: copy %s (sha256 %s, %s) here and run `vdr "
+              "fetch %s --from <file>`"
+              % (name, source_filename(item), (f.get("sha256") or "?")[:12],
+                 gen.fmt_bytes(f.get("bytes") or 0), name), file=sys.stderr)
+        return 1
+
     print("%s  <-  %s" % (name, f.get("url", "?")))
     got, total = download(f["url"], dst, f.get("sha256"))
     if not f.get("sha256"):
@@ -609,6 +640,284 @@ def fetch_one(item, force=False, verify=False):
               % got[:12])
     print("  %s  %s" % (gen.fmt_bytes(total), dst))
     return 0
+
+
+def copy_verified(src, dst, expect_sha=None):
+    """Copy src to dst through <dst>.part, hashing on the way. Returns (ok, sha).
+
+    With expect_sha, a copy that does not match is dropped and nothing lands:
+    a file carried by hand from another machine is exactly the one whose bytes
+    nobody has checked.
+    """
+    import hashlib
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    part = dst + ".part"
+    h = hashlib.sha256()
+    try:
+        with open(src, "rb") as fi, open(part, "wb") as fo:
+            for block in iter(lambda: fi.read(1 << 20), b""):
+                fo.write(block)
+                h.update(block)
+    except BaseException:
+        _drop(part)
+        raise
+    got = h.hexdigest()
+    if expect_sha and got != expect_sha:
+        _drop(part)
+        return False, got
+    os.replace(part, dst)
+    return True, got
+
+
+def fetch_from(item, src, force=False):
+    """Fill a source's cache slot from a file someone carried here."""
+    name = gen.source_name(item)
+    f = item.get("fetch", {})
+    dst = cache_path(item)
+    if not os.path.isfile(src):
+        die("not a file: " + src)
+    if not f.get("sha256"):
+        die("%s has no sha256 recorded, so there is nothing to check %s against "
+            "-- fetch it from its URL first" % (name, src))
+    if os.path.exists(dst) and not force:
+        if gen.sha256_file(dst) == f["sha256"]:
+            print("%-18s cached   %s (already, and it matches)" % (name, dst))
+            return 0
+        die("%s is cached but does not match its hash -- pass --force to replace it"
+            % name)
+    print("%s  <-  %s" % (name, src))
+    sys.stdout.flush()
+    ok, got = copy_verified(src, dst, f["sha256"])
+    if not ok:
+        die("sha256 mismatch: %s is not the %s this store declares\n"
+            "  manifest says %s\n  that file is   %s\nnothing kept"
+            % (src, name, f["sha256"], got))
+    print("  %s  verified  %s" % (gen.fmt_bytes(os.path.getsize(dst)), dst))
+    return 0
+
+
+# --------------------------------------------------------------------------- #
+# materials -- PBR texture sets, see tools/materials.py
+#
+# A material is one row and one folder. Its record lists every file with a
+# tier: `repo` files are committed in the folder, `local` ones are declared by
+# sha256 and held in the cache under the same relative path. Nothing about the
+# local tier reaches the manifest, because whether this machine has it is a
+# fact about this machine.
+# --------------------------------------------------------------------------- #
+def is_material(item):
+    return "record" in item
+
+
+def material_items(doc):
+    return gen.material_items_of(doc)
+
+
+def resolve_material(doc, ref):
+    for m in material_items(doc):
+        if ref in (m.get("aliases") or []) or ref == os.path.basename(m["path"]):
+            return m
+    return None
+
+
+def material_dir(item):
+    return os.path.join(ROOT, *item["path"].split("/"))
+
+
+def material_cache_dir(item):
+    return os.path.join(CACHE_DIR, *item["path"].split("/"))
+
+
+def material_record(item):
+    return mats.load_record(material_dir(item))
+
+
+def material_file(item, f):
+    base = material_dir(item) if f.get("tier") == "repo" else material_cache_dir(item)
+    return os.path.join(base, *f["file"].split("/"))
+
+
+def pick_variant(item, rec, res=None, fmt=None):
+    """The one variant asked for; with no filter, the one in the repo."""
+    vs = mats.variants(rec)
+    if not res and not fmt:
+        hit = [v for v in vs if v[2] == "repo"][:1]
+    else:
+        hit = [v for v in vs
+               if (not res or v[1].lower() == res.lower())
+               and (not fmt or v[0].lower() == fmt.lower())]
+    if len(hit) != 1:
+        have = ", ".join("%s %s (%s)" % (v[1], v[0], v[2]) for v in vs)
+        die("%s: %s -- it has %s"
+            % (gen.alias_or_name(item),
+               "no variant matches" if not hit else
+               "%d variants match, narrow it with --res and --format" % len(hit), have))
+    return hit[0]
+
+
+def tar_exe():
+    """A tar that reads 7z: Windows ships bsdtar in System32, git's is GNU and does not."""
+    sysdir = os.path.join(os.environ.get("SystemRoot", r"C:\Windows"), "System32", "tar.exe")
+    if os.path.exists(sysdir):
+        return sysdir
+    return shutil.which("bsdtar") or shutil.which("tar")
+
+
+def _hash_index(folder, sizes):
+    """sha256 -> path for the files under folder whose size is one we want."""
+    out = {}
+    for dirpath, _, filenames in os.walk(folder):
+        for fn in filenames:
+            p = os.path.join(dirpath, fn)
+            try:
+                if os.path.getsize(p) in sizes:
+                    out.setdefault(gen.sha256_file(p), p)
+            except OSError:
+                continue
+    return out
+
+
+def _extract(archive, members, into):
+    tool = tar_exe()
+    if not tool:
+        die("no tar on this machine to open %s with" % archive)
+    os.makedirs(into, exist_ok=True)
+    print("  extracting %s from %s ..." % (gen.plural(len(members), "file"), os.path.basename(archive)))
+    sys.stdout.flush()
+    p = subprocess.run([tool, "-xf", archive, "-C", into] + members,
+                       capture_output=True, text=True)
+    if p.returncode != 0:
+        die("could not extract from %s: %s" % (archive, (p.stderr or "").strip()[:300]))
+
+
+def fetch_material(doc, item, from_path=None, force=False, verify=False, res=None, fmt=None):
+    """Fill a material's local tier in the cache. Returns an exit code.
+
+    Bytes come from, in order: a folder or archive given with --from, or the
+    archive the material was extracted from, when that is a source already in
+    the cache. Each file is matched by hash, not by name -- the material's
+    files were renamed on the way in, and a hash is the only name that
+    survives that.
+    """
+    name = gen.alias_or_name(item)
+    rec = material_record(item)
+    want = [f for f in rec.get("files", []) if f.get("tier") == "local"]
+    if res or fmt:
+        _, _, _, files = pick_variant(item, rec, res, fmt)
+        keep = {f["file"] for f in files}
+        want = [f for f in want if f["file"] in keep]
+    if not want:
+        print("%-18s nothing local -- everything it has is in the repo" % name)
+        return 0
+    missing, bad = [], []
+    for f in want:
+        dst = material_file(item, f)
+        if os.path.exists(dst) and not force:
+            if verify and gen.sha256_file(dst) != f["sha256"]:
+                bad.append(f)
+        else:
+            missing.append(f)
+    if bad:
+        print("%-18s %s in the cache failed the hash check, replacing"
+              % (name, gen.plural(len(bad), "file")), file=sys.stderr)
+    todo = missing + bad
+    if not todo:
+        print("%-18s %s in the cache%s" % (name, gen.plural(len(want), "local file"),
+                                           ", verified" if verify else ""))
+        return 0
+
+    tmp = None
+    try:
+        if from_path and os.path.isdir(from_path):
+            index = _hash_index(from_path, {f["bytes"] for f in todo})
+        else:
+            archive = from_path
+            if not archive:
+                src_alias = (rec.get("origin") or {}).get("source")
+                src = resolve_source(doc, src_alias) if src_alias else None
+                if src is None or not os.path.exists(cache_path(src)):
+                    print("%-18s %s missing, and nowhere to take them from"
+                          % (name, gen.plural(len(todo), "local file")), file=sys.stderr)
+                    if src is not None:
+                        print("  they come out of %s, which is not in this cache: carry "
+                              "the archive here and `vdr fetch %s --from <file>`, then "
+                              "fetch this again" % (src_alias, src_alias), file=sys.stderr)
+                    else:
+                        print("  pass --from <folder or archive> holding them",
+                              file=sys.stderr)
+                    return 1
+                archive = cache_path(src)
+            if not os.path.isfile(archive):
+                die("not a folder or a file: " + archive)
+            tmp = os.path.join(CACHE_DIR, ".extract-%d" % os.getpid())
+            members = [f["original"] for f in todo if f.get("original")]
+            _extract(archive, members if len(members) == len(todo) else [], tmp)
+            index = _hash_index(tmp, {f["bytes"] for f in todo})
+
+        got, lost = 0, []
+        for f in todo:
+            src = index.get(f["sha256"])
+            if not src:
+                lost.append(f["file"])
+                continue
+            ok, _ = copy_verified(src, material_file(item, f), f["sha256"])
+            if ok:
+                got += 1
+            else:
+                lost.append(f["file"])
+        print("%-18s %s into %s" % (name, gen.plural(got, "file") + " verified and cached",
+                                     material_cache_dir(item)))
+        if lost:
+            print("  %s not found with the right hash: %s%s"
+                  % (gen.plural(len(lost), "file"), ", ".join(lost[:3]),
+                     ", ..." if len(lost) > 3 else ""), file=sys.stderr)
+            return 1
+        return 0
+    finally:
+        if tmp and os.path.isdir(tmp):
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
+def copy_material(doc, item, dest, res=None, fmt=None, force=False):
+    """One variant of a material, with its record and licence, into dest/<alias>/.
+
+    The record written alongside lists only what was copied: a loader reading
+    it must not go looking for a 4K map that stayed behind.
+    """
+    if not os.path.isdir(dest):
+        die("the destination has to be a folder that exists: " + dest)
+    name = gen.alias_or_name(item)
+    rec = material_record(item)
+    vfmt, vres, tier, files = pick_variant(item, rec, res, fmt)
+    absent = [f["file"] for f in files if not os.path.exists(material_file(item, f))]
+    if absent:
+        die("%s %s %s is not in this machine's cache (%s missing) -- `vdr fetch %s` "
+            "first" % (name, vres, vfmt, gen.plural(len(absent), "file"), name))
+    target = os.path.join(dest, name)
+    if os.path.exists(target) and not force:
+        die("%s already exists -- pass --force to overwrite" % target)
+    for f in files:
+        dst = os.path.join(target, *f["file"].split("/"))
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copy2(material_file(item, f), dst)
+    out = {k: v for k, v in rec.items() if k != "files"}
+    out["variant"] = {"format": vfmt, "resolution": vres}
+    out["from"] = "vD-Resources %s (%s)" % (item["path"], name)
+    out["files"] = [{k: v for k, v in f.items() if k != "tier"} for f in files]
+    with open(os.path.join(target, mats.RECORD), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
+    print("%s %s %s  ->  %s  (%s + %s)"
+          % (name, vres, vfmt.upper(), target, gen.plural(len(files), "map"), mats.RECORD))
+    if item.get("license_file"):
+        lic = os.path.join(ROOT, *item["license_file"].split("/"))
+        shutil.copy2(lic, os.path.join(target, os.path.basename(lic)))
+        print("  + %s  (licence, copied with it)" % item["license_file"])
+    return 0
+
+
+def material_presence(item, files):
+    """How many of these files this machine has."""
+    return sum(1 for f in files if os.path.exists(material_file(item, f)))
 
 
 # --------------------------------------------------------------------------- #
@@ -865,7 +1174,7 @@ def cmd_get(args):
 
     rc = 0
     for item in items:
-        if is_pack(item):
+        if is_pack(item) or is_material(item):
             print(out_path(item["path"], args.abs))
             continue
         if is_source(item):
@@ -925,6 +1234,8 @@ def cmd_info(args):
         return _info_source(item)
     if is_pack(item):
         return _info_pack(item)
+    if is_material(item):
+        return _info_material(doc, item)
 
     fn = os.path.basename(item["path"])
     extra = [a for a in item.get("aliases", []) if a != fn]
@@ -980,11 +1291,12 @@ def _info_source(item):
     cached = os.path.exists(dst)
     state = "cached at %s" % dst if cached else "not fetched"
     rows = [
-        ("kind", "source -- declared, no file in the store"),
+        ("kind", "source -- declared, no file in the store"
+                 + (" (local only: no URL)" if f.get("local") else "")),
         ("name", gen.source_name(item)),
         ("aliases", "  ".join(item.get("aliases", []))),
         ("tags", "  ".join(item.get("tags", [])) or "-"),
-        ("url", f.get("url", "-")),
+        ("url", f.get("url") or "- (exists where it was added; carried with --from)"),
         ("filename", source_filename(item)),
         ("version", f.get("version") or "-"),
         ("license", f.get("license") or "-"),
@@ -1003,8 +1315,78 @@ def _info_source(item):
         print("note: " + item["notes"])
     if not cached:
         print()
-        print("`vdr fetch %s` downloads it; `vdr cp %s <dir>` needs it fetched "
-              "first" % (gen.source_name(item), gen.source_name(item)))
+        if f.get("local"):
+            print("not on this machine: copy it from one that has it, then `vdr "
+                  "fetch %s --from <file>` checks it against the hash"
+                  % gen.source_name(item))
+        else:
+            print("`vdr fetch %s` downloads it; `vdr cp %s <dir>` needs it fetched "
+                  "first" % (gen.source_name(item), gen.source_name(item)))
+    return 0
+
+
+def _info_material(doc, item):
+    rec = material_record(item)
+    name = gen.alias_or_name(item)
+    normal = rec.get("normal") or {}
+    spaces = {}
+    for role, space in (rec.get("color_space") or {}).items():
+        spaces.setdefault(space, []).append(role)
+    origin = rec.get("origin") or {}
+    src_alias = origin.get("source")
+    src_state = "-"
+    if src_alias:
+        src = resolve_source(doc, src_alias)
+        src_state = "%s (%s)" % (src_alias, "in the cache" if src is not None and
+                                 os.path.exists(cache_path(src)) else "not on this machine")
+    rows = [
+        ("kind", "material -- PBR maps, one folder, one record"),
+        ("name", "%s  (%s)" % (name, rec.get("name") or item.get("title", ""))),
+        ("aliases", "  ".join(item.get("aliases") or []) or "-"),
+        ("folder", item["path"]),
+        ("tags", "  ".join(item.get("tags", [])) or "-"),
+        ("maps", "  ".join(item.get("maps", []))),
+        ("workflow", rec.get("workflow") or "-"),
+        ("normal", normal.get("note") or normal.get("convention") or "-"),
+        ("colour", "   ".join("%s: %s" % (k, " ".join(sorted(v)))
+                              for k, v in sorted(spaces.items()))),
+        ("scale", "%s mm" % " x ".join(str(x) for x in rec["scale_mm"])
+                  if rec.get("scale_mm") else "not recorded"),
+        ("license", item.get("license") or "NOT RECORDED"),
+        ("license file", item.get("license_file") or "-"),
+        ("from", src_state),
+    ]
+    width = max(len(k) for k, _ in rows)
+    for k, v in rows:
+        print("%-*s  %s" % (width, k, v))
+    print()
+    print("variants:")
+    for fmt, res, tier, files in mats.variants(rec):
+        have = material_presence(item, files)
+        state = ("in the repo" if tier == "repo" else
+                 "cached" if have == len(files) else
+                 "not cached" if have == 0 else "%d of %d cached" % (have, len(files)))
+        print("  %-4s %-4s %-6s %-8s %9s  %s"
+              % (res, fmt.upper(), tier, gen.plural(len(files), "map"),
+                 gen.fmt_bytes(sum(f.get("bytes", 0) for f in files)), state))
+    previews = [f for f in rec.get("files", []) if f.get("role") == "preview"]
+    if previews:
+        print("  %d preview%s, %s, %s" % (len(previews), "" if len(previews) == 1 else "s",
+                                         previews[0].get("tier"),
+                                         "cached" if material_presence(item, previews)
+                                         == len(previews) else "not cached"))
+    print()
+    print(item.get("description", ""))
+    for key in ("notes",):
+        if item.get(key):
+            print()
+            print("note: " + item[key])
+    if rec.get("review"):
+        print()
+        print("review: " + rec["review"])
+    print()
+    print("copy with `vdr cp %s <dir>` (the repo variant) or add --res/--format; "
+          "`vdr fetch %s` fills the local ones" % (name, name))
     return 0
 
 
@@ -1067,8 +1449,20 @@ def cmd_list(args):
         for item in srcs:
             name = gen.source_name(item)
             mark = "cached" if os.path.exists(cache_path(item)) else "-"
+            if item.get("fetch", {}).get("local"):
+                mark += " (local only)"
             print("  %-28s %-22s %s" % (name, mark,
                                         " ".join(item.get("tags", []))))
+        print()
+    ms = material_items(doc)
+    if ms and args.category in (None, gen.MATERIALS_KEY):
+        print("materials  (%d)" % len(ms))
+        for m in ms:
+            repo = [v for v in m.get("variants", []) if v["tier"] == "repo"]
+            print("  %-28s %-22s %s" % (gen.alias_or_name(m),
+                                        " ".join("%s %s" % (v["resolution"], v["format"])
+                                                 for v in repo) or "-",
+                                        " ".join(m.get("tags", []))))
         print()
     return 0
 
@@ -1564,6 +1958,12 @@ def cmd_cp(args):
         if not os.path.isdir(args.dest):
             die("%s match, so the destination has to be a folder that exists: %s"
                 % (gen.plural(len(items), "file"), args.dest))
+        # A material is a folder of maps, not a file: each gets its own folder.
+        for m in [i for i in items if is_material(i)]:
+            copy_material(doc, m, args.dest, args.res, args.format, args.force)
+        items = [i for i in items if not is_material(i)]
+        if not items:
+            return 0
         for item in items:
             label, dst = _copy_out(item, args.dest, args.src)
             if len(items) <= 10:
@@ -1578,6 +1978,8 @@ def cmd_cp(args):
         return 0
 
     item = require_any(doc, args.alias)
+    if is_material(item):
+        return copy_material(doc, item, args.dest, args.res, args.format, args.force)
     label, dst = _copy_out(item, args.dest, args.src)
     print("%s  ->  %s" % (label, dst))
     if not is_source(item) and item.get("license_file"):
@@ -1598,9 +2000,11 @@ def cmd_sync(args):
     if errors:
         return 1
     curated_n = sum(len(c["items"]) for c in doc["categories"].values())
-    print("%d curated, %d raw, %d aliases%s"
+    print("%d curated, %d raw, %d aliases%s%s"
           % (curated_n, len(doc["raw"]["items"]), len(gen.alias_index(doc)),
-             ", %d sources" % len(sources(doc)) if sources(doc) else ""))
+             ", " + gen.plural(len(sources(doc)), "source") if sources(doc) else "",
+             ", " + gen.plural(len(material_items(doc)), "material")
+             if material_items(doc) else ""))
     for c in doc["categories"].values():
         for i in c["items"]:
             if i.get("description") == "TODO":
@@ -1759,6 +2163,253 @@ def cmd_pack(args):
     return 0
 
 
+STAGING = "import.json"
+
+
+def _stage_files(m):
+    """(entry from import.json, role, format, resolution) for one material."""
+    out = [(p, "preview", os.path.splitext(p["path"])[1].lstrip(".").lower(), None)
+           for p in m.get("previews", [])]
+    for v in m.get("variants", []):
+        for role, f in v.get("maps", {}).items():
+            out.append((f, role, v["format"].lower(), v["resolution"].lower()))
+    return out
+
+
+def cmd_material(args):
+    """Bring PBR materials in from a staging folder that carries an import.json.
+
+    The staging folder is the measurement, the way a pack's inventory is: one
+    entry per material, every file with its sha256, dimensions and original
+    name. This checks every hash before copying anything, measures the normal
+    convention against the height map wherever the staging says `unknown`,
+    commits the --repo variant and holds every other file in the cache.
+    """
+    stage = os.path.abspath(args.folder)
+    spec = os.path.join(stage, STAGING)
+    if not os.path.exists(spec):
+        die("%s has no %s -- the staging inventory is what says which file is "
+            "which map" % (args.folder, STAGING))
+    with open(spec, encoding="utf-8") as fh:
+        staged = json.load(fh)
+    try:
+        repo_fmt, repo_res = [s.strip().lower() for s in args.repo.split(":")]
+    except ValueError:
+        die("--repo takes format:resolution, e.g. jpg:2k")
+    coll = normalize_alias(args.collection, " (nothing copied)")
+    doc = load()
+
+    # ---- check everything before touching anything ----
+    print("checking %s files against %s ..." % (
+        sum(len(_stage_files(m)) for m in staged.get("materials", [])), STAGING))
+    sys.stdout.flush()
+    bad = []
+    for m in staged.get("materials", []):
+        for f, _, _, _ in _stage_files(m):
+            p = os.path.join(stage, *f["path"].split("/"))
+            if not os.path.exists(p):
+                bad.append("missing " + f["path"])
+            elif gen.sha256_file(p) != f["sha256"]:
+                bad.append("changed " + f["path"])
+    if bad:
+        die("the staging folder does not match its %s (nothing copied):\n  %s"
+            % (STAGING, "\n  ".join(bad[:10])))
+
+    if args.origin and resolve_source(doc, args.origin) is None:
+        die("--origin %s is not a declared source -- `vdr source <archive> %s "
+            "--license ...` first, so the provenance points at something"
+            % (args.origin, args.origin))
+    terms_dst_rel = None
+    if args.terms_file:
+        tf = os.path.join(stage, args.terms_file)
+        if not os.path.isfile(tf):
+            die("no terms file at " + tf)
+        terms_dst_rel = "%s/%s/%s-%s" % (gen.MATERIALS_DIR, coll, coll,
+                                         os.path.basename(tf).lower())
+
+    plan = []
+    for m in staged.get("materials", []):
+        alias = normalize_alias(m["alias"], " (nothing copied)")
+        owner = (by_alias(doc, alias) or resolve_pack(doc, alias)
+                 or source_by_alias(doc, alias))
+        existing = resolve_material(doc, alias)
+        if owner or (existing and not args.force):
+            die("alias %r is taken (nothing copied)%s"
+                % (alias, " -- pass --force to re-import" if existing else ""))
+        folder_rel = "%s/%s/%s" % (gen.MATERIALS_DIR, coll, alias)
+        files, roles = [], set()
+        for f, role, fmt, res in _stage_files(m):
+            rel_in = f["path"]
+            prefix = m["folder"].rstrip("/") + "/"
+            if not rel_in.startswith(prefix):
+                die("%s is not inside its material's folder %s" % (rel_in, m["folder"]))
+            entry = {"file": rel_in[len(prefix):], "role": role, "format": fmt}
+            if res:
+                entry["resolution"] = res
+            entry["tier"] = "repo" if (fmt, res) == (repo_fmt, repo_res) else "local"
+            entry.update({"bytes": f["bytes"], "sha256": f["sha256"],
+                          "dimensions": [f.get("width"), f.get("height")],
+                          "mode": f.get("channels"), "bits": f.get("bits_per_channel"),
+                          "original": f.get("original_path")})
+            if f.get("name_note"):
+                entry["note"] = f["name_note"]
+            files.append(entry)
+            if role != "preview":
+                roles.add(role)
+        if not any(e["tier"] == "repo" for e in files):
+            die("%s has no %s %s variant to keep in the repo (nothing copied)"
+                % (alias, repo_res, repo_fmt))
+
+        # The normal convention: measured against the height map, never read
+        # off a filename. Prefer a lossless file at the repo resolution.
+        normal = {"convention": m.get("normal_convention") or "unknown"}
+        def pick(role):
+            cands = [e for e in files if e["role"] == role]
+            cands.sort(key=lambda e: (e["format"] != "png", e.get("resolution") != repo_res))
+            return cands[0] if cands else None
+        nm, hm = pick("normal"), pick("height")
+        if nm and hm:
+            base = os.path.join(stage, *m["folder"].split("/"))
+            measured = mats.measure_normal(os.path.join(base, *nm["file"].split("/")),
+                                           os.path.join(base, *hm["file"].split("/")))
+            measured["from"] = "%s against %s" % (nm["file"], hm["file"])
+            stated = normal["convention"]
+            if stated != "unknown" and measured["convention"] not in ("unknown", stated):
+                die("%s: the staging says the normal map is %s, the height map says %s "
+                    "(nothing copied) -- settle it before importing"
+                    % (alias, stated, measured["convention"]))
+            normal = {"convention": stated if stated != "unknown" else measured["convention"],
+                      "measured": measured, "note": mats.normal_note(measured)}
+
+        record = {
+            "schema": mats.SCHEMA,
+            "name": m.get("name") or alias,
+            "workflow": "metal-rough" if "metallic" in roles or "arm" in roles else None,
+            "color_space": {r: mats.ROLE_SPACE[r] for r in sorted(roles) if r in mats.ROLE_SPACE},
+            "normal": normal,
+            "scale_mm": None,
+            "origin": {"collection": coll, "source": args.origin,
+                       "title": (staged.get("source") or {}).get("title"),
+                       "archive": (staged.get("source") or {}).get("archive"),
+                       "archive_sha256": (staged.get("source") or {}).get("sha256")},
+            "files": files,
+        }
+        if m.get("review"):
+            record["review"] = m["review"]
+        unknown_roles = roles - set(mats.ROLE_SPACE)
+        if unknown_roles:
+            die("%s has maps whose role this store does not know: %s (nothing copied)"
+                % (alias, ", ".join(sorted(unknown_roles))))
+        plan.append((m, alias, folder_rel, record))
+
+    # ---- say what will happen ----
+    rb = sum(e["bytes"] for _, _, _, r in plan for e in r["files"] if e["tier"] == "repo")
+    lb = sum(e["bytes"] for _, _, _, r in plan for e in r["files"] if e["tier"] == "local")
+    print("about to import %s into %s/%s/" % (gen.plural(len(plan), "material"),
+                                             gen.MATERIALS_DIR, coll))
+    for _, alias, _, r in plan:
+        n = r["normal"]
+        print("  %-16s normal %-8s %s" % (alias, n["convention"],
+                                         "(%s)" % n["note"] if n.get("note") else ""))
+    print("  repo:  %s %s, %s -- committed" % (repo_res, repo_fmt.upper(), gen.fmt_bytes(rb)))
+    print("  cache: everything else, %s -- %s" % (gen.fmt_bytes(lb), CACHE_DIR))
+    print("  licence: %s" % args.license)
+    if not confirm("import?", args.yes):
+        print("cancelled")
+        return 1
+
+    created = []
+    try:
+        if terms_dst_rel:
+            dst = os.path.join(ROOT, *terms_dst_rel.split("/"))
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copy2(os.path.join(stage, args.terms_file), dst)
+            created.append(dst)
+        for m, alias, folder_rel, record in plan:
+            folder = os.path.join(ROOT, *folder_rel.split("/"))
+            if os.path.exists(folder):
+                shutil.rmtree(folder)
+            os.makedirs(folder)
+            created.append(folder)
+            base = os.path.join(stage, *m["folder"].split("/"))
+            cache_base = os.path.join(CACHE_DIR, *folder_rel.split("/"))
+            for e in record["files"]:
+                src = os.path.join(base, *e["file"].split("/"))
+                dst = os.path.join(folder if e["tier"] == "repo" else cache_base,
+                                   *e["file"].split("/"))
+                ok, _ = copy_verified(src, dst, e["sha256"])
+                if not ok:
+                    die("%s changed while it was being copied" % src)
+            with open(os.path.join(folder, mats.RECORD), "w", encoding="utf-8", newline="\n") as fh:
+                fh.write(json.dumps(record, indent=2, ensure_ascii=False) + "\n")
+
+        def mutate(d):
+            block = d.setdefault(gen.MATERIALS_KEY, {"description": "", "items": []})
+            paths = {p[2] for p in plan}
+            # A re-import replaces files, not what a person wrote about them:
+            # the same contract `vdr add --force` had to learn.
+            before = {i["path"]: i for i in block["items"] if i["path"] in paths}
+            block["items"] = [i for i in block["items"] if i["path"] not in paths]
+            for m, alias, folder_rel, record in plan:
+                old = before.get(folder_rel, {})
+                row = {"path": folder_rel,
+                       "aliases": old.get("aliases") or [alias],
+                       "title": old.get("title") or record["name"],
+                       "description": old.get("description") or "TODO",
+                       "tags": sorted(set(m.get("tags", [])) | {coll}
+                                      | set(old.get("tags", []))),
+                       "license": args.license}
+                if old.get("notes"):
+                    row["notes"] = old["notes"]
+                if terms_dst_rel:
+                    row["license_file"] = terms_dst_rel
+                block["items"].append(row)
+            block["items"].sort(key=lambda i: i["path"])
+
+        write_manifest(mutate, quiet=True)
+    except SystemExit:
+        for p in reversed(created):
+            if os.path.isdir(p):
+                shutil.rmtree(p, ignore_errors=True)
+            else:
+                _drop(p)
+        raise
+    print("imported %s; %s in the repo, %s in the cache"
+          % (gen.plural(len(plan), "material"), gen.fmt_bytes(rb), gen.fmt_bytes(lb)))
+    todo = [i for i in material_items(load()) if i["path"] in {p[2] for p in plan}
+            and i.get("description") == "TODO"]
+    if todo:
+        print("\nnow write %s in manifest.json (currently TODO), then `vdr commit --push`"
+              % ("its description" if len(todo) == 1 else "their descriptions"))
+    else:
+        print("\nthen `vdr commit --push`")
+    return 0
+
+
+def cmd_materials(args):
+    doc = load()
+    ms = material_items(doc)
+    if not ms:
+        print("no materials")
+        return 0
+    for m in ms:
+        rec = material_record(m)
+        print("%s  (%s)" % (gen.alias_or_name(m), m.get("title", "")))
+        print("  at       %s" % m["path"])
+        print("  maps     %s" % " ".join(m.get("maps", [])))
+        print("  normal   %s" % ((rec.get("normal") or {}).get("note")
+                                 or m.get("normal", "-")))
+        for fmt, res, tier, files in mats.variants(rec):
+            have = material_presence(m, files)
+            state = ("repo" if tier == "repo" else
+                     "cached" if have == len(files) else
+                     "not cached" if not have else "%d/%d cached" % (have, len(files)))
+            print("  %-4s %-4s %9s  %s" % (res, fmt.upper(),
+                                          gen.fmt_bytes(sum(f["bytes"] for f in files)), state))
+        print()
+    return 0
+
+
 def pack_ref(doc, ref):
     """`pack`, `pack:section` or `pack:path` -> (pack, path) -- (None, None) if not a pack.
 
@@ -1907,6 +2558,19 @@ def cmd_questions(args):
         if pack.get("leaf_folders"):
             print("%-14s %d of %d folders fully tagged"
                   % (gen.alias_or_name(pack), pack["tagged_folders"], pack["leaf_folders"]))
+    # A normal map whose convention the height map did not settle: lit inside
+    # out if guessed wrong, so it stays `unknown` until someone looks.
+    open_mats = [m for m in material_items(doc)
+                 if "normal" in m.get("maps", []) and m.get("normal") == "unknown"]
+    if open_mats and args.kind in (None, "material"):
+        print()
+        print("Materials whose normal convention is not settled  (%d)  -- set "
+              "normal.convention in their material.json" % len(open_mats))
+        for m in open_mats:
+            note = (material_record(m).get("normal") or {}).get("note") or ""
+            print("  %s" % gen.alias_or_name(m))
+            print("      OpenGL (Y+) or DirectX (Y-)?%s" % ("  " + note if note else ""))
+        total += len(open_mats)
     return 1 if (total and args.check) else 0
 
 
@@ -1937,7 +2601,7 @@ def cmd_packs(args):
         if secs:
             print("  sections %s" % ("  ".join(secs) if args.sections
                                      else gen.plural(len(secs), "section")))
-        if args.animated and anim:
+        if args.animated and moving:
             for path, n, fmt in animated_sprites(p):
                 print("    %4d frames  %-8s %s" % (n, fmt, path))
         print()
@@ -2198,28 +2862,110 @@ def animated_sprites(pack):
 def cmd_fetch(args):
     doc = load()
     if args.all:
-        targets = sources(doc)
+        # Sources first: a material's local tier may come out of an archive
+        # that is itself a source.
+        targets = sources(doc) + material_items(doc)
         if not targets:
-            print("no sources declared")
+            print("no sources or materials declared")
             return 0
     elif not args.alias:
-        die("which source? pass an alias, or --all")
+        die("which source or material? pass an alias, or --all")
     else:
-        item = require_any(doc, args.alias)
-        if not is_source(item):
-            die("%s is a file in the store, not a source -- `vdr get %s` has it "
-                "already" % (args.alias, args.alias))
-        targets = [item]
+        targets = []
+        for a in args.alias:
+            item = require_any(doc, a)
+            if not (is_source(item) or is_material(item)):
+                die("%s is a file in the store, not a source -- `vdr get %s` has it "
+                    "already" % (a, a))
+            targets.append(item)
+    if args.from_ and len(targets) > 1 and any(is_source(t) for t in targets):
+        die("--from names one file, so it fills one source at a time")
 
     worst = 0
     for item in targets:
-        worst = max(worst, fetch_one(item, args.force, args.verify))
+        if is_material(item):
+            rc = fetch_material(doc, item, args.from_, args.force, args.verify,
+                                args.res, args.format)
+        elif args.from_:
+            rc = fetch_from(item, args.from_, args.force)
+        else:
+            rc = fetch_one(item, args.force, args.verify)
+        worst = max(worst, rc)
     return worst
+
+
+def _claim_aliases(doc, names, force, nothing):
+    """Normalise and check aliases for a new source. Returns (aliases, seen)."""
+    aliases, seen = [], set()
+    for a in names:
+        a = normalize_alias(a, nothing)
+        if a in seen:
+            die("alias %r given twice%s" % (a, nothing))
+        seen.add(a)
+        owner = by_alias(doc, a) or resolve_material(doc, a) or resolve_pack(doc, a)
+        if owner:
+            die("alias %r already points at %s%s" % (a, owner["path"], nothing))
+        other = source_by_alias(doc, a)
+        if other is not None and not force:
+            die("alias %r is already the source %s -- pass --force to replace "
+                "it%s" % (a, gen.source_name(other), nothing))
+        aliases.append(a)
+    return aliases, seen
+
+
+def _source_local(args):
+    """Hold a file with no URL in the cache, declared by its hash.
+
+    This is the large file that exists nowhere else: a purchase, an export of
+    your own, an archive whose download page is gone. The repo carries its
+    sha256 and size; the bytes live in the cache, on this machine only, until
+    someone carries them to another one with `vdr fetch <alias> --from`.
+    """
+    doc = load()
+    filename = os.path.basename(args.url)
+    name = args.name or kebab(os.path.splitext(filename)[0])
+    aliases, seen = _claim_aliases(doc, [name] + (args.alias or []), args.force,
+                                   " (nothing copied)")
+    fetch = {"local": True, "filename": filename, "sha256": None, "bytes": None}
+    for key in ("version", "license", "extract"):
+        if getattr(args, key):
+            fetch[key] = getattr(args, key)
+    row = {"aliases": aliases, "title": name, "description": "TODO",
+           "tags": parse_tag_list(args.tags) if args.tags else [], "fetch": fetch}
+    dst = cache_path(row)
+    print("%s  <-  %s  (local only)" % (gen.source_name(row), args.url))
+    sys.stdout.flush()
+    ok, sha = copy_verified(args.url, dst)
+    fetch["sha256"], fetch["bytes"] = sha, os.path.getsize(dst)
+    print("  %s  sha256 %s" % (gen.fmt_bytes(fetch["bytes"]), sha[:12]))
+
+    def mutate(d):
+        block = d.setdefault(gen.SOURCES_KEY, {"description": "", "items": []})
+        block["items"] = [i for i in block["items"]
+                          if not (set(i.get("aliases", [])) & seen)]
+        block["items"].append(row)
+        block["items"].sort(key=gen.source_name)
+
+    try:
+        write_manifest(mutate, quiet=True)
+    except SystemExit:
+        _drop(dst)
+        prune_empty(dst)
+        raise
+    print("tracked local source %s" % gen.source_name(row))
+    print("  cache   %s" % dst)
+    print("  this file has no URL: it exists on this machine only. Keep the "
+          "original somewhere safe -- git is not backing it up.")
+    print("\nnow write its description in manifest.json (currently TODO)")
+    return 0
 
 
 def cmd_source(args):
     if "://" not in args.url:
-        die("that is not a URL -- `vdr add` is the one for local files")
+        if os.path.isfile(args.url):
+            return _source_local(args)
+        die("that is neither a URL nor a file -- `vdr add` is the one for "
+            "small files that belong in the repo")
     doc = load()
 
     filename = url_filename(args.url)
@@ -2228,21 +2974,8 @@ def cmd_source(args):
         print("vdr: no name given, taking %r from the URL -- pass one if it "
               "should not carry a version" % name, file=sys.stderr)
 
-    aliases, seen = [], set()
-    for a in [name] + (args.alias or []):
-        a = normalize_alias(a, " (nothing downloaded)")
-        if a in seen:
-            die("alias %r given twice (nothing downloaded)" % a)
-        seen.add(a)
-        owner = by_alias(doc, a)
-        if owner:
-            die("alias %r already points at %s (nothing downloaded)"
-                % (a, owner["path"]))
-        other = source_by_alias(doc, a)
-        if other is not None and not args.force:
-            die("alias %r is already the source %s -- pass --force to replace "
-                "it (nothing downloaded)" % (a, gen.source_name(other)))
-        aliases.append(a)
+    aliases, seen = _claim_aliases(doc, [name] + (args.alias or []), args.force,
+                                   " (nothing downloaded)")
 
     fetch = {"url": args.url, "filename": filename, "sha256": None, "bytes": None}
     for key in ("version", "license", "extract"):
@@ -2387,6 +3120,8 @@ def build_parser():
     p.add_argument("--exclude", action="append", metavar="PATTERN",
                    help="skip any file or folder whose name matches, at any "
                         "depth; repeatable (pack copies only)")
+    p.add_argument("--res", help="material variant resolution, e.g. 4k (default: the repo one)")
+    p.add_argument("--format", help="material variant format, e.g. png")
     p.set_defaults(fn=cmd_cp)
 
     p = sub.add_parser("sync", help="rebuild the manifests")
@@ -2407,8 +3142,10 @@ def build_parser():
     p.add_argument("--yes", action="store_true", help="do not ask first")
     p.set_defaults(fn=cmd_commit)
 
-    p = sub.add_parser("source", help="track a large file by URL instead of storing it")
-    p.add_argument("url")
+    p = sub.add_parser("source", help="track a large file by URL, or hold a local one, "
+                                      "instead of storing it")
+    p.add_argument("url", help="a URL, or a file with no URL to hold in the cache "
+                               "(local only: it exists where it was added)")
     p.add_argument("name", nargs="?", help="the alias (default: the URL's filename)")
     p.add_argument("tags", nargs="?", help="[tag1,tag2]")
     p.add_argument("--alias", action="append", help="extra alias, repeatable")
@@ -2435,8 +3172,27 @@ def build_parser():
     p.add_argument("--yes", action="store_true")
     p.set_defaults(fn=cmd_pack)
 
+    p = sub.add_parser("material", help="import PBR materials from a staging folder")
+    p.add_argument("folder", help="the staging folder, which must carry an import.json")
+    p.add_argument("--collection", required=True,
+                   help="where they came from; they land in materials/<collection>/")
+    p.add_argument("--repo", default="jpg:2k",
+                   help="the variant committed to git, format:resolution (default jpg:2k); "
+                        "every other file is held in the cache")
+    p.add_argument("--license", required=True,
+                   help="the terms. Required; 'unknown' is a valid answer")
+    p.add_argument("--terms-file", help="file in the staging folder holding the terms, "
+                                        "kept in the collection folder")
+    p.add_argument("--origin", help="the source alias of the archive they came out of")
+    p.add_argument("--force", action="store_true", help="re-import over existing ones")
+    p.add_argument("--yes", action="store_true")
+    p.set_defaults(fn=cmd_material)
+
+    p = sub.add_parser("materials", help="the PBR materials, their variants and what is cached")
+    p.set_defaults(fn=cmd_materials)
+
     p = sub.add_parser("questions", help="every open tagging question, for the owner to decide")
-    p.add_argument("--kind", choices=["vocabulary", "unknown", "layout", "decided"])
+    p.add_argument("--kind", choices=["vocabulary", "unknown", "layout", "decided", "material"])
     p.add_argument("--check", action="store_true", help="exit 1 while any are open")
     p.set_defaults(fn=cmd_questions)
 
@@ -2469,9 +3225,14 @@ def build_parser():
     p.add_argument("--yes", action="store_true")
     p.set_defaults(fn=cmd_untrack)
 
-    p = sub.add_parser("fetch", help="download a source into the local cache")
-    p.add_argument("alias", nargs="?")
-    p.add_argument("--all", action="store_true", help="every declared source")
+    p = sub.add_parser("fetch", help="put a source, or a material's local files, in the cache")
+    p.add_argument("alias", nargs="*")
+    p.add_argument("--all", action="store_true", help="every source, then every material")
+    p.add_argument("--from", dest="from_", metavar="PATH",
+                   help="take the bytes from this file (a source) or folder/archive "
+                        "(a material) instead of a URL; checked against the hash")
+    p.add_argument("--res", help="only this material resolution")
+    p.add_argument("--format", help="only this material format")
     p.add_argument("--force", action="store_true", help="re-download what is cached")
     p.add_argument("--verify", action="store_true",
                    help="re-hash what is cached instead of trusting it")

@@ -1,8 +1,8 @@
 # Manifest
 
-Inventory of this repository: **94 curated files** across **8 categories**, plus **20 raw originals**.
+Inventory of this repository: **94 curated files** across **8 categories**, plus **20 raw originals** and **1 declared source**.
 
-Generated `2026-11-29` by [`tools/gen_manifest.py`](tools/gen_manifest.py). Do not edit the tables by hand -- edit [`manifest.json`](manifest.json) and re-run the script.
+Generated `2026-12-30` by [`tools/gen_manifest.py`](tools/gen_manifest.py). Do not edit the tables by hand -- edit [`manifest.json`](manifest.json) and re-run the script.
 
 Curated names follow `<family>-<variant>[-<modifier>].<ext>`, lowercase kebab-case. See the [README](README.md#naming) for the rules.
 
@@ -19,6 +19,8 @@ Curated names follow `<family>-<variant>[-<modifier>].<ext>`, lowercase kebab-ca
 | [`vectors/`](vectors) | 12 files | Resolution-independent masters. Where a raster set was generated from geometry, the SVG is the shape with no size chosen yet; to get a raster at a new size, re-run the generator rather than scaling a PNG. |
 | [`windows_icons/`](windows_icons) | 7 files | Multi-resolution `.ico` files for Windows apps -- WPF/WinForms `<ApplicationIcon>`, Win32 resource scripts, shortcuts. Every icon carries 16/32/48/64/128/256 px frames at 32bpp. The neko set stores BMP below 256 and PNG at 256 (the layout legacy Win32 icon loaders can read); `pixie.ico` is PNG-compressed at every size, which anything from Vista on reads fine. Note the neko mark is drawn with hairline strokes: below ~32px it thins out badly, so prefer a solid glyph if you need a tray icon. |
 | [`raw/`](raw) | 20 files | originals, listed at the end |
+
+Plus **1 source** — large artifacts that are declared rather than stored, listed at the end. They are not in this repo: `vdr fetch <alias>` downloads one into a local cache git never sees.
 
 ## Sets
 
@@ -44,12 +46,31 @@ Third-party bundles, held whole. Nobody curated these file by file -- one librar
 - **sprites-free** -- A collection of free sprite packs gathered from several authors: the Monster Pack series, PixelHorse, Canines, Golem, and about twenty more, each in its own folder. 320 PNG, 44 animated GIF, 3 .aseprite. Because the authors differ, so do the terms -- check the subfolder before shipping anything from here.
 - **topdown-basic** -- Cainos' top-down starter tileset: eleven 512x512 texture sheets under `Texture/` plus a scene overview. The only pack here that is tiles rather than characters.
 
+## Materials
+
+PBR materials, one row each. A material is a folder of maps plus its own `material.json`, which says what each map is, its colour space, and which way the normal map's green channel points -- the facts that break a material silently when guessed. Only the variant in the *repo* column is committed; the rest are declared by sha256 and held in the local cache: `vdr fetch <alias>` fills it, `vdr cp <alias> <dir> --res 4k` copies one out.
+
+| | Material | Maps | In the repo | Local only | Normal | Licence |
+|---|---|---|---|---|---|---|
+| <img src="materials/scifi-vol3/floor-tile-1/JPG/2k/floor-tile-1_2k_basecolor.jpg" width="48"> | [`floor-tile-1`](materials/scifi-vol3/floor-tile-1) | ao basecolor edge height metallic normal roughness | 2k JPG, 10.1 MB | 1k JPG · 4k JPG · 1k PNG · 2k PNG · 4k PNG, 154.9 MB | opengl | Free for personal and commercial projects; attribution appreciated, not required. May not be resold or redistributed on other platforms without significant modification, so this store has to stay private. ([text](materials/scifi-vol3/scifi-vol3-readme.txt)) |
+| <img src="materials/scifi-vol3/organic-tech-1/JPG/2k/organic-tech-1_2k_basecolor.jpg" width="48"> | [`organic-tech-1`](materials/scifi-vol3/organic-tech-1) | ao basecolor edge height metallic normal roughness | 2k JPG, 12.0 MB | 1k JPG · 4k JPG · 1k PNG · 2k PNG · 4k PNG, 168.2 MB | directx | Free for personal and commercial projects; attribution appreciated, not required. May not be resold or redistributed on other platforms without significant modification, so this store has to stay private. ([text](materials/scifi-vol3/scifi-vol3-readme.txt)) |
+| <img src="materials/scifi-vol3/organic-wall-1/JPG/2k/organic-wall-1_2k_basecolor.jpg" width="48"> | [`organic-wall-1`](materials/scifi-vol3/organic-wall-1) | ao basecolor edge height metallic normal roughness | 2k JPG, 7.8 MB | 1k JPG · 4k JPG · 1k PNG · 2k PNG · 4k PNG, 141.1 MB | directx | Free for personal and commercial projects; attribution appreciated, not required. May not be resold or redistributed on other platforms without significant modification, so this store has to stay private. ([text](materials/scifi-vol3/scifi-vol3-readme.txt)) |
+| <img src="materials/scifi-vol3/scifi-panel-1/JPG/2k/scifi-panel-1_2k_basecolor.jpg" width="48"> | [`scifi-panel-1`](materials/scifi-vol3/scifi-panel-1) | ao basecolor edge height metallic normal roughness | 2k JPG, 8.2 MB | 1k JPG · 4k JPG · 1k PNG · 2k PNG · 4k PNG, 132.3 MB | directx | Free for personal and commercial projects; attribution appreciated, not required. May not be resold or redistributed on other platforms without significant modification, so this store has to stay private. ([text](materials/scifi-vol3/scifi-vol3-readme.txt)) |
+| <img src="materials/scifi-vol3/scifi-panel-2/JPG/2k/scifi-panel-2_2k_basecolor.jpg" width="48"> | [`scifi-panel-2`](materials/scifi-vol3/scifi-panel-2) | ao basecolor edge height metallic normal roughness | 2k JPG, 7.6 MB | 1k JPG · 4k JPG · 1k PNG · 2k PNG · 4k PNG, 130.9 MB | directx | Free for personal and commercial projects; attribution appreciated, not required. May not be resold or redistributed on other platforms without significant modification, so this store has to stay private. ([text](materials/scifi-vol3/scifi-vol3-readme.txt)) |
+
+- **floor-tile-1** -- Dark grey metal floor tiles on a square grid, with blue and violet light strips painted along some of the seams. _Its normal map is OpenGL (Y+), unlike the other four in this collection, and its vectors decode to length 0.53: normalise after sampling. The glowing lines are painted into the basecolor: there is no emissive map, so in an engine they read as bright paint, not light. Most of the PNG variants carry an sRGB tag even on linear maps -- take the colour space from material.json, not from the file._
+- **organic-tech-1** -- Dark blue-grey cells set in raised blue and violet webbing, crossed by segmented black tubes. _Normal map is DirectX (Y-). The glowing lines are painted into the basecolor: there is no emissive map, so in an engine they read as bright paint, not light. Most of the PNG variants carry an sRGB tag even on linear maps -- take the colour space from material.json, not from the file._
+- **organic-wall-1** -- Dark red-brown fleshy relief with glowing orange-red cracks running diagonally and oval pods embedded in it. _Normal map is DirectX (Y-). The glowing lines are painted into the basecolor: there is no emissive map, so in an engine they read as bright paint, not light. Most of the PNG variants carry an sRGB tag even on linear maps -- take the colour space from material.json, not from the file._
+- **scifi-panel-1** -- Dark grey metal panel with thin cyan and violet circuit-like lines, a ring and small display blocks. _Normal map is DirectX (Y-). The glowing lines are painted into the basecolor: there is no emissive map, so in an engine they read as bright paint, not light. Most of the PNG variants carry an sRGB tag even on linear maps -- take the colour space from material.json, not from the file._
+- **scifi-panel-2** -- Weathered dark metal hatch: four inset plates, yellow and black hazard stripes along top and bottom, and the words HATCH PANEL and WARNING in gold. _Carries text, so it reads as one panel rather than a surface to tile across a wall. Normal map is DirectX (Y-). Most of the PNG variants carry an sRGB tag even on linear maps -- take the colour space from material.json, not from the file._
+
 ## Aliases
 
 What to call a file when asking for it. Each one addresses exactly one file — to reach a *group*, use tags instead. Every file answers to its own filename; the short names below are the convenient ones.
 
 | Alias | File |
 |---|---|
+| `floor-tile-1` | [`materials/scifi-vol3/floor-tile-1`](materials/scifi-vol3/floor-tile-1) |
 | `gate-and-128.png` | [`sprites/gate-and-128.png`](sprites/gate-and-128.png) |
 | `gate-and-256.png` | [`sprites/gate-and-256.png`](sprites/gate-and-256.png) |
 | `gate-and-32.png` | [`sprites/gate-and-32.png`](sprites/gate-and-32.png) |
@@ -139,6 +160,8 @@ What to call a file when asking for it. Each one addresses exactly one file — 
 | `nk57-monospace-bold.ttf` | [`fonts/nk57-monospace-bold.ttf`](fonts/nk57-monospace-bold.ttf) |
 | `nk57-monospace-italic.ttf` | [`fonts/nk57-monospace-italic.ttf`](fonts/nk57-monospace-italic.ttf) |
 | `nk57-monospace-regular.ttf` | [`fonts/nk57-monospace-regular.ttf`](fonts/nk57-monospace-regular.ttf) |
+| `organic-tech-1` | [`materials/scifi-vol3/organic-tech-1`](materials/scifi-vol3/organic-tech-1) |
+| `organic-wall-1` | [`materials/scifi-vol3/organic-wall-1`](materials/scifi-vol3/organic-wall-1) |
 | `pixie` | [`windows_icons/pixie.ico`](windows_icons/pixie.ico) |
 | `pixie.ico` | [`windows_icons/pixie.ico`](windows_icons/pixie.ico) |
 | `power-off-128.png` | [`sprites/power-off-128.png`](sprites/power-off-128.png) |
@@ -153,6 +176,8 @@ What to call a file when asking for it. Each one addresses exactly one file — 
 | `power-on-512.png` | [`sprites/power-on-512.png`](sprites/power-on-512.png) |
 | `power-on-64.png` | [`sprites/power-on-64.png`](sprites/power-on-64.png) |
 | `power-on.svg` | [`vectors/power-on.svg`](vectors/power-on.svg) |
+| `scifi-panel-1` | [`materials/scifi-vol3/scifi-panel-1`](materials/scifi-vol3/scifi-panel-1) |
+| `scifi-panel-2` | [`materials/scifi-vol3/scifi-panel-2`](materials/scifi-vol3/scifi-panel-2) |
 | `sprites-free` | [`packs/sprites-free`](packs/sprites-free) |
 | `topdown-basic` | [`packs/topdown-basic`](packs/topdown-basic) |
 | `vlc` | [`windows_icons/vlc.ico`](windows_icons/vlc.ico) |
@@ -360,4 +385,20 @@ Untouched originals, kept for provenance. Nothing here is consumed by a project 
 | [`logo.ico`](raw/pixie-logo/logo.ico) | ICO 16/32/48/64/128/256 | 150 KB | `bc4e7dfbc855` | [`pixie.ico`](windows_icons/pixie.ico) |
 | [`vlc.ico`](raw/vlc/vlc.ico) | ICO 16/32/48/256 | 71 KB | `e65adb3cd7a0` | [`vlc.ico`](windows_icons/vlc.ico) |
 | [`vlc.png`](raw/vlc/vlc.png) | PNG 256×256 | 51 KB | `f10164568b02` | [`vlc.png`](images/vlc.png) |
+
+---
+
+## Sources -- declared, not stored
+
+None of these files are in the repo. Each row is the recipe for getting one: `vdr fetch <alias>` downloads it, checks it against the sha256 below, and keeps it in a cache git ignores. That is what keeps a 200 MB portable binary out of everyone's clone forever. A *local only* source has no URL: its bytes exist on the machines it was added on, and reach another one only when someone carries them there -- `vdr fetch <alias> --from <file>` checks the copy against the hash.
+
+| Alias | Also known as | What it is | Version | Size | License | From |
+|---|---|---|---|---|---|---|
+| `scifi-vol3-archive` | — | Original archive of Free Sci-Fi Texture Pack Vol. 3: five PBR materials at 1K, 2K and 4K, in JPG and PNG, with previews. materials/scifi-vol3/ came out of it byte for byte, and `vdr fetch` pulls their other variants out of it. | — | 773.1 MB | Free for personal and commercial projects; attribution appreciated, not required. May not be resold or redistributed on other platforms without significant modification, so this store has to stay private. Full text in materials/scifi-vol3/scifi-vol3-readme.txt. | local only |
+
+| Alias | sha256 | Archive layout |
+|---|---|---|
+| `scifi-vol3-archive` | `82f693b43eaf` | — |
+
+- **scifi-vol3-archive** -- Local only: no download URL was recorded, so the only copies are the ones carried by hand. Keep one somewhere other than this machine -- git holds its hash, not its bytes.
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-11-29",
+  "generated": "2026-12-30",
   "categories": {
     "data": {
       "description": "Data files that describe other assets -- coordinates, anchors, generation options. Not art and not images: a sprite's pin anchors and hit box live here while the sprite itself lives in `sprites/`.",
@@ -3825,7 +3825,28 @@
   },
   "sources": {
     "description": "",
-    "items": []
+    "items": [
+      {
+        "aliases": [
+          "scifi-vol3-archive"
+        ],
+        "title": "scifi-vol3-archive",
+        "description": "Original archive of Free Sci-Fi Texture Pack Vol. 3: five PBR materials at 1K, 2K and 4K, in JPG and PNG, with previews. materials/scifi-vol3/ came out of it byte for byte, and `vdr fetch` pulls their other variants out of it.",
+        "tags": [
+          "scifi-vol3",
+          "archive",
+          "pbr"
+        ],
+        "fetch": {
+          "local": true,
+          "filename": "TexturesVol3.7z",
+          "sha256": "82f693b43eaf6862b22484f5630cc5a65437aad17bcd535bdcbe8ada996084fb",
+          "bytes": 810692524,
+          "license": "Free for personal and commercial projects; attribution appreciated, not required. May not be resold or redistributed on other platforms without significant modification, so this store has to stay private. Full text in materials/scifi-vol3/scifi-vol3-readme.txt."
+        },
+        "notes": "Local only: no download URL was recorded, so the only copies are the ones carried by hand. Keep one somewhere other than this machine -- git holds its hash, not its bytes."
+      }
+    ]
   },
   "layout": {
     "categories": [
@@ -3985,6 +4006,413 @@
         "sheet_doubts": 0,
         "tagged_folders": 2,
         "leaf_folders": 3
+      }
+    ]
+  },
+  "materials": {
+    "description": "PBR materials. Each is a folder holding a material.json -- which file is which map, its colour space, the normal map's convention -- and the variant committed to git; the rest of its variants live in the local cache, declared by sha256.",
+    "items": [
+      {
+        "path": "materials/scifi-vol3/floor-tile-1",
+        "aliases": [
+          "floor-tile-1"
+        ],
+        "title": "Floor Tile 1",
+        "description": "Dark grey metal floor tiles on a square grid, with blue and violet light strips painted along some of the seams.",
+        "tags": [
+          "floor",
+          "metal",
+          "pbr",
+          "scifi",
+          "scifi-vol3",
+          "tile"
+        ],
+        "notes": "Its normal map is OpenGL (Y+), unlike the other four in this collection, and its vectors decode to length 0.53: normalise after sampling. The glowing lines are painted into the basecolor: there is no emissive map, so in an engine they read as bright paint, not light. Most of the PNG variants carry an sRGB tag even on linear maps -- take the colour space from material.json, not from the file.",
+        "license": "Free for personal and commercial projects; attribution appreciated, not required. May not be resold or redistributed on other platforms without significant modification, so this store has to stay private.",
+        "license_file": "materials/scifi-vol3/scifi-vol3-readme.txt",
+        "record": "materials/scifi-vol3/floor-tile-1/material.json",
+        "record_sha256": "1aed7f1a6d99598768ff4d24d8bed8701ed7e946d37d04d11b836833555121c5",
+        "name": "Floor Tile 1",
+        "workflow": "metal-rough",
+        "normal": "opengl",
+        "maps": [
+          "ao",
+          "basecolor",
+          "edge",
+          "height",
+          "metallic",
+          "normal",
+          "roughness"
+        ],
+        "variants": [
+          {
+            "format": "jpg",
+            "resolution": "2k",
+            "tier": "repo",
+            "files": 7,
+            "bytes": 10596654
+          },
+          {
+            "format": "jpg",
+            "resolution": "1k",
+            "tier": "local",
+            "files": 7,
+            "bytes": 1256591
+          },
+          {
+            "format": "jpg",
+            "resolution": "4k",
+            "tier": "local",
+            "files": 7,
+            "bytes": 38328330
+          },
+          {
+            "format": "png",
+            "resolution": "1k",
+            "tier": "local",
+            "files": 7,
+            "bytes": 23157579
+          },
+          {
+            "format": "png",
+            "resolution": "2k",
+            "tier": "local",
+            "files": 7,
+            "bytes": 21521447
+          },
+          {
+            "format": "png",
+            "resolution": "4k",
+            "tier": "local",
+            "files": 7,
+            "bytes": 75974764
+          }
+        ],
+        "repo_bytes": 10596654,
+        "local_bytes": 162411798,
+        "thumbnail": "materials/scifi-vol3/floor-tile-1/JPG/2k/floor-tile-1_2k_basecolor.jpg",
+        "origin_source": "scifi-vol3-archive"
+      },
+      {
+        "path": "materials/scifi-vol3/organic-tech-1",
+        "aliases": [
+          "organic-tech-1"
+        ],
+        "title": "Organic Tech 1",
+        "description": "Dark blue-grey cells set in raised blue and violet webbing, crossed by segmented black tubes.",
+        "tags": [
+          "organic",
+          "pbr",
+          "scifi",
+          "scifi-vol3",
+          "tech"
+        ],
+        "notes": "Normal map is DirectX (Y-). The glowing lines are painted into the basecolor: there is no emissive map, so in an engine they read as bright paint, not light. Most of the PNG variants carry an sRGB tag even on linear maps -- take the colour space from material.json, not from the file.",
+        "license": "Free for personal and commercial projects; attribution appreciated, not required. May not be resold or redistributed on other platforms without significant modification, so this store has to stay private.",
+        "license_file": "materials/scifi-vol3/scifi-vol3-readme.txt",
+        "record": "materials/scifi-vol3/organic-tech-1/material.json",
+        "record_sha256": "0ab3d5f6a49dffc46d91cc769ae8fc53e8490dae9cdddd459fb18ebfea9c5758",
+        "name": "Organic Tech 1",
+        "workflow": "metal-rough",
+        "normal": "directx",
+        "maps": [
+          "ao",
+          "basecolor",
+          "edge",
+          "height",
+          "metallic",
+          "normal",
+          "roughness"
+        ],
+        "variants": [
+          {
+            "format": "jpg",
+            "resolution": "2k",
+            "tier": "repo",
+            "files": 7,
+            "bytes": 12594039
+          },
+          {
+            "format": "jpg",
+            "resolution": "1k",
+            "tier": "local",
+            "files": 7,
+            "bytes": 875813
+          },
+          {
+            "format": "jpg",
+            "resolution": "4k",
+            "tier": "local",
+            "files": 7,
+            "bytes": 32859844
+          },
+          {
+            "format": "png",
+            "resolution": "1k",
+            "tier": "local",
+            "files": 7,
+            "bytes": 8424734
+          },
+          {
+            "format": "png",
+            "resolution": "2k",
+            "tier": "local",
+            "files": 7,
+            "bytes": 31020754
+          },
+          {
+            "format": "png",
+            "resolution": "4k",
+            "tier": "local",
+            "files": 7,
+            "bytes": 100538910
+          }
+        ],
+        "repo_bytes": 12594039,
+        "local_bytes": 176420232,
+        "thumbnail": "materials/scifi-vol3/organic-tech-1/JPG/2k/organic-tech-1_2k_basecolor.jpg",
+        "origin_source": "scifi-vol3-archive"
+      },
+      {
+        "path": "materials/scifi-vol3/organic-wall-1",
+        "aliases": [
+          "organic-wall-1"
+        ],
+        "title": "Organic Wall 1",
+        "description": "Dark red-brown fleshy relief with glowing orange-red cracks running diagonally and oval pods embedded in it.",
+        "tags": [
+          "organic",
+          "pbr",
+          "scifi",
+          "scifi-vol3",
+          "wall"
+        ],
+        "notes": "Normal map is DirectX (Y-). The glowing lines are painted into the basecolor: there is no emissive map, so in an engine they read as bright paint, not light. Most of the PNG variants carry an sRGB tag even on linear maps -- take the colour space from material.json, not from the file.",
+        "license": "Free for personal and commercial projects; attribution appreciated, not required. May not be resold or redistributed on other platforms without significant modification, so this store has to stay private.",
+        "license_file": "materials/scifi-vol3/scifi-vol3-readme.txt",
+        "record": "materials/scifi-vol3/organic-wall-1/material.json",
+        "record_sha256": "1213cace69c3963b585ba2edfaf434331666300ce7190ec823d28ea1ad977522",
+        "name": "Organic Wall 1",
+        "workflow": "metal-rough",
+        "normal": "directx",
+        "maps": [
+          "ao",
+          "basecolor",
+          "edge",
+          "height",
+          "metallic",
+          "normal",
+          "roughness"
+        ],
+        "variants": [
+          {
+            "format": "jpg",
+            "resolution": "2k",
+            "tier": "repo",
+            "files": 7,
+            "bytes": 8186116
+          },
+          {
+            "format": "jpg",
+            "resolution": "1k",
+            "tier": "local",
+            "files": 7,
+            "bytes": 645401
+          },
+          {
+            "format": "jpg",
+            "resolution": "4k",
+            "tier": "local",
+            "files": 7,
+            "bytes": 25469957
+          },
+          {
+            "format": "png",
+            "resolution": "1k",
+            "tier": "local",
+            "files": 7,
+            "bytes": 7462822
+          },
+          {
+            "format": "png",
+            "resolution": "2k",
+            "tier": "local",
+            "files": 7,
+            "bytes": 26431691
+          },
+          {
+            "format": "png",
+            "resolution": "4k",
+            "tier": "local",
+            "files": 7,
+            "bytes": 85309364
+          }
+        ],
+        "repo_bytes": 8186116,
+        "local_bytes": 147989022,
+        "thumbnail": "materials/scifi-vol3/organic-wall-1/JPG/2k/organic-wall-1_2k_basecolor.jpg",
+        "origin_source": "scifi-vol3-archive"
+      },
+      {
+        "path": "materials/scifi-vol3/scifi-panel-1",
+        "aliases": [
+          "scifi-panel-1"
+        ],
+        "title": "Sci-fi Panel 1",
+        "description": "Dark grey metal panel with thin cyan and violet circuit-like lines, a ring and small display blocks.",
+        "tags": [
+          "metal",
+          "panel",
+          "pbr",
+          "scifi",
+          "scifi-vol3"
+        ],
+        "notes": "Normal map is DirectX (Y-). The glowing lines are painted into the basecolor: there is no emissive map, so in an engine they read as bright paint, not light. Most of the PNG variants carry an sRGB tag even on linear maps -- take the colour space from material.json, not from the file.",
+        "license": "Free for personal and commercial projects; attribution appreciated, not required. May not be resold or redistributed on other platforms without significant modification, so this store has to stay private.",
+        "license_file": "materials/scifi-vol3/scifi-vol3-readme.txt",
+        "record": "materials/scifi-vol3/scifi-panel-1/material.json",
+        "record_sha256": "3e27b8636ffec2acd89c0212181505e443857837b3496ad6e270743110d6587d",
+        "name": "Sci-fi Panel 1",
+        "workflow": "metal-rough",
+        "normal": "directx",
+        "maps": [
+          "ao",
+          "basecolor",
+          "edge",
+          "height",
+          "metallic",
+          "normal",
+          "roughness"
+        ],
+        "variants": [
+          {
+            "format": "jpg",
+            "resolution": "2k",
+            "tier": "repo",
+            "files": 7,
+            "bytes": 8574862
+          },
+          {
+            "format": "jpg",
+            "resolution": "1k",
+            "tier": "local",
+            "files": 7,
+            "bytes": 931950
+          },
+          {
+            "format": "jpg",
+            "resolution": "4k",
+            "tier": "local",
+            "files": 7,
+            "bytes": 24685453
+          },
+          {
+            "format": "png",
+            "resolution": "1k",
+            "tier": "local",
+            "files": 7,
+            "bytes": 7448379
+          },
+          {
+            "format": "png",
+            "resolution": "2k",
+            "tier": "local",
+            "files": 7,
+            "bytes": 26094805
+          },
+          {
+            "format": "png",
+            "resolution": "4k",
+            "tier": "local",
+            "files": 7,
+            "bytes": 77506534
+          }
+        ],
+        "repo_bytes": 8574862,
+        "local_bytes": 138692233,
+        "thumbnail": "materials/scifi-vol3/scifi-panel-1/JPG/2k/scifi-panel-1_2k_basecolor.jpg",
+        "origin_source": "scifi-vol3-archive"
+      },
+      {
+        "path": "materials/scifi-vol3/scifi-panel-2",
+        "aliases": [
+          "scifi-panel-2"
+        ],
+        "title": "Sci-fi Panel 2",
+        "description": "Weathered dark metal hatch: four inset plates, yellow and black hazard stripes along top and bottom, and the words HATCH PANEL and WARNING in gold.",
+        "tags": [
+          "hatch",
+          "metal",
+          "panel",
+          "pbr",
+          "scifi",
+          "scifi-vol3"
+        ],
+        "notes": "Carries text, so it reads as one panel rather than a surface to tile across a wall. Normal map is DirectX (Y-). Most of the PNG variants carry an sRGB tag even on linear maps -- take the colour space from material.json, not from the file.",
+        "license": "Free for personal and commercial projects; attribution appreciated, not required. May not be resold or redistributed on other platforms without significant modification, so this store has to stay private.",
+        "license_file": "materials/scifi-vol3/scifi-vol3-readme.txt",
+        "record": "materials/scifi-vol3/scifi-panel-2/material.json",
+        "record_sha256": "9a53e76dd24aeb967bfc7d3e70543d9efc0f3f58d0e02fd686b288380428fa1a",
+        "name": "Sci-fi Panel 2",
+        "workflow": "metal-rough",
+        "normal": "directx",
+        "maps": [
+          "ao",
+          "basecolor",
+          "edge",
+          "height",
+          "metallic",
+          "normal",
+          "roughness"
+        ],
+        "variants": [
+          {
+            "format": "jpg",
+            "resolution": "2k",
+            "tier": "repo",
+            "files": 7,
+            "bytes": 7970845
+          },
+          {
+            "format": "jpg",
+            "resolution": "1k",
+            "tier": "local",
+            "files": 7,
+            "bytes": 879019
+          },
+          {
+            "format": "jpg",
+            "resolution": "4k",
+            "tier": "local",
+            "files": 7,
+            "bytes": 23119995
+          },
+          {
+            "format": "png",
+            "resolution": "1k",
+            "tier": "local",
+            "files": 7,
+            "bytes": 8965280
+          },
+          {
+            "format": "png",
+            "resolution": "2k",
+            "tier": "local",
+            "files": 7,
+            "bytes": 25035604
+          },
+          {
+            "format": "png",
+            "resolution": "4k",
+            "tier": "local",
+            "files": 7,
+            "bytes": 76174347
+          }
+        ],
+        "repo_bytes": 7970845,
+        "local_bytes": 137251960,
+        "thumbnail": "materials/scifi-vol3/scifi-panel-2/JPG/2k/scifi-panel-2_2k_basecolor.jpg",
+        "origin_source": "scifi-vol3-archive"
       }
     ]
   }

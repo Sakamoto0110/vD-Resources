@@ -1,0 +1,737 @@
+{
+  "schema": 1,
+  "name": "Organic Tech 1",
+  "workflow": "metal-rough",
+  "color_space": {
+    "ao": "linear",
+    "basecolor": "srgb",
+    "edge": "linear",
+    "height": "linear",
+    "metallic": "linear",
+    "normal": "linear",
+    "roughness": "linear"
+  },
+  "normal": {
+    "convention": "directx",
+    "measured": {
+      "convention": "directx",
+      "corr_red_vs_height": 0.87,
+      "corr_green_vs_height": -0.89,
+      "median_length": 1.0,
+      "from": "PNG/2k/organic-tech-1_2k_normal.png against PNG/2k/organic-tech-1_2k_height.png"
+    },
+    "note": "DirectX (Y-), measured: green against the height gradient -0.89, red +0.87"
+  },
+  "scale_mm": null,
+  "origin": {
+    "collection": "scifi-vol3",
+    "source": "scifi-vol3-archive",
+    "title": "Free Sci-Fi Texture Pack Vol. 3",
+    "archive": "TexturesVol3.7z",
+    "archive_sha256": "82f693b43eaf6862b22484f5630cc5a65437aad17bcd535bdcbe8ada996084fb"
+  },
+  "files": [
+    {
+      "file": "previews/organic-tech-1_preview1.png",
+      "role": "preview",
+      "format": "png",
+      "tier": "local",
+      "bytes": 1635919,
+      "sha256": "833fd24cf63ebad5e4dfa8f0294344b7a16031a33a8e4e5e8db2e98037e7a312",
+      "dimensions": [
+        952,
+        801
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/organic_tech_1_preview1.png"
+    },
+    {
+      "file": "previews/organic-tech-1_preview2.png",
+      "role": "preview",
+      "format": "png",
+      "tier": "local",
+      "bytes": 1064258,
+      "sha256": "461e4a66eb1f0f74e466ea5b70c213b52b0fe34ba549f671088a927ed1f27fef",
+      "dimensions": [
+        887,
+        709
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/organic_tech_1_preview2.png"
+    },
+    {
+      "file": "PNG/1k/organic-tech-1_1k_basecolor.png",
+      "role": "basecolor",
+      "format": "png",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 1840077,
+      "sha256": "95583922257996a9079af8af37334bcd5fb2881984092e9a59988131e44bf429",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/PNG/1k/organic_tech_1_color_1k.png"
+    },
+    {
+      "file": "PNG/1k/organic-tech-1_1k_normal.png",
+      "role": "normal",
+      "format": "png",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 1537790,
+      "sha256": "9fc8a7d6f46ad58ba5b8d93478ba1abbe187b9d5f7899989205c1c6fdb47d150",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/PNG/1k/organic_tech_1_normal_1k.png"
+    },
+    {
+      "file": "PNG/1k/organic-tech-1_1k_roughness.png",
+      "role": "roughness",
+      "format": "png",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 1202779,
+      "sha256": "6b695326a20eee8c0f9e2ed8da9f55f89d085a7e9df9fa1a181f570d1c8889c7",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/PNG/1k/organic_tech_1_roughness_1k.png"
+    },
+    {
+      "file": "PNG/1k/organic-tech-1_1k_metallic.png",
+      "role": "metallic",
+      "format": "png",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 1207447,
+      "sha256": "e40c2bf0be23a984405e7aa6bf59b2d8cba4204a5dc9c7ac6c763b84945aec14",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/PNG/1k/organic_tech_1_metallic_1k.png"
+    },
+    {
+      "file": "PNG/1k/organic-tech-1_1k_ao.png",
+      "role": "ao",
+      "format": "png",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 845862,
+      "sha256": "5193fdc97ea2141e876e4941d3b28d69704e6312e3b80f3184415faa6830f21e",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/PNG/1k/organic_tech_1_ao_1k.png"
+    },
+    {
+      "file": "PNG/1k/organic-tech-1_1k_height.png",
+      "role": "height",
+      "format": "png",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 564125,
+      "sha256": "d59e5f83b19230f7b9988fdd57af4836c6c1d97d83a332455e8a0458491b6f95",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/PNG/1k/organic_tech_1_height_1k.png"
+    },
+    {
+      "file": "PNG/1k/organic-tech-1_1k_edge.png",
+      "role": "edge",
+      "format": "png",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 1226654,
+      "sha256": "256fc0ead2a774622c5223c9ecf094c54d1bb7cca235ba0ee9f6ccbead91a72d",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/PNG/1k/organic_tech_1_edge_1k.png"
+    },
+    {
+      "file": "PNG/2k/organic-tech-1_2k_basecolor.png",
+      "role": "basecolor",
+      "format": "png",
+      "resolution": "2k",
+      "tier": "local",
+      "bytes": 5295984,
+      "sha256": "cb6319087fbb897974e26daaa00d834afb9289fc8894f087620c381707599988",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/PNG/2k/organic_tech_1_color_2k.png"
+    },
+    {
+      "file": "PNG/2k/organic-tech-1_2k_normal.png",
+      "role": "normal",
+      "format": "png",
+      "resolution": "2k",
+      "tier": "local",
+      "bytes": 3750483,
+      "sha256": "eec69f10815401357dd18687b19b37fca3d76259e468a2053d99b30d43aac327",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/PNG/2k/organic_tech_1_normal_2k.png"
+    },
+    {
+      "file": "PNG/2k/organic-tech-1_2k_roughness.png",
+      "role": "roughness",
+      "format": "png",
+      "resolution": "2k",
+      "tier": "local",
+      "bytes": 5224705,
+      "sha256": "f44ca97c81aaa09d1c861522b156530e7ea7fa8a0c8dd7bd79aa5b35e3193622",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/PNG/2k/organic_tech_1_roughness_2k.png"
+    },
+    {
+      "file": "PNG/2k/organic-tech-1_2k_metallic.png",
+      "role": "metallic",
+      "format": "png",
+      "resolution": "2k",
+      "tier": "local",
+      "bytes": 4613225,
+      "sha256": "743a0b8bbeb6ae8a0cc8638c22424a88ad6ff492e4966622df714fa11d3b1fb9",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/PNG/2k/organic_tech_1_metallic_2k.png"
+    },
+    {
+      "file": "PNG/2k/organic-tech-1_2k_ao.png",
+      "role": "ao",
+      "format": "png",
+      "resolution": "2k",
+      "tier": "local",
+      "bytes": 3757516,
+      "sha256": "955c957d7eaba14bba6f863080432d14904d6e107f96895ffa6ea20945bbb227",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/PNG/2k/organic_tech_1_ao_2k.png"
+    },
+    {
+      "file": "PNG/2k/organic-tech-1_2k_height.png",
+      "role": "height",
+      "format": "png",
+      "resolution": "2k",
+      "tier": "local",
+      "bytes": 2913473,
+      "sha256": "3ada789eda3f004ec354cbf02bf423e08ce00fbabc3c1abdf4fc3bdc2559595c",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/PNG/2k/organic_tech_1_height_2k.png"
+    },
+    {
+      "file": "PNG/2k/organic-tech-1_2k_edge.png",
+      "role": "edge",
+      "format": "png",
+      "resolution": "2k",
+      "tier": "local",
+      "bytes": 5465368,
+      "sha256": "57fd1d535e0ccda82f7a76699396ea7a3ce7d758d88ba4f6f1bec00c28da1396",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/PNG/2k/organic_tech_1_edge_2k.png"
+    },
+    {
+      "file": "PNG/4k/organic-tech-1_4k_basecolor.png",
+      "role": "basecolor",
+      "format": "png",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 16703808,
+      "sha256": "cefa20018145e6e6922196eddac7246a7763b082c20fe9eb98873aa5c20716cd",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/PNG/4k/organic_tech_1_color_4k.png"
+    },
+    {
+      "file": "PNG/4k/organic-tech-1_4k_normal.png",
+      "role": "normal",
+      "format": "png",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 12877818,
+      "sha256": "bb23a9af5148d309a81d03ecc4112725efb63839be6659baa3b16c83526f8f75",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/PNG/4k/organic_tech_1_normal_4k.png"
+    },
+    {
+      "file": "PNG/4k/organic-tech-1_4k_roughness.png",
+      "role": "roughness",
+      "format": "png",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 16764305,
+      "sha256": "9bf5049cb95a903eec70455689d79fbf0d01893d36414d4f5eaf09a9edbfc89d",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/PNG/4k/organic_tech_1_roughness_4k.png"
+    },
+    {
+      "file": "PNG/4k/organic-tech-1_4k_metallic.png",
+      "role": "metallic",
+      "format": "png",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 14550608,
+      "sha256": "dce12efbe9c7d428618e133646b878408dbd149286f304fa4b96dbde71f4d0d1",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/PNG/4k/organic_tech_1_metallic_4k.png"
+    },
+    {
+      "file": "PNG/4k/organic-tech-1_4k_ao.png",
+      "role": "ao",
+      "format": "png",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 11936609,
+      "sha256": "1dd1fe107ff5b10aee2e488a9ff9c4e2d40f38ef7f6c500233e650c04e2fa5bc",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/PNG/4k/organic_tech_1_ao_4k.png"
+    },
+    {
+      "file": "PNG/4k/organic-tech-1_4k_height.png",
+      "role": "height",
+      "format": "png",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 10390092,
+      "sha256": "184761f8fdf19f1194bde31fceb07cc0173899e92c4e3639adb0e98948e0d0e4",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/PNG/4k/organic_tech_1_height_4k.png"
+    },
+    {
+      "file": "PNG/4k/organic-tech-1_4k_edge.png",
+      "role": "edge",
+      "format": "png",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 17315670,
+      "sha256": "624ea341e630d77a6bb2af633b890156b2025c9f22637d9d49cd7279a98a7843",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/PNG/4k/organic_tech_1_edge_4k.png"
+    },
+    {
+      "file": "JPG/1k/organic-tech-1_1k_basecolor.jpg",
+      "role": "basecolor",
+      "format": "jpg",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 163211,
+      "sha256": "ae2b9ca96e9e510fc5f8b5edbd9384f3f136eb61d51da27e7019c317f50481f9",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/JPG/1k/organic_tech_1_color_1k.jpg"
+    },
+    {
+      "file": "JPG/1k/organic-tech-1_1k_normal.jpg",
+      "role": "normal",
+      "format": "jpg",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 64615,
+      "sha256": "5019df2cb97aa9905b06ac06980abc61c2959186f388c6f99c7d74c93f8d2f58",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/JPG/1k/organic_tech_1_normal_1k.jpg"
+    },
+    {
+      "file": "JPG/1k/organic-tech-1_1k_roughness.jpg",
+      "role": "roughness",
+      "format": "jpg",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 169001,
+      "sha256": "161e3b5650f769798a48307ad11cf09e127a8e49ddbbfba846b787c8d524ad8c",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/JPG/1k/organic_tech_1_roughness_1k.jpg"
+    },
+    {
+      "file": "JPG/1k/organic-tech-1_1k_metallic.jpg",
+      "role": "metallic",
+      "format": "jpg",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 160318,
+      "sha256": "724486b509fd9350a558188f7b0d626689c7ae9ef34eb19296c777e600818f57",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/JPG/1k/organic_tech_1_metallic_1k.jpg"
+    },
+    {
+      "file": "JPG/1k/organic-tech-1_1k_ao.jpg",
+      "role": "ao",
+      "format": "jpg",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 85737,
+      "sha256": "bd95180e9d0828014b85efe72b078e14255c047ad6e696c6a194fe813af43317",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/JPG/1k/organic_tech_1_ao_1k.jpg"
+    },
+    {
+      "file": "JPG/1k/organic-tech-1_1k_height.jpg",
+      "role": "height",
+      "format": "jpg",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 45861,
+      "sha256": "b7c6b9589a575c01731159881179f4ea0a04e4f9879a26f2760a48ce4514bbe3",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/JPG/1k/organic_tech_1_height_1k.jpg"
+    },
+    {
+      "file": "JPG/1k/organic-tech-1_1k_edge.jpg",
+      "role": "edge",
+      "format": "jpg",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 187070,
+      "sha256": "60db05085522c5cc4d9f09dc3e4588748ad93d1519b81f19e94ee38ebfb1bd65",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/JPG/1k/organic_tech_1_edge_1k.jpg"
+    },
+    {
+      "file": "JPG/2k/organic-tech-1_2k_basecolor.jpg",
+      "role": "basecolor",
+      "format": "jpg",
+      "resolution": "2k",
+      "tier": "repo",
+      "bytes": 2307904,
+      "sha256": "d7cb7fe9a5d4612be874d8ee325780edef773bf0073bc64b12b769a8764fb56a",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/JPG/2k/organic_tech_1_color_2k.jpg"
+    },
+    {
+      "file": "JPG/2k/organic-tech-1_2k_normal.jpg",
+      "role": "normal",
+      "format": "jpg",
+      "resolution": "2k",
+      "tier": "repo",
+      "bytes": 1713431,
+      "sha256": "d1b876170212f4dd3fb12c595590bb9cb347a849f88a522e4f87344940402265",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/JPG/2k/organic_tech_1_normal_2k.jpg"
+    },
+    {
+      "file": "JPG/2k/organic-tech-1_2k_roughness.jpg",
+      "role": "roughness",
+      "format": "jpg",
+      "resolution": "2k",
+      "tier": "repo",
+      "bytes": 2139311,
+      "sha256": "8c2ea95cd832371b355082bbe7e25cbd1ff302e4073f4cb58fe0f2a64e155fac",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/JPG/2k/organic_tech_1_roughness_2k.jpg"
+    },
+    {
+      "file": "JPG/2k/organic-tech-1_2k_metallic.jpg",
+      "role": "metallic",
+      "format": "jpg",
+      "resolution": "2k",
+      "tier": "repo",
+      "bytes": 1920648,
+      "sha256": "7ff083dd161a7eb445807f7da8404efa43214ce67223637d99eb2a571618cc6e",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/JPG/2k/organic_tech_1_metallic_2k.jpg"
+    },
+    {
+      "file": "JPG/2k/organic-tech-1_2k_ao.jpg",
+      "role": "ao",
+      "format": "jpg",
+      "resolution": "2k",
+      "tier": "repo",
+      "bytes": 1291068,
+      "sha256": "430a2864818eca195a38fc9c7073ae01a61103e9e2b9670820114d0462a9e6d2",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/JPG/2k/organic_tech_1_ao_2k.jpg"
+    },
+    {
+      "file": "JPG/2k/organic-tech-1_2k_height.jpg",
+      "role": "height",
+      "format": "jpg",
+      "resolution": "2k",
+      "tier": "repo",
+      "bytes": 1011620,
+      "sha256": "f11bafa4918e1e9407f0094cf8adf9d0129b4769f6346ebce09b0eb3ebbdbc18",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/JPG/2k/organic_tech_1_height_2k.jpg"
+    },
+    {
+      "file": "JPG/2k/organic-tech-1_2k_edge.jpg",
+      "role": "edge",
+      "format": "jpg",
+      "resolution": "2k",
+      "tier": "repo",
+      "bytes": 2210057,
+      "sha256": "c238039cc1872a6ba9e581e1724a797f7dd9cf64f54150f73e46bae0bd0ae7ae",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/JPG/2k/organic_tech_1_edge_2k.jpg"
+    },
+    {
+      "file": "JPG/4k/organic-tech-1_4k_basecolor.jpg",
+      "role": "basecolor",
+      "format": "jpg",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 6227059,
+      "sha256": "a82728bb7e60d0a8f3587438ba50e61340e57c3b00839b868dedbb741c7b3b33",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/JPG/4k/organic_tech_1_color_4k.jpg"
+    },
+    {
+      "file": "JPG/4k/organic-tech-1_4k_normal.jpg",
+      "role": "normal",
+      "format": "jpg",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 4512364,
+      "sha256": "ed277436b29ea60548a2abd8cf74a5823f95d1f612e23c0630b2e6b15d42d315",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/JPG/4k/organic_tech_1_normal_4k.jpg"
+    },
+    {
+      "file": "JPG/4k/organic-tech-1_4k_roughness.jpg",
+      "role": "roughness",
+      "format": "jpg",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 5437453,
+      "sha256": "a709ed55c5e6b12a3c45850c63a1805a911542898fcb44226f899136517a3ca3",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/JPG/4k/organic_tech_1_roughness_4k.jpg"
+    },
+    {
+      "file": "JPG/4k/organic-tech-1_4k_metallic.jpg",
+      "role": "metallic",
+      "format": "jpg",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 4519031,
+      "sha256": "888e310bc88d3d9f86323b565ccf70d1809df1fe3b335043168b5585dbd89b2e",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/JPG/4k/organic_tech_1_metallic_4k.jpg"
+    },
+    {
+      "file": "JPG/4k/organic-tech-1_4k_ao.jpg",
+      "role": "ao",
+      "format": "jpg",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 3530716,
+      "sha256": "bbbc6fb19d060e2abf0c55895faf785e2d7bf15a1e5062ce88407bdce03e7399",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/JPG/4k/organic_tech_1_ao_4k.jpg"
+    },
+    {
+      "file": "JPG/4k/organic-tech-1_4k_height.jpg",
+      "role": "height",
+      "format": "jpg",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 2576852,
+      "sha256": "5018a7a7476385668cae1b00e4fe6a7710b7e2862cff3c930fd05597e2b53ed6",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/JPG/4k/organic_tech_1_height_4k.jpg"
+    },
+    {
+      "file": "JPG/4k/organic-tech-1_4k_edge.jpg",
+      "role": "edge",
+      "format": "jpg",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 6056369,
+      "sha256": "f77b90623180dffd130ac2a25a1e215531447debde103f921e7e369de0cbe0f9",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Tech 1/JPG/4k/organic_tech_1_edge_4k.jpg"
+    }
+  ]
+}

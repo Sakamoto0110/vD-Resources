@@ -1,0 +1,738 @@
+{
+  "schema": 1,
+  "name": "Organic Wall 1",
+  "workflow": "metal-rough",
+  "color_space": {
+    "ao": "linear",
+    "basecolor": "srgb",
+    "edge": "linear",
+    "height": "linear",
+    "metallic": "linear",
+    "normal": "linear",
+    "roughness": "linear"
+  },
+  "normal": {
+    "convention": "directx",
+    "measured": {
+      "convention": "directx",
+      "corr_red_vs_height": 0.84,
+      "corr_green_vs_height": -0.85,
+      "median_length": 1.0,
+      "from": "PNG/2k/organic-wall-1_2k_normal.png against PNG/2k/organic-wall-1_2k_height.png"
+    },
+    "note": "DirectX (Y-), measured: green against the height gradient -0.85, red +0.84"
+  },
+  "scale_mm": null,
+  "origin": {
+    "collection": "scifi-vol3",
+    "source": "scifi-vol3-archive",
+    "title": "Free Sci-Fi Texture Pack Vol. 3",
+    "archive": "TexturesVol3.7z",
+    "archive_sha256": "82f693b43eaf6862b22484f5630cc5a65437aad17bcd535bdcbe8ada996084fb"
+  },
+  "files": [
+    {
+      "file": "previews/organic-wall-1_preview1.png",
+      "role": "preview",
+      "format": "png",
+      "tier": "local",
+      "bytes": 1525311,
+      "sha256": "f4e08296436c934f54d9ac7e34f8f206fb96a7412b059c82aad8eed46fd77d19",
+      "dimensions": [
+        1013,
+        767
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/organic_wall_1_preview1.png"
+    },
+    {
+      "file": "previews/organic-wall-1_preview2.png",
+      "role": "preview",
+      "format": "png",
+      "tier": "local",
+      "bytes": 1144476,
+      "sha256": "27df8c358b5c0fd2421951a2f5bc5048a53006457d21f8320ba48029f57e161a",
+      "dimensions": [
+        831,
+        721
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/organic_wall_1_preview2.png"
+    },
+    {
+      "file": "PNG/1k/organic-wall-1_1k_basecolor.png",
+      "role": "basecolor",
+      "format": "png",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 2036736,
+      "sha256": "21830bc9ed796dcb21cf06d0a303746b9793abbea47fff83b9cc60832624561f",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/PNG/1k/organic_wall_1_color_1k.png"
+    },
+    {
+      "file": "PNG/1k/organic-wall-1_1k_normal.png",
+      "role": "normal",
+      "format": "png",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 1192755,
+      "sha256": "ac3a6813cf281528d3a9be22afb5d881e933d507f954938c019cdf9e39eaa4ef",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/PNG/1k/organic_wall_1_normal_1k.png"
+    },
+    {
+      "file": "PNG/1k/organic-wall-1_1k_roughness.png",
+      "role": "roughness",
+      "format": "png",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 1188784,
+      "sha256": "608b3e673df6550ed05eefacb1bc0b4be486c4ab28c9dc7314a95335a5feb675",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/PNG/1k/organic_wall_1_roughness_1k.png"
+    },
+    {
+      "file": "PNG/1k/organic-wall-1_1k_metallic.png",
+      "role": "metallic",
+      "format": "png",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 1177818,
+      "sha256": "c38f9bbbeb8e5611e3c8e883ad8acdac3cdaf5f8c0bfc244ddbe233063a60fde",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/PNG/1k/organic_wall_1_metallic_1k.png"
+    },
+    {
+      "file": "PNG/1k/organic-wall-1_1k_ao.png",
+      "role": "ao",
+      "format": "png",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 708122,
+      "sha256": "aad025ba7ae08e57569207ed444a1731cc7444fdc4c66d6846bf5e0265dc7230",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/PNG/1k/organic_wall_1_ao_1k.png"
+    },
+    {
+      "file": "PNG/1k/organic-wall-1_1k_height.png",
+      "role": "height",
+      "format": "png",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 461975,
+      "sha256": "67dee9e404d5b8d2ca9405819a0cfc4924bc5a7d8f0b6bc80169564650a335f8",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/PNG/1k/organic_wall_1_height_1k.png"
+    },
+    {
+      "file": "PNG/1k/organic-wall-1_1k_edge.png",
+      "role": "edge",
+      "format": "png",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 696632,
+      "sha256": "af425509a2f29992f006e8d903c7b58908ef9dadf1bc94333e879ed332ad3b8b",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/PNG/1k/organic_wall_1_edge_1k.png"
+    },
+    {
+      "file": "PNG/2k/organic-wall-1_2k_basecolor.png",
+      "role": "basecolor",
+      "format": "png",
+      "resolution": "2k",
+      "tier": "local",
+      "bytes": 4778813,
+      "sha256": "3eb069dff17e77c02183094596baf2d5a78e01d4cc017770a0be930e2fa4d4bd",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/PNG/2k/organic_wall_1_color_2k.png"
+    },
+    {
+      "file": "PNG/2k/organic-wall-1_2k_normal.png",
+      "role": "normal",
+      "format": "png",
+      "resolution": "2k",
+      "tier": "local",
+      "bytes": 3321312,
+      "sha256": "adc146233a177e0e227ab43ae09e394c1112f56bcc561c2888c69781ab4dbbfe",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/PNG/2k/organic_wall_1_normal_2k.png"
+    },
+    {
+      "file": "PNG/2k/organic-wall-1_2k_roughness.png",
+      "role": "roughness",
+      "format": "png",
+      "resolution": "2k",
+      "tier": "local",
+      "bytes": 5106316,
+      "sha256": "28c674488e03753057d75f22c6f4471432fdc02e98e28f1f3989701fea27f6a7",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/PNG/2k/organic_wall_1_roughness_1k.png",
+      "note": "The original resolution suffix disagreed with the image dimensions. Used the measured size."
+    },
+    {
+      "file": "PNG/2k/organic-wall-1_2k_metallic.png",
+      "role": "metallic",
+      "format": "png",
+      "resolution": "2k",
+      "tier": "local",
+      "bytes": 4222424,
+      "sha256": "8c5f75f068cc0f23b7e203cb39b187174d53589dc973386f8fc57608c976dbfa",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/PNG/2k/organic_wall_1_metallic_2k.png"
+    },
+    {
+      "file": "PNG/2k/organic-wall-1_2k_ao.png",
+      "role": "ao",
+      "format": "png",
+      "resolution": "2k",
+      "tier": "local",
+      "bytes": 3349637,
+      "sha256": "5b6c59c3c8922302a7949d6ad3175c8c0e8bc40f7567bce3481c60da4ddf16fb",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/PNG/2k/organic_wall_1_ao_2k.png"
+    },
+    {
+      "file": "PNG/2k/organic-wall-1_2k_height.png",
+      "role": "height",
+      "format": "png",
+      "resolution": "2k",
+      "tier": "local",
+      "bytes": 2807519,
+      "sha256": "8bec0836292fb9fb488c7221d809726a65ac48ff5cdbaef392fd33c3813b6662",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/PNG/2k/organic_wall_1_height_2k.png"
+    },
+    {
+      "file": "PNG/2k/organic-wall-1_2k_edge.png",
+      "role": "edge",
+      "format": "png",
+      "resolution": "2k",
+      "tier": "local",
+      "bytes": 2845670,
+      "sha256": "5078d53a2c2414c68187873a0f2bc4eeb6771fed92eacb5d9f02578408743f96",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/PNG/2k/organic_wall_1_edge_2k.png"
+    },
+    {
+      "file": "PNG/4k/organic-wall-1_4k_basecolor.png",
+      "role": "basecolor",
+      "format": "png",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 15371186,
+      "sha256": "303050f68b66f1be26604fe539e21713f7967a3aea716180cc389cbacc1597e4",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/PNG/4k/organic_wall_1_color_4k.png"
+    },
+    {
+      "file": "PNG/4k/organic-wall-1_4k_normal.png",
+      "role": "normal",
+      "format": "png",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 11805269,
+      "sha256": "75afa6e4b5ccf3472245bf98da485c72455b7da53d04967f4f2ee12e1578eafe",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/PNG/4k/organic_wall_1_normal_4k.png"
+    },
+    {
+      "file": "PNG/4k/organic-wall-1_4k_roughness.png",
+      "role": "roughness",
+      "format": "png",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 15665961,
+      "sha256": "613f021a67a3a8549380de74239e336692aa4e73619b02c1651d7f36b6593c83",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/PNG/4k/organic_wall_1_roughness_4k.png"
+    },
+    {
+      "file": "PNG/4k/organic-wall-1_4k_metallic.png",
+      "role": "metallic",
+      "format": "png",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 12027468,
+      "sha256": "aa3c9f971a0a668d6cec214a8307c7102b1983c91766031ce451799d91d17c96",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/PNG/4k/organic_wall_1_metallic_4k.png"
+    },
+    {
+      "file": "PNG/4k/organic-wall-1_4k_ao.png",
+      "role": "ao",
+      "format": "png",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 10181049,
+      "sha256": "8fdab101f03c03fb8255a4cc64ab3bfc77ff5987477136c6a64a85dbe9e55300",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/PNG/4k/organic_wall_1_ao_4k.png"
+    },
+    {
+      "file": "PNG/4k/organic-wall-1_4k_height.png",
+      "role": "height",
+      "format": "png",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 10147717,
+      "sha256": "268fa198f4ef329e407e8731fa704e4da68f244ce899afd076262609b9b24647",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/PNG/4k/organic_wall_1_height_4k.png"
+    },
+    {
+      "file": "PNG/4k/organic-wall-1_4k_edge.png",
+      "role": "edge",
+      "format": "png",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 10110714,
+      "sha256": "b0e8dd158f1c34c4fbd21f5f8f5fefa8934b7094a85a73290f3e2dd6f8b8ee46",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/PNG/4k/organic_wall_1_edge_4k.png"
+    },
+    {
+      "file": "JPG/1k/organic-wall-1_1k_basecolor.jpg",
+      "role": "basecolor",
+      "format": "jpg",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 110755,
+      "sha256": "5aaf8a27f6a3172e955acec34d5d84860a490f602d38865284c93ce49cf6c291",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/JPG/1k/organic_wall_1_color_1k.jpg"
+    },
+    {
+      "file": "JPG/1k/organic-wall-1_1k_normal.jpg",
+      "role": "normal",
+      "format": "jpg",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 51370,
+      "sha256": "74e0849d9f9121c3dcce65787650aa213ef074c11e0d0b356f7a9bf0d9883051",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/JPG/1k/organic_wall_1_normal_1k.jpg"
+    },
+    {
+      "file": "JPG/1k/organic-wall-1_1k_roughness.jpg",
+      "role": "roughness",
+      "format": "jpg",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 176267,
+      "sha256": "e673188c18831426ed435f207566e0c960229da1b39bfd8df9414e8491c88851",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/JPG/1k/organic_wall_1_roughness_1k.jpg"
+    },
+    {
+      "file": "JPG/1k/organic-wall-1_1k_metallic.jpg",
+      "role": "metallic",
+      "format": "jpg",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 158267,
+      "sha256": "d6ee2a2d0a7a04bf50c042cfaf0cfa300ce7cb4f30d47c455e70908723e1cf5e",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/JPG/1k/organic_wall_1_metallic_1k.jpg"
+    },
+    {
+      "file": "JPG/1k/organic-wall-1_1k_ao.jpg",
+      "role": "ao",
+      "format": "jpg",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 65458,
+      "sha256": "b97bed5f2f52344f3c1ae2b3176ea1aa5cc50093a9648806f1ed1ab75383154e",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/JPG/1k/organic_wall_1_ao_1k.jpg"
+    },
+    {
+      "file": "JPG/1k/organic-wall-1_1k_height.jpg",
+      "role": "height",
+      "format": "jpg",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 38852,
+      "sha256": "f946bc64d6562825f7aa2b4792ed4803ebbfd1666ab7e316bfcd1ed6facfe953",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/JPG/1k/organic_wall_1_height_1k.jpg"
+    },
+    {
+      "file": "JPG/1k/organic-wall-1_1k_edge.jpg",
+      "role": "edge",
+      "format": "jpg",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 44432,
+      "sha256": "bd4b816cf5274fa56a5bf154b0ee6bc8e69ba28523577f78393b5e35402c19a6",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/JPG/1k/organic_wall_1_edge_1k.jpg"
+    },
+    {
+      "file": "JPG/2k/organic-wall-1_2k_basecolor.jpg",
+      "role": "basecolor",
+      "format": "jpg",
+      "resolution": "2k",
+      "tier": "repo",
+      "bytes": 1573879,
+      "sha256": "761192fdc7cfb7a92156e70340f6c2ebce34498cb5a6dfa3edbf734aa7daeb09",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/JPG/2k/organic_wall_1_color_2k.jpg"
+    },
+    {
+      "file": "JPG/2k/organic-wall-1_2k_normal.jpg",
+      "role": "normal",
+      "format": "jpg",
+      "resolution": "2k",
+      "tier": "repo",
+      "bytes": 1197370,
+      "sha256": "56590a21676871688e460a81d813579f00bd2051e8a14b3d1501d5fa63958efe",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/JPG/2k/organic_wall_1_normal_2k.jpg"
+    },
+    {
+      "file": "JPG/2k/organic-wall-1_2k_roughness.jpg",
+      "role": "roughness",
+      "format": "jpg",
+      "resolution": "2k",
+      "tier": "repo",
+      "bytes": 1730223,
+      "sha256": "f923d75f13b83ea1c0ccdf85403682c45cc91787bf2a16b037bb7bed10cc34fa",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/JPG/2k/organic_wall_1_roughness_2k.jpg"
+    },
+    {
+      "file": "JPG/2k/organic-wall-1_2k_metallic.jpg",
+      "role": "metallic",
+      "format": "jpg",
+      "resolution": "2k",
+      "tier": "repo",
+      "bytes": 1223971,
+      "sha256": "3f053c75ba757ecc0960858755255a5eabfef1f15548baacfffd801f3255783f",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/JPG/2k/organic_wall_1_metallic_2k.jpg"
+    },
+    {
+      "file": "JPG/2k/organic-wall-1_2k_ao.jpg",
+      "role": "ao",
+      "format": "jpg",
+      "resolution": "2k",
+      "tier": "repo",
+      "bytes": 1013502,
+      "sha256": "90acb852c35680443e0c171b067b950f563280960fb4fcaf90abba2505e331c3",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/JPG/2k/organic_wall_1_ao_2k.jpg"
+    },
+    {
+      "file": "JPG/2k/organic-wall-1_2k_height.jpg",
+      "role": "height",
+      "format": "jpg",
+      "resolution": "2k",
+      "tier": "repo",
+      "bytes": 743464,
+      "sha256": "b1f715a0c0d99d2258201682be415f164a807a8e459188baf4cce8cf59dfcffb",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/JPG/2k/organic_wall_1_height_2k.jpg"
+    },
+    {
+      "file": "JPG/2k/organic-wall-1_2k_edge.jpg",
+      "role": "edge",
+      "format": "jpg",
+      "resolution": "2k",
+      "tier": "repo",
+      "bytes": 703707,
+      "sha256": "6fd27e7edb7b2fcde916f6028102880dfaa3387aa1c43201d3aabec8a4994f2d",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/JPG/2k/organic_wall_1_edge_2k.jpg"
+    },
+    {
+      "file": "JPG/4k/organic-wall-1_4k_basecolor.jpg",
+      "role": "basecolor",
+      "format": "jpg",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 4800921,
+      "sha256": "7a0a0f0af117d617c45d11838841ac261b0cd3247e4daf935aba772f2308cde5",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/JPG/4k/organic_wall_1_color_4k.jpg"
+    },
+    {
+      "file": "JPG/4k/organic-wall-1_4k_normal.jpg",
+      "role": "normal",
+      "format": "jpg",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 4136547,
+      "sha256": "a7f7705d74fb08558563e2652f0182e59fa6274360198d9d68d9265213f6cfa4",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/JPG/4k/organic_wall_1_normal_4k.jpg"
+    },
+    {
+      "file": "JPG/4k/organic-wall-1_4k_roughness.jpg",
+      "role": "roughness",
+      "format": "jpg",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 4987087,
+      "sha256": "d14ac8c2da9ccfbc47cd50d9c4cb346050af98a58cd82019e838fd07986951a4",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/JPG/4k/organic_wall_1_roughness_4k.jpg"
+    },
+    {
+      "file": "JPG/4k/organic-wall-1_4k_metallic.jpg",
+      "role": "metallic",
+      "format": "jpg",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 3570669,
+      "sha256": "9f37775908f7d6d23ced3067f0153273336b560bb5b3d0925642088f34041621",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/JPG/4k/organic_wall_1_metallic_4k.jpg"
+    },
+    {
+      "file": "JPG/4k/organic-wall-1_4k_ao.jpg",
+      "role": "ao",
+      "format": "jpg",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 3236943,
+      "sha256": "7911558362bded67212055c328566e38f292bb91c88c04648da4f40efa4b8ab6",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/JPG/4k/organic_wall_1_ao_4k.jpg"
+    },
+    {
+      "file": "JPG/4k/organic-wall-1_4k_height.jpg",
+      "role": "height",
+      "format": "jpg",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 2470710,
+      "sha256": "5c99b0285549ccbce55237e59fd99a53d45104e9fe2796e31f6084f02d00042f",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/JPG/4k/organic_wall_1_height_4k.jpg"
+    },
+    {
+      "file": "JPG/4k/organic-wall-1_4k_edge.jpg",
+      "role": "edge",
+      "format": "jpg",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 2267080,
+      "sha256": "f73962a0aebcd97b57c3bcaf4552492c9ee8a2ca98f3961d146fa90a8d198874",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Organic Wall 1/JPG/4k/organic_wall_1_edge_4k.jpg"
+    }
+  ]
+}

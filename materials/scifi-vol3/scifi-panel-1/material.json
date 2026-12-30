@@ -1,0 +1,738 @@
+{
+  "schema": 1,
+  "name": "Sci-fi Panel 1",
+  "workflow": "metal-rough",
+  "color_space": {
+    "ao": "linear",
+    "basecolor": "srgb",
+    "edge": "linear",
+    "height": "linear",
+    "metallic": "linear",
+    "normal": "linear",
+    "roughness": "linear"
+  },
+  "normal": {
+    "convention": "directx",
+    "measured": {
+      "convention": "directx",
+      "corr_red_vs_height": 0.63,
+      "corr_green_vs_height": -0.65,
+      "median_length": 1.0,
+      "from": "PNG/2k/scifi-panel-1_2k_normal.png against PNG/2k/scifi-panel-1_2k_height.png"
+    },
+    "note": "DirectX (Y-), measured: green against the height gradient -0.65, red +0.63"
+  },
+  "scale_mm": null,
+  "origin": {
+    "collection": "scifi-vol3",
+    "source": "scifi-vol3-archive",
+    "title": "Free Sci-Fi Texture Pack Vol. 3",
+    "archive": "TexturesVol3.7z",
+    "archive_sha256": "82f693b43eaf6862b22484f5630cc5a65437aad17bcd535bdcbe8ada996084fb"
+  },
+  "files": [
+    {
+      "file": "previews/scifi-panel-1_preview1.png",
+      "role": "preview",
+      "format": "png",
+      "tier": "local",
+      "bytes": 883852,
+      "sha256": "8b71857ba92f40b04552d6008b64b3f4556da89915c7f2713c677c9d685e1a3f",
+      "dimensions": [
+        738,
+        651
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/scifi_panel_1_preview1.png"
+    },
+    {
+      "file": "previews/scifi-panel-1_preview2.png",
+      "role": "preview",
+      "format": "png",
+      "tier": "local",
+      "bytes": 1141260,
+      "sha256": "cd16868153f592b17fcaac9cdaf79676688170bc8a01bd7fb8d4cfcd65528646",
+      "dimensions": [
+        937,
+        692
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/scifi_panel_1_preview2.png"
+    },
+    {
+      "file": "PNG/1k/scifi-panel-1_1k_basecolor.png",
+      "role": "basecolor",
+      "format": "png",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 1979218,
+      "sha256": "374700b12bd2b6480463442f45844bd7f79ffa2c4b620c0b03c0bf9a21c5c59a",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/PNG/1k/scifi_panel_1_color_1k.png"
+    },
+    {
+      "file": "PNG/1k/scifi-panel-1_1k_normal.png",
+      "role": "normal",
+      "format": "png",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 892633,
+      "sha256": "5c31ab1cb166545b31eb89a3385cf38b37ab9a4a1bd4feeb3cca3496e46f88de",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/PNG/1k/scifi_panel_1_normal_1k.png"
+    },
+    {
+      "file": "PNG/1k/scifi-panel-1_1k_roughness.png",
+      "role": "roughness",
+      "format": "png",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 1314165,
+      "sha256": "bd7fe035928d85c974f3c47f0eaad3e12cecd13f2216fe78876810c1541644e9",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/PNG/1k/scifi_panel_1_roughness_1k.png"
+    },
+    {
+      "file": "PNG/1k/scifi-panel-1_1k_metallic.png",
+      "role": "metallic",
+      "format": "png",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 1435890,
+      "sha256": "e47949f3cfb9e73f38476442c3207138a17bf491aba96e638a1f1e61105c25d7",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/PNG/1k/scifi_panel_1_metallic_1k.png"
+    },
+    {
+      "file": "PNG/1k/scifi-panel-1_1k_ao.png",
+      "role": "ao",
+      "format": "png",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 567863,
+      "sha256": "412fcc75acc9be33187bde78bd97a8e1bdc48ddebade7cf61468e568052a7e04",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/PNG/1k/scifi_panel_1_ao_1k.png"
+    },
+    {
+      "file": "PNG/1k/scifi-panel-1_1k_height.png",
+      "role": "height",
+      "format": "png",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 283502,
+      "sha256": "3a9baaeaa13c4b3d82751c522df0a3a8f922234e13cebf3a936b58da7f4824ee",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/PNG/1k/scifi_panel_1_height_1k.png"
+    },
+    {
+      "file": "PNG/1k/scifi-panel-1_1k_edge.png",
+      "role": "edge",
+      "format": "png",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 975108,
+      "sha256": "f261fd2dea2d0415321108b0f88f654d62da3b3bde8db7e78a93028f37116d87",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/PNG/1k/scifi_panel_1_edge_1k.png"
+    },
+    {
+      "file": "PNG/2k/scifi-panel-1_2k_basecolor.png",
+      "role": "basecolor",
+      "format": "png",
+      "resolution": "2k",
+      "tier": "local",
+      "bytes": 3148898,
+      "sha256": "9b2fa2dcebd1abe10f66240e9995a94ee17fb41a486a70a789d8dd664b43adc3",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/PNG/2k/scifi_panel_1_color_2k.png"
+    },
+    {
+      "file": "PNG/2k/scifi-panel-1_2k_normal.png",
+      "role": "normal",
+      "format": "png",
+      "resolution": "2k",
+      "tier": "local",
+      "bytes": 2917249,
+      "sha256": "c0bfd489af02625a45c5305761c747fd90eb7e2ead46da7c26bc03767ee2e2d9",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/PNG/2k/scifi_panel_1_normal_2k.png"
+    },
+    {
+      "file": "PNG/2k/scifi-panel-1_2k_roughness.png",
+      "role": "roughness",
+      "format": "png",
+      "resolution": "2k",
+      "tier": "local",
+      "bytes": 5424335,
+      "sha256": "b5a92ef752a0df529273a251c8e46c28f870afc431d8523bb3d73efc98314cf1",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/PNG/2k/scifi_panel_1_roughness_2k.png"
+    },
+    {
+      "file": "PNG/2k/scifi-panel-1_2k_metallic.png",
+      "role": "metallic",
+      "format": "png",
+      "resolution": "2k",
+      "tier": "local",
+      "bytes": 5843543,
+      "sha256": "500388acddb5a1763de5946f3dfa5445fe9ac5cf0022041eb91a2e56554a8e7f",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/PNG/2k/scifi_panel_1_metallic_2k.png"
+    },
+    {
+      "file": "PNG/2k/scifi-panel-1_2k_ao.png",
+      "role": "ao",
+      "format": "png",
+      "resolution": "2k",
+      "tier": "local",
+      "bytes": 2424770,
+      "sha256": "2bcd2e083df5542e3c5ba15fbb0c151e27f7686fc4f48edcfa1464e818784c79",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/PNG/2k/scifi_panel_1_ao_2k.png"
+    },
+    {
+      "file": "PNG/2k/scifi-panel-1_2k_height.png",
+      "role": "height",
+      "format": "png",
+      "resolution": "2k",
+      "tier": "local",
+      "bytes": 2395501,
+      "sha256": "0097fd1d5281c3a277461530050b329acfa8b24f98fd4a6737015c2ff07badc8",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/PNG/2k/scifi_panel_1_height_2k.png"
+    },
+    {
+      "file": "PNG/2k/scifi-panel-1_2k_edge.png",
+      "role": "edge",
+      "format": "png",
+      "resolution": "2k",
+      "tier": "local",
+      "bytes": 3940509,
+      "sha256": "28d17a0348b29cdb05736e074568dfd7072ceb23a663d323d45819b88789c4c3",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/PNG/2k/scifi_panel_1_edge_2k.png"
+    },
+    {
+      "file": "PNG/4k/scifi-panel-1_4k_basecolor.png",
+      "role": "basecolor",
+      "format": "png",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 8297553,
+      "sha256": "3333c87b656e0d32fc96debf9e45eb85a64b8b32fca2899c885cb2398139cabf",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/PNG/4k/scifi_panel_1_color_4k.png"
+    },
+    {
+      "file": "PNG/4k/scifi-panel-1_4k_normal.png",
+      "role": "normal",
+      "format": "png",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 10870859,
+      "sha256": "f1c6fe6b7deda0d02a2957dbc09beb01fe922aef560110573db16d6cb865a7f4",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/PNG/4k/scifi_panel_1_normal_4k.png"
+    },
+    {
+      "file": "PNG/4k/scifi-panel-1_4k_roughness.png",
+      "role": "roughness",
+      "format": "png",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 14787473,
+      "sha256": "7047d0bec488181b6d5851da8b0ee05cc9baa44a1ab0b3f116982d0e9e8c7679",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/PNG/4k/scifi_panel_1_roughness_4k.png"
+    },
+    {
+      "file": "PNG/4k/scifi-panel-1_4k_metallic.png",
+      "role": "metallic",
+      "format": "png",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 15263671,
+      "sha256": "5f42c83be4abdb54755bf506ede1bf655fcd2fbafbfc4275704bc1f579be103e",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/PNG/4k/scifi_panel_1_metallic_4k.png"
+    },
+    {
+      "file": "PNG/4k/scifi-panel-1_4k_ao.png",
+      "role": "ao",
+      "format": "png",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 7006275,
+      "sha256": "56036f043c4964f37f7abeda8a9e713eaaa374705df39d4315ef8d0ad5744b8a",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/PNG/4k/scifi_panel_1_ao_4k.png"
+    },
+    {
+      "file": "PNG/4k/scifi-panel-1_4k_height.png",
+      "role": "height",
+      "format": "png",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 9374817,
+      "sha256": "4890dc17c4f53296518a76c2ae1a604668e790fb1bddd9e4ade86cc896d8eb7a",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/PNG/4k/scifi_panel_1_height_4k.png"
+    },
+    {
+      "file": "PNG/4k/scifi-panel-1_4k_edge.png",
+      "role": "edge",
+      "format": "png",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 11905886,
+      "sha256": "09c60a4c56931af0f3f8e61369824c6ca2df3742e91784aebe5253a14279933f",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGBA",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/PNG/4k/scifi_panel_1_edge_4k.png"
+    },
+    {
+      "file": "JPG/1k/scifi-panel-1_1k_basecolor.jpg",
+      "role": "basecolor",
+      "format": "jpg",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 96297,
+      "sha256": "1d8fc89b674eeb6e0ea17eef1bef592ebc2e6630b149e6bbc4de0b318407dc3b",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/JPG/1k/scifi_panel_1_color_1k.jpg"
+    },
+    {
+      "file": "JPG/1k/scifi-panel-1_1k_normal.jpg",
+      "role": "normal",
+      "format": "jpg",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 39819,
+      "sha256": "f9ecbfc5a593b7df0fc84320f99730435e5a459c45c37639395351bd2d1ab783",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/JPG/1k/scifi_panel_1_normal_1k.jpg"
+    },
+    {
+      "file": "JPG/1k/scifi-panel-1_1k_roughness.jpg",
+      "role": "roughness",
+      "format": "jpg",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 218340,
+      "sha256": "d8ab8b8ed2a5d00384f19d2a0832529eae849627121e6fd4e8374c36c5e49248",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/JPG/1k/scifi_panel_1_roughness_1k.jpg"
+    },
+    {
+      "file": "JPG/1k/scifi-panel-1_1k_metallic.jpg",
+      "role": "metallic",
+      "format": "jpg",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 346048,
+      "sha256": "6882761f09b843bee178becdfc80e2d93b67c3a1b704c55d46f3a0da34f74710",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/JPG/1k/scifi_panel_1_metallic_1k.jpg"
+    },
+    {
+      "file": "JPG/1k/scifi-panel-1_1k_ao.jpg",
+      "role": "ao",
+      "format": "jpg",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 53588,
+      "sha256": "6b2ca6feae8fa5d4dbca205756a582ab6021fc8adb69946cebbf28b2cde4b978",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/JPG/1k/scifi_panel_1_ao_1k.jpg"
+    },
+    {
+      "file": "JPG/1k/scifi-panel-1_1k_height.jpg",
+      "role": "height",
+      "format": "jpg",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 30989,
+      "sha256": "8c9cfafc9a606d92098cc456d5e345828ee9a23c14de29a26c0ff6a005cf7eb1",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/JPG/1k/scifi_panel_1_height_1k.jpg"
+    },
+    {
+      "file": "JPG/1k/scifi-panel-1_1k_edge.jpg",
+      "role": "edge",
+      "format": "jpg",
+      "resolution": "1k",
+      "tier": "local",
+      "bytes": 146869,
+      "sha256": "566cae00542e319b65e541dec24650227a0fd06270b658d4c1709ccac5358309",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/JPG/1k/scifi_panel_1_edge_1k.jpg"
+    },
+    {
+      "file": "JPG/2k/scifi-panel-1_2k_basecolor.jpg",
+      "role": "basecolor",
+      "format": "jpg",
+      "resolution": "2k",
+      "tier": "repo",
+      "bytes": 968744,
+      "sha256": "dbcf2b866bdddc3c5e51832bb2f7866eb501a77b5139300e29884b7620553661",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/JPG/2k/scifi_panel_1_color_2k.jpg"
+    },
+    {
+      "file": "JPG/2k/scifi-panel-1_2k_normal.jpg",
+      "role": "normal",
+      "format": "jpg",
+      "resolution": "2k",
+      "tier": "repo",
+      "bytes": 1034222,
+      "sha256": "52ecaad0c36f7014a519c1c31adae5c03c45b97f224b5fef73b73f3cf21406eb",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/JPG/2k/scifi_panel_1_normal_2k.jpg"
+    },
+    {
+      "file": "JPG/2k/scifi-panel-1_2k_roughness.jpg",
+      "role": "roughness",
+      "format": "jpg",
+      "resolution": "2k",
+      "tier": "repo",
+      "bytes": 1700106,
+      "sha256": "0fe8cbab7a09112150082dceb533980479d73a3d0a2aa2b1ed56e2e2be28bbe3",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/JPG/2k/scifi_panel_1_roughness_2k.jpg"
+    },
+    {
+      "file": "JPG/2k/scifi-panel-1_2k_metallic.jpg",
+      "role": "metallic",
+      "format": "jpg",
+      "resolution": "2k",
+      "tier": "repo",
+      "bytes": 2392411,
+      "sha256": "45ae9788a8c623281ad2cd8ba1076af5984d1eafbde6a311202a4fea3aceef4b",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/JPG/2k/scifi_panel_1_metallic_2k.jpg"
+    },
+    {
+      "file": "JPG/2k/scifi-panel-1_2k_ao.jpg",
+      "role": "ao",
+      "format": "jpg",
+      "resolution": "2k",
+      "tier": "repo",
+      "bytes": 753757,
+      "sha256": "7a8643e753a7d8a3f13af0c0f93251d0255fb771ac3c42592d1adfc60ea5c6e6",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/JPG/2k/scifi_panel_1_ao_2k.jpg"
+    },
+    {
+      "file": "JPG/2k/scifi-panel-1_2k_height.jpg",
+      "role": "height",
+      "format": "jpg",
+      "resolution": "2k",
+      "tier": "repo",
+      "bytes": 559772,
+      "sha256": "562bb1cff17d7cfb9185465bdb56959b6493e837d1d094a38736e17bd4c1df90",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/JPG/2k/scifi_panel_1_height_2k.jpg"
+    },
+    {
+      "file": "JPG/2k/scifi-panel-1_2k_edge.jpg",
+      "role": "edge",
+      "format": "jpg",
+      "resolution": "2k",
+      "tier": "repo",
+      "bytes": 1165850,
+      "sha256": "2c12d324ace8d7e28201966d3c95a0fff80be7196ae5e9ff3ab96d7895e4fe53",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/JPG/2k/scifi_panel_1_edge_2k.jpg"
+    },
+    {
+      "file": "JPG/4k/scifi-panel-1_4k_basecolor.jpg",
+      "role": "basecolor",
+      "format": "jpg",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 2661177,
+      "sha256": "1c7e7937177346dd4218a1579ae542b7a33a3ffee4031039e0dfe5218bec7222",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/JPG/4k/scifi_panel_1_color_4k.jpg"
+    },
+    {
+      "file": "JPG/4k/scifi-panel-1_4k_normal.jpg",
+      "role": "normal",
+      "format": "jpg",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 3793508,
+      "sha256": "b4d0a9aa51917b986dae7423b2d20729307074f5336fe0fc3d7963d57a127797",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/JPG/4k/scifi_panel_1_normal_4k.jpg"
+    },
+    {
+      "file": "JPG/4k/scifi-panel-1_4k_roughness.jpg",
+      "role": "roughness",
+      "format": "jpg",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 4314103,
+      "sha256": "0dfeea244c3e771dbcadb3f6f63e7f3c6752a1909a9d6e955ecbc0ef607412f9",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/JPG/4k/scifi_panel_1_roughness_1k.jpg",
+      "note": "The original resolution suffix disagreed with the image dimensions. Used the measured size."
+    },
+    {
+      "file": "JPG/4k/scifi-panel-1_4k_metallic.jpg",
+      "role": "metallic",
+      "format": "jpg",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 6211078,
+      "sha256": "ce90f08a5d1c88fbfe8f455ca8de9ddab89e4e2adc41f40410bf7bdd341dea77",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/JPG/4k/scifi_panel_1_metallic_4k.jpg"
+    },
+    {
+      "file": "JPG/4k/scifi-panel-1_4k_ao.jpg",
+      "role": "ao",
+      "format": "jpg",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 2385700,
+      "sha256": "8c2315a60eb1d426f66b8f378f879a6d30f351612a229ea4720120ef1f41b6b2",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/JPG/4k/scifi_panel_1_ao_4k.jpg"
+    },
+    {
+      "file": "JPG/4k/scifi-panel-1_4k_height.jpg",
+      "role": "height",
+      "format": "jpg",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 1973830,
+      "sha256": "767657cdd1dd83ba2ae3a6bb1ba3f197ee469f6600684fd0b1562f1ea8b81c01",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/JPG/4k/scifi_panel_1_height_4k.jpg"
+    },
+    {
+      "file": "JPG/4k/scifi-panel-1_4k_edge.jpg",
+      "role": "edge",
+      "format": "jpg",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 3346057,
+      "sha256": "522d66619f3b2c233b265a80e214f9947526f7ad736d66fead7d52dfe7633c9d",
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "Vol 3/Sci-fi Panel 1/JPG/4k/scifi_panel_1_edge_4k.jpg"
+    }
+  ]
+}

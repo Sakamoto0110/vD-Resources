@@ -36,3 +36,7 @@
 # one: the folder is meant to be the bytes that arrived, and its inventory.json
 # hashes them.
 packs/** -text
+
+# Materials hold vendor files verbatim too, and their material.json hashes
+# them: a licence text with CRLF endings must still be those bytes in a clone.
+materials/** -text
