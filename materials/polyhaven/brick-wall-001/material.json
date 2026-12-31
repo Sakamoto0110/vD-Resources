@@ -1,0 +1,300 @@
+{
+  "schema": 1,
+  "name": "Brick Wall 001",
+  "workflow": "metal-rough",
+  "color_space": {
+    "ao": "linear",
+    "arm": "linear",
+    "basecolor": "srgb",
+    "height": "linear",
+    "normal": "linear",
+    "roughness": "linear"
+  },
+  "normal": {
+    "convention": "opengl",
+    "measured": {
+      "convention": "opengl",
+      "corr_red_vs_height": 0.82,
+      "corr_green_vs_height": 0.89,
+      "median_length": 0.98,
+      "from": "JPG/2k/brick-wall-001_2k_normal.jpg against JPG/2k/brick-wall-001_2k_height.jpg"
+    },
+    "note": "OpenGL (Y+), measured: green against the height gradient +0.89, red +0.82; the provider labels it opengl too"
+  },
+  "scale_mm": [
+    3000,
+    3000
+  ],
+  "origin": {
+    "collection": "polyhaven",
+    "provider": "Poly Haven",
+    "id": "brick_wall_001",
+    "page": "https://polyhaven.com/a/brick_wall_001",
+    "authors": {
+      "Rob Tuytel": "Processing",
+      "Dimitrios Savva": "Photography"
+    },
+    "published": "2021-03-13",
+    "files_hash": "fd60577b22b011e4f5ae6ac5b2ffddd8dacf9b3d"
+  },
+  "left_out": [
+    {
+      "key": "blend",
+      "why": "a Blender file, not a map"
+    },
+    {
+      "key": "gltf",
+      "why": "a glTF file wrapping the same maps"
+    },
+    {
+      "key": "mtlx",
+      "why": "a MaterialX file wrapping the same maps"
+    },
+    {
+      "key": "nor_dx",
+      "why": "the same normal map with green flipped; nor_gl is kept"
+    }
+  ],
+  "files": [
+    {
+      "file": "JPG/2k/brick-wall-001_2k_ao.jpg",
+      "role": "ao",
+      "format": "jpg",
+      "resolution": "2k",
+      "tier": "repo",
+      "bytes": 1052369,
+      "sha256": "2bb16e9aaa1a48f5779e31126117665756670553b4e25aca35ed817183c891e3",
+      "md5": "bde8859a1e9febee40b6316bf641181b",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brick_wall_001/brick_wall_001_ao_2k.jpg",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "L",
+      "bits": 8,
+      "original": "brick_wall_001_ao_2k.jpg"
+    },
+    {
+      "file": "JPG/2k/brick-wall-001_2k_arm.jpg",
+      "role": "arm",
+      "format": "jpg",
+      "resolution": "2k",
+      "tier": "repo",
+      "bytes": 436079,
+      "sha256": "0d6c6a14399c34350e4152680d95ed636a9bbd36db8e5ae05f68272d3f9520e2",
+      "md5": "0f0ba5357b1c62fd76945e63d2a6e58e",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brick_wall_001/brick_wall_001_arm_2k.jpg",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "brick_wall_001_arm_2k.jpg"
+    },
+    {
+      "file": "JPG/2k/brick-wall-001_2k_basecolor.jpg",
+      "role": "basecolor",
+      "format": "jpg",
+      "resolution": "2k",
+      "tier": "repo",
+      "bytes": 2043756,
+      "sha256": "aefa7f3743282de2c7df4e4282c868de204239ac3c94e818b1ef74f2a2d74f1a",
+      "md5": "0f478f67d252a1fa7b351460a19965bd",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brick_wall_001/brick_wall_001_diffuse_2k.jpg",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "brick_wall_001_diffuse_2k.jpg"
+    },
+    {
+      "file": "JPG/2k/brick-wall-001_2k_height.jpg",
+      "role": "height",
+      "format": "jpg",
+      "resolution": "2k",
+      "tier": "repo",
+      "bytes": 478534,
+      "sha256": "b698bb19f52ff02dc227729a9b99562b84ce7dc75d008b9528ce1f90fb06bcdd",
+      "md5": "6bbd556def5da04f21ae3a6246d635db",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brick_wall_001/brick_wall_001_displacement_2k.jpg",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "L",
+      "bits": 8,
+      "original": "brick_wall_001_displacement_2k.jpg"
+    },
+    {
+      "file": "JPG/2k/brick-wall-001_2k_normal.jpg",
+      "role": "normal",
+      "format": "jpg",
+      "resolution": "2k",
+      "tier": "repo",
+      "bytes": 1160617,
+      "sha256": "62cc36d391b2f73c3855fd745a5815686db59d73bf3ef9db2ad96ca27eb97e32",
+      "md5": "b3c77c1e0dbbe0788d11b993296bb822",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brick_wall_001/brick_wall_001_nor_gl_2k.jpg",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bits": 8,
+      "original": "brick_wall_001_nor_gl_2k.jpg"
+    },
+    {
+      "file": "JPG/2k/brick-wall-001_2k_roughness.jpg",
+      "role": "roughness",
+      "format": "jpg",
+      "resolution": "2k",
+      "tier": "repo",
+      "bytes": 788257,
+      "sha256": "96a124344ee8ace616cf4397324b7b2e47c4f07b6961d12bc19a7b90d2bf61a0",
+      "md5": "3218b14608165fb4903dcca0e127c005",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brick_wall_001/brick_wall_001_rough_2k.jpg",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "L",
+      "bits": 8,
+      "original": "brick_wall_001_rough_2k.jpg"
+    },
+    {
+      "file": "JPG/4k/brick-wall-001_4k_ao.jpg",
+      "role": "ao",
+      "format": "jpg",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 5033981,
+      "md5": "17dfe4c891a0f12761df799fd55f3ca3",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/brick_wall_001/brick_wall_001_ao_4k.jpg",
+      "original": "brick_wall_001_ao_4k.jpg"
+    },
+    {
+      "file": "JPG/4k/brick-wall-001_4k_arm.jpg",
+      "role": "arm",
+      "format": "jpg",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 1694691,
+      "md5": "bdb2d9bb7ef2263fe3685db575482dd0",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/brick_wall_001/brick_wall_001_arm_4k.jpg",
+      "original": "brick_wall_001_arm_4k.jpg"
+    },
+    {
+      "file": "JPG/4k/brick-wall-001_4k_basecolor.jpg",
+      "role": "basecolor",
+      "format": "jpg",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 6544897,
+      "md5": "f7af74a75eb4e90556345061f480dcc6",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/brick_wall_001/brick_wall_001_diffuse_4k.jpg",
+      "original": "brick_wall_001_diffuse_4k.jpg"
+    },
+    {
+      "file": "JPG/4k/brick-wall-001_4k_height.jpg",
+      "role": "height",
+      "format": "jpg",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 1375034,
+      "md5": "2184e22d6aca54eee0131d2ff15e09e1",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/brick_wall_001/brick_wall_001_displacement_4k.jpg",
+      "original": "brick_wall_001_displacement_4k.jpg"
+    },
+    {
+      "file": "JPG/4k/brick-wall-001_4k_normal.jpg",
+      "role": "normal",
+      "format": "jpg",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 4489686,
+      "md5": "160685af8f872e458f46362982878182",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/brick_wall_001/brick_wall_001_nor_gl_4k.jpg",
+      "original": "brick_wall_001_nor_gl_4k.jpg"
+    },
+    {
+      "file": "JPG/4k/brick-wall-001_4k_roughness.jpg",
+      "role": "roughness",
+      "format": "jpg",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 2849392,
+      "md5": "99659a2a97f98cf3b67975cfdf4415b6",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/brick_wall_001/brick_wall_001_rough_4k.jpg",
+      "original": "brick_wall_001_rough_4k.jpg"
+    },
+    {
+      "file": "PNG/4k/brick-wall-001_4k_ao.png",
+      "role": "ao",
+      "format": "png",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 8621901,
+      "md5": "5c956c1fc863ded5f813594f4ceabcc8",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/brick_wall_001/brick_wall_001_ao_4k.png",
+      "original": "brick_wall_001_ao_4k.png"
+    },
+    {
+      "file": "PNG/4k/brick-wall-001_4k_arm.png",
+      "role": "arm",
+      "format": "png",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 18064983,
+      "md5": "ca6a8c3d3ac64859ea79a9b629483a62",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/brick_wall_001/brick_wall_001_arm_4k.png",
+      "original": "brick_wall_001_arm_4k.png"
+    },
+    {
+      "file": "PNG/4k/brick-wall-001_4k_basecolor.png",
+      "role": "basecolor",
+      "format": "png",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 23657719,
+      "md5": "86fc735c1a0542de73d475fdc02eb516",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/brick_wall_001/brick_wall_001_diffuse_4k.png",
+      "original": "brick_wall_001_diffuse_4k.png"
+    },
+    {
+      "file": "PNG/4k/brick-wall-001_4k_height.png",
+      "role": "height",
+      "format": "png",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 25927594,
+      "md5": "97c01901491928ab3ba1b2c7fab3ed55",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/brick_wall_001/brick_wall_001_displacement_4k.png",
+      "original": "brick_wall_001_displacement_4k.png"
+    },
+    {
+      "file": "PNG/4k/brick-wall-001_4k_normal.png",
+      "role": "normal",
+      "format": "png",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 38665971,
+      "md5": "217a4e40b17d72b9d5d9f197815cb5e8",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/brick_wall_001/brick_wall_001_nor_gl_4k.png",
+      "original": "brick_wall_001_nor_gl_4k.png"
+    },
+    {
+      "file": "PNG/4k/brick-wall-001_4k_roughness.png",
+      "role": "roughness",
+      "format": "png",
+      "resolution": "4k",
+      "tier": "local",
+      "bytes": 5789977,
+      "md5": "ace718a1d827ec8b1b84659e89ba08a6",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/brick_wall_001/brick_wall_001_rough_4k.png",
+      "original": "brick_wall_001_rough_4k.png"
+    }
+  ]
+}

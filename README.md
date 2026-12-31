@@ -66,6 +66,7 @@ folder on `PATH`; `vdr.cmd` (Windows) and `vdr` (sh) both forward to
 | `vdr packs [--sections]` | the bundles held whole, with their terms |
 | `vdr ls <pack[:path\|glob]>` | what is inside a pack; `*` one folder, `**` any depth |
 | `vdr material <staging> --collection <c>` | import PBR materials; one variant to git, the rest to the cache |
+| `vdr polyhaven <id>` | import a Poly Haven texture: 2K JPG to git, 4K declared by URL and md5 |
 | `vdr materials` | every material, its variants, and what this machine has cached |
 | `vdr add <file> [type] [tags]` | copy in, curate, tag, register |
 | `vdr addset <folder> <type> [tags]` | register a whole generated set at once |
@@ -351,6 +352,13 @@ The normal convention is measured at import against the height map, never read
 off a filename, and a collection can mix them. Details are in
 [AGENTS.md](AGENTS.md#materials-pbr-texture-sets).
 
+A Poly Haven texture comes in by id, `vdr polyhaven brick_wall_001`. The 2K JPG
+is downloaded and committed. The 4K JPG and PNG are declared by the URL and md5
+Poly Haven publishes, and only `vdr fetch` downloads them. A map whose meaning
+is not settled (`Mask`, `col_1` ...) is left out and listed by `vdr questions`
+until `--map KEY=ROLE` decides it. Details are in
+[AGENTS.md](AGENTS.md#from-poly-haven).
+
 ### Search vs. get
 
 `get` resolves: one alias, one file. `search` explores: it returns a list, and
@@ -459,6 +467,8 @@ without writing, for a hook or CI.
 |---|---|
 | [`tools/vdr.py`](tools/vdr.py) | The CLI above — query, register, add, delete. |
 | [`tools/gen_manifest.py`](tools/gen_manifest.py) | Rebuilds `MANIFEST.md` + `manifest.json` from the tree. |
+| [`tools/materials.py`](tools/materials.py) | Material records: scanning, validation, measuring the normal convention. |
+| [`tools/polyhaven.py`](tools/polyhaven.py) | The Poly Haven API, and which of its keys map to which role. |
 | [`tools/png_to_ico.py`](tools/png_to_ico.py) | PNG → multi-resolution `.ico`, matching this set's format and antialiasing. |
 
 Both need Pillow (`pip install pillow`).

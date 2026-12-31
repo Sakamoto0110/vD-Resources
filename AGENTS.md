@@ -343,7 +343,9 @@ guessing a grant.
 A PBR material is a set of maps that only mean something together, so it is
 **one entry and one folder**: `materials/<collection>/<alias>/`, holding its
 `material.json` and the one variant committed to git. Every other variant is
-listed in that record by sha256 and held in the local cache.
+listed in that record and lives outside git: by sha256 in the local cache, or,
+for Poly Haven, by the URL and md5 the provider publishes until `vdr fetch`
+brings it in.
 
 ```bash
 vdr materials                      # every material, its variants, what is cached here
@@ -400,6 +402,48 @@ resolution, size, sha256 and original name. The import checks every hash
 before copying anything. Where `import.json` says `unknown` it measures the
 convention, and it refuses if the two disagree. With `--origin`, `vdr fetch`
 can rebuild the whole cache from the archive.
+
+### From Poly Haven
+
+Poly Haven publishes every texture under CC0, and its API lists each map's URL,
+size and md5. So a Poly Haven material needs no staging folder:
+
+```bash
+vdr polyhaven brick_wall_001 --dry-run     # what it would import, and how big; downloads nothing
+vdr polyhaven brick_wall_001               # 2K JPG downloaded and committed, 4K declared
+vdr polyhaven rock_wall_08 --local 4k,png:8k
+vdr fetch brick-wall-001 --res 4k --format jpg   # bring one declared variant in
+```
+
+The id is the end of the asset's page address, `polyhaven.com/a/<id>`. The
+alias is that id in kebab-case, or `--alias`. The `--repo` variant (default
+`jpg:2k`) is downloaded, checked against Poly Haven's md5, measured and
+committed. Every `--local` variant (default `4k`, meaning the 4K JPG and the
+4K PNG) is **declared, not downloaded**. Its files carry `url`, `md5` and
+`bytes` and no sha256, and `vdr fetch` keeps a download only if it matches. A
+4K material runs to about 20 MB as JPG and 115 MB or more as PNG. Ask for the
+variant you need with `--res`/`--format`: a plain `vdr fetch <alias>`, or
+`--all`, takes every declared one.
+
+Poly Haven's keys map to roles in `tools/polyhaven.py`: Diffuse, nor_gl, Rough,
+AO, arm, Displacement and Metal. Some are left out on purpose: `nor_dx` (the
+same map with green flipped) and the blend, gltf and mtlx wrappers. **Every
+other key is left out as an open question**: `Mask`, `Bump`, `spec`,
+`spec_ior`, the anisotropy maps, colour variants such as `col_1`. It goes in
+the record's `left_out`, and `vdr questions --kind material` lists it. The
+owner answers by re-importing, `vdr polyhaven <id> --force --map Mask=opacity`,
+or drops it for good with `--map Mask=-`; a re-import keeps the description,
+notes and tags. A texture with no Diffuse is refused until `--map` says which
+map is its colour.
+
+The normal convention is still measured. Poly Haven's `nor_gl` label goes in
+as a claim to check. If the height map says otherwise, the import refuses. If
+the height map does not settle it, the convention stays `unknown`.
+
+EXR is refused: it is linear float even for the basecolor, so one colour space
+per role would be wrong for it. The record keeps the asset's authors, its
+publication date and Poly Haven's `files_hash`. CC0 asks for no credit, but the
+names are there for anyone who wants to give it.
 
 A material folder holds exactly the files its record lists as `repo`. Anything
 else in it is a validation error, so **never write into `materials/` by

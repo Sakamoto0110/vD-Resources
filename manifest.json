@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-30",
+  "generated": "2026-12-31",
   "categories": {
     "data": {
       "description": "Data files that describe other assets -- coordinates, anchors, generation options. Not art and not images: a sprite's pin anchors and hit box live here while the sprite itself lives in `sprites/`.",
@@ -4012,6 +4012,65 @@
   "materials": {
     "description": "PBR materials. Each is a folder holding a material.json -- which file is which map, its colour space, the normal map's convention -- and the variant committed to git; the rest of its variants live in the local cache, declared by sha256.",
     "items": [
+      {
+        "path": "materials/polyhaven/brick-wall-001",
+        "aliases": [
+          "brick-wall-001"
+        ],
+        "title": "Brick Wall 001",
+        "description": "Weathered red brick wall in running bond: bricks from orange-red to near black, some with flaking white residue, in grey-brown mortar. One tile covers 3 x 3 m.",
+        "tags": [
+          "brick",
+          "clean",
+          "indoor",
+          "man-made",
+          "outdoor",
+          "pbr",
+          "polyhaven",
+          "wall"
+        ],
+        "notes": "Its arm map packs ambient occlusion, roughness and metallic in R, G, B, glTF's order; metallic is zero throughout.",
+        "license": "CC0 1.0 -- Poly Haven dedicates its assets to the public domain; no attribution required",
+        "record": "materials/polyhaven/brick-wall-001/material.json",
+        "record_sha256": "15d81435a1b54f231e94195f821d131a22d458981374255a4d6ab77861e8cab6",
+        "name": "Brick Wall 001",
+        "workflow": "metal-rough",
+        "normal": "opengl",
+        "maps": [
+          "ao",
+          "arm",
+          "basecolor",
+          "height",
+          "normal",
+          "roughness"
+        ],
+        "variants": [
+          {
+            "format": "jpg",
+            "resolution": "2k",
+            "tier": "repo",
+            "files": 6,
+            "bytes": 5959612
+          },
+          {
+            "format": "jpg",
+            "resolution": "4k",
+            "tier": "local",
+            "files": 6,
+            "bytes": 21987681
+          },
+          {
+            "format": "png",
+            "resolution": "4k",
+            "tier": "local",
+            "files": 6,
+            "bytes": 120728145
+          }
+        ],
+        "repo_bytes": 5959612,
+        "local_bytes": 142715826,
+        "thumbnail": "materials/polyhaven/brick-wall-001/JPG/2k/brick-wall-001_2k_basecolor.jpg"
+      },
       {
         "path": "materials/scifi-vol3/floor-tile-1",
         "aliases": [

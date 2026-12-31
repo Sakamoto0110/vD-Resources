@@ -2,7 +2,7 @@
 
 Inventory of this repository: **94 curated files** across **8 categories**, plus **20 raw originals** and **1 declared source**.
 
-Generated `2026-12-30` by [`tools/gen_manifest.py`](tools/gen_manifest.py). Do not edit the tables by hand -- edit [`manifest.json`](manifest.json) and re-run the script.
+Generated `2026-12-31` by [`tools/gen_manifest.py`](tools/gen_manifest.py). Do not edit the tables by hand -- edit [`manifest.json`](manifest.json) and re-run the script.
 
 Curated names follow `<family>-<variant>[-<modifier>].<ext>`, lowercase kebab-case. See the [README](README.md#naming) for the rules.
 
@@ -52,12 +52,14 @@ PBR materials, one row each. A material is a folder of maps plus its own `materi
 
 | | Material | Maps | In the repo | Local only | Normal | Licence |
 |---|---|---|---|---|---|---|
+| <img src="materials/polyhaven/brick-wall-001/JPG/2k/brick-wall-001_2k_basecolor.jpg" width="48"> | [`brick-wall-001`](materials/polyhaven/brick-wall-001) | ao arm basecolor height normal roughness | 2k JPG, 5.7 MB | 4k JPG · 4k PNG, 136.1 MB | opengl | CC0 1.0 -- Poly Haven dedicates its assets to the public domain; no attribution required |
 | <img src="materials/scifi-vol3/floor-tile-1/JPG/2k/floor-tile-1_2k_basecolor.jpg" width="48"> | [`floor-tile-1`](materials/scifi-vol3/floor-tile-1) | ao basecolor edge height metallic normal roughness | 2k JPG, 10.1 MB | 1k JPG · 4k JPG · 1k PNG · 2k PNG · 4k PNG, 154.9 MB | opengl | Free for personal and commercial projects; attribution appreciated, not required. May not be resold or redistributed on other platforms without significant modification, so this store has to stay private. ([text](materials/scifi-vol3/scifi-vol3-readme.txt)) |
 | <img src="materials/scifi-vol3/organic-tech-1/JPG/2k/organic-tech-1_2k_basecolor.jpg" width="48"> | [`organic-tech-1`](materials/scifi-vol3/organic-tech-1) | ao basecolor edge height metallic normal roughness | 2k JPG, 12.0 MB | 1k JPG · 4k JPG · 1k PNG · 2k PNG · 4k PNG, 168.2 MB | directx | Free for personal and commercial projects; attribution appreciated, not required. May not be resold or redistributed on other platforms without significant modification, so this store has to stay private. ([text](materials/scifi-vol3/scifi-vol3-readme.txt)) |
 | <img src="materials/scifi-vol3/organic-wall-1/JPG/2k/organic-wall-1_2k_basecolor.jpg" width="48"> | [`organic-wall-1`](materials/scifi-vol3/organic-wall-1) | ao basecolor edge height metallic normal roughness | 2k JPG, 7.8 MB | 1k JPG · 4k JPG · 1k PNG · 2k PNG · 4k PNG, 141.1 MB | directx | Free for personal and commercial projects; attribution appreciated, not required. May not be resold or redistributed on other platforms without significant modification, so this store has to stay private. ([text](materials/scifi-vol3/scifi-vol3-readme.txt)) |
 | <img src="materials/scifi-vol3/scifi-panel-1/JPG/2k/scifi-panel-1_2k_basecolor.jpg" width="48"> | [`scifi-panel-1`](materials/scifi-vol3/scifi-panel-1) | ao basecolor edge height metallic normal roughness | 2k JPG, 8.2 MB | 1k JPG · 4k JPG · 1k PNG · 2k PNG · 4k PNG, 132.3 MB | directx | Free for personal and commercial projects; attribution appreciated, not required. May not be resold or redistributed on other platforms without significant modification, so this store has to stay private. ([text](materials/scifi-vol3/scifi-vol3-readme.txt)) |
 | <img src="materials/scifi-vol3/scifi-panel-2/JPG/2k/scifi-panel-2_2k_basecolor.jpg" width="48"> | [`scifi-panel-2`](materials/scifi-vol3/scifi-panel-2) | ao basecolor edge height metallic normal roughness | 2k JPG, 7.6 MB | 1k JPG · 4k JPG · 1k PNG · 2k PNG · 4k PNG, 130.9 MB | directx | Free for personal and commercial projects; attribution appreciated, not required. May not be resold or redistributed on other platforms without significant modification, so this store has to stay private. ([text](materials/scifi-vol3/scifi-vol3-readme.txt)) |
 
+- **brick-wall-001** -- Weathered red brick wall in running bond: bricks from orange-red to near black, some with flaking white residue, in grey-brown mortar. One tile covers 3 x 3 m. _Its arm map packs ambient occlusion, roughness and metallic in R, G, B, glTF's order; metallic is zero throughout._
 - **floor-tile-1** -- Dark grey metal floor tiles on a square grid, with blue and violet light strips painted along some of the seams. _Its normal map is OpenGL (Y+), unlike the other four in this collection, and its vectors decode to length 0.53: normalise after sampling. The glowing lines are painted into the basecolor: there is no emissive map, so in an engine they read as bright paint, not light. Most of the PNG variants carry an sRGB tag even on linear maps -- take the colour space from material.json, not from the file._
 - **organic-tech-1** -- Dark blue-grey cells set in raised blue and violet webbing, crossed by segmented black tubes. _Normal map is DirectX (Y-). The glowing lines are painted into the basecolor: there is no emissive map, so in an engine they read as bright paint, not light. Most of the PNG variants carry an sRGB tag even on linear maps -- take the colour space from material.json, not from the file._
 - **organic-wall-1** -- Dark red-brown fleshy relief with glowing orange-red cracks running diagonally and oval pods embedded in it. _Normal map is DirectX (Y-). The glowing lines are painted into the basecolor: there is no emissive map, so in an engine they read as bright paint, not light. Most of the PNG variants carry an sRGB tag even on linear maps -- take the colour space from material.json, not from the file._
@@ -70,6 +72,7 @@ What to call a file when asking for it. Each one addresses exactly one file — 
 
 | Alias | File |
 |---|---|
+| `brick-wall-001` | [`materials/polyhaven/brick-wall-001`](materials/polyhaven/brick-wall-001) |
 | `floor-tile-1` | [`materials/scifi-vol3/floor-tile-1`](materials/scifi-vol3/floor-tile-1) |
 | `gate-and-128.png` | [`sprites/gate-and-128.png`](sprites/gate-and-128.png) |
 | `gate-and-256.png` | [`sprites/gate-and-256.png`](sprites/gate-and-256.png) |

@@ -16,6 +16,11 @@ to the material folder plus a `tier`:
 the material was extracted from, when that archive is a source in the cache.
 Either way each file is checked against its sha256 before it is kept.
 
+A local file can also be declared by its provider instead: a `url`, and the
+`md5` and `bytes` the provider published, with no sha256 because nobody here
+has downloaded it yet. That is how a Poly Haven 4K is held -- `vdr fetch`
+downloads it and keeps it only if it matches the md5 (tools/polyhaven.py).
+
 What makes a material break silently is not the pixels but how to read them,
 so the record carries it and validation insists on it:
 
@@ -229,9 +234,12 @@ def validate(doc):
             if f.get("tier") not in TIERS:
                 errors.append("%s: %s has tier %r, not repo or local"
                               % (where, f.get("file"), f.get("tier")))
-            if not f.get("sha256"):
-                errors.append("%s: %s has no sha256 -- a file nobody can check is a "
-                              "file nobody can fetch" % (where, f.get("file")))
+            declared = f.get("tier") == "local" and f.get("url") and f.get("md5") \
+                and f.get("bytes")
+            if not f.get("sha256") and not declared:
+                errors.append("%s: %s has no sha256, nor the url, md5 and bytes its "
+                              "provider published -- a file nobody can check is a file "
+                              "nobody can fetch" % (where, f.get("file")))
         if not any(f.get("tier") == "repo" for f in rec.get("files", [])):
             errors.append("%s keeps nothing in the repo, so a fresh clone has no "
                           "version of it at all" % where)
