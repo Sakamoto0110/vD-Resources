@@ -2563,11 +2563,13 @@ def import_staged(stage, staged, repo, collection, license, origin=None,
     print("imported %s; %s" % (gen.plural(len(plan), "material"), ", ".join(where)))
     todo = [i for i in material_items(load()) if i["path"] in {p[2] for p in plan}
             and i.get("description") == "TODO"]
+    # Not a single `vdr add`, so `vdr commit` will not write the message itself.
+    commit = '`vdr sync` and `vdr commit -m "..." --push`'
     if todo:
-        print("\nnow write %s in manifest.json (currently TODO), then `vdr commit --push`"
-              % ("its description" if len(todo) == 1 else "their descriptions"))
+        print("\nnow write %s in manifest.json (currently TODO), then %s"
+              % ("its description" if len(todo) == 1 else "their descriptions", commit))
     else:
-        print("\nthen `vdr commit --push`")
+        print("\nthen %s" % commit)
     return 0
 
 

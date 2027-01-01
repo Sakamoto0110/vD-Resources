@@ -445,6 +445,22 @@ per role would be wrong for it. The record keeps the asset's authors, its
 publication date and Poly Haven's `files_hash`. CC0 asks for no credit, but the
 names are there for anyone who wants to give it.
 
+**An import is not finished until it is committed and pushed**, the same as an
+add. It lands with its description as `TODO`, so the full sequence is:
+
+```bash
+vdr polyhaven brick_wall_001 --dry-run   # check the maps, the open ones, the size
+vdr polyhaven brick_wall_001             # lands with description: TODO
+#   ... write the real description in manifest.json, from what the maps show,
+#       and a note for anything a loader has to know ...
+vdr sync
+vdr questions --kind material            # anything left open for the owner
+vdr commit -m "Add Poly Haven material brick-wall-001" --push
+```
+
+`vdr commit` writes its own message only after a single `vdr add`; after an
+import it asks for `-m`. The same holds for `vdr material`.
+
 A material folder holds exactly the files its record lists as `repo`. Anything
 else in it is a validation error, so **never write into `materials/` by
 hand**. To change what is committed, re-import with `--force`.
